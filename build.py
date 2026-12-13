@@ -100,7 +100,7 @@ manifest = {
 (ROOT / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 sw = """/* 전기 실기 통합 노트 — 오프라인 캐시 */
-const CACHE = 'elec-study-v1';
+const CACHE = 'elec-study-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
