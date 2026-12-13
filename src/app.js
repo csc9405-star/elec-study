@@ -3,7 +3,7 @@
 
   var D = __DATA__;
   var CK = D.ck.data, DAYS = D.ck.days, F = D.F, SH = D.short, QZ = D.quiz,
-      CATS = D.CATS, LEC = D.lec, VG = D.vg;
+      CATS = D.CATS, LEC = D.lec, VG = D.vg, SUB = D.sub || [];
 
   var P = 'elec.study.v1.';
   var QBY = {};
@@ -12,7 +12,9 @@
   var ICO = {
     ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.6 2.6 5-5.2"/></svg>',
     no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4 10-11"/></svg>'
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4 10-11"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12S6 5.6 12 5.6 21.4 12 21.4 12S18 18.4 12 18.4 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6c.5-.1.9-.1 1.4-.1 6 0 9.4 6.1 9.4 6.1a17 17 0 0 1-2.6 3.4M6.2 7.6A16.7 16.7 0 0 0 2.6 12S6 18.1 12 18.1c1.5 0 2.8-.4 4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>'
   };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -46,7 +48,8 @@
     note: { sub: 'formula', shortCat: '전체', shortQ: '', shortHide: true, shortUnmem: false, shortOpen: {} },
     quiz: { cat: '전체', ids: [], pos: 0 },
     lec: { cat: '전체', q: '', unseen: false },
-    vid: { cat: 'all', q: '', unseen: false }
+    vid: { cat: 'all', q: '', unseen: false },
+    sub: { type: 0, q: '', un: false, allOpen: false, open: {} }
   };
   var retryPicks = {};
 
@@ -59,6 +62,10 @@
   SH.forEach(function (it) {
     tmpEl.innerHTML = it.a || '';
     it.plain = (it.q + ' ' + tmpEl.textContent + ' ' + it.cat).toLowerCase();
+  });
+  SUB.forEach(function (it) {
+    it.plain = (it.id + '번 유형' + it.type_code + ' ' + it.type_title + ' ' + it.years + ' '
+      + (it.checkpoint || '')).toLowerCase();
   });
 
   function chipScroll(wrap) { return wrap ? wrap.scrollLeft : 0; }
@@ -418,9 +425,118 @@
     paintNav();
   }
 
+  /* ---------------- 수변전 기출 풀이 ---------------- */
+  var TYPES = (function () {
+    var seen = {}, out = [];
+    SUB.forEach(function (it) {
+      if (!seen[it.type_code]) { seen[it.type_code] = 1; out.push({ code: it.type_code, title: it.type_title }); }
+    });
+    out.sort(function (a, b) { return a.code - b.code; });
+    return out;
+  })();
+  var TYPE_NOTE = {
+    83: '부등률 = 각 수용가 최대수요전력의 합 ÷ 합성 최대수요전력, 4 이상',
+    84: '수용률·부등률로 수용가 합성 최대수요전력 계산',
+    85: '수전전압을 한 번에 강압 — 변압기 용량 산정',
+    86: '1차·2차로 나누어 두 번 강압 — 변압기 용량 산정',
+    87: '부하설비표·전력퓨즈·배전용 변압기 정격으로 용량 선정',
+    88: '부하율 = 평균전력 ÷ 최대수요전력 × 100[%], 부하곡선 면적',
+    89: '설비용량·수용률·부등률로 계약전력 산정',
+    90: '상정부하 = 표준부하[kVA/㎡] × 연면적[㎡]',
+    1: 'PART 1 · 부등률, 수용률 — 유형 083·084',
+    2: 'PART 2 · 수변전 특성에 따른 변압기 용량 — 유형 085·086·087',
+    3: 'PART 3 · 부하율 및 부하곡선 — 유형 088',
+    4: 'PART 4 · 상정부하에 따른 변압기 용량 — 유형 089·090'
+  };
+  function pad3(n) { return ('00' + n).slice(-3); }
+  function subDone(n) { return get('sub.done.' + n) === '1'; }
+  function subRnd(n) { return parseInt(get('sub.rnd.' + n) || '0', 10) || 0; }
+  function subIsOpen(n) { return S.sub.allOpen || !!S.sub.open[n]; }
+  function subImgs(list, id, kind) {
+    return list.map(function (src, i) {
+      var label = id + '번 ' + kind + (list.length > 1 ? ' (' + (i + 1) + '/' + list.length + ')' : '');
+      return '<figure class="imgwrap"><img src="' + esc(src) + '" alt="' + esc(label) +
+        '" loading="lazy" decoding="async" data-zoom="' + esc(src) + '" data-zlabel="' + esc(label) + '"></figure>';
+    }).join('');
+  }
+  function subCard(it) {
+    var done = subDone(it.id), open = subIsOpen(it.id), rnd = subRnd(it.id);
+    var pri = it.priority === '동' ? ' pri-동' : '';
+    return '<article class="qcard subcard' + (done ? ' done' : '') + '" data-subcard="' + it.id + '">' +
+      '<div class="qhead">' +
+        '<span class="qn">유형 ' + pad3(it.type_code) + '</span>' +
+        '<span class="qnum">' + it.id + '번</span>' +
+        '<span class="qday">' + esc(it.years) + '</span>' +
+        '<span class="qpri' + pri + '">' + esc(it.priority) + '</span>' +
+      '</div>' +
+      subImgs(it.problem_imgs, it.id, '문제') +
+      '<button class="solbtn" type="button" data-subopen="' + it.id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        (open ? ICO.eyeOff + '풀이 접기' : ICO.eye + '풀이 및 정답 확인') + '</button>' +
+      '<div class="solbox"' + (open ? '' : ' hidden') + '>' + subImgs(it.solution_imgs, it.id, '풀이') + '</div>' +
+      '<div class="subfoot">' +
+        '<button class="rnd" type="button" data-subrnd="' + it.id + '" aria-label="' + it.id + '번 회독 1회 추가">회독 <b>' + rnd + '회</b> +1</button>' +
+        '<button class="mem" type="button" data-subdone="' + it.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">' +
+          (done ? '풀었음 ✓' : '✓ 풀었음') + '</button>' +
+      '</div>' +
+      '</article>';
+  }
+  function renderSub() {
+    var doneTotal = SUB.filter(function (it) { return subDone(it.id); }).length;
+    $('#subAll').textContent = doneTotal + '/' + SUB.length;
+    $('#subBar').style.width = pct(doneTotal, SUB.length) + '%';
+    $('#subLeft').textContent = (SUB.length - doneTotal) + '문항 남음 · ' + doneTotal + '문항 완료';
+
+    var wrap = $('#subChips').parentElement;
+    var sx = chipScroll(wrap);
+    var chips = '<button class="chip" type="button" data-subtype="0" aria-pressed="' + (S.sub.type === 0) + '">전체 <b>' + doneTotal + '/' + SUB.length + '</b></button>';
+    TYPES.forEach(function (t) {
+      var all = SUB.filter(function (it) { return it.type_code === t.code; });
+      var d = all.filter(function (it) { return subDone(it.id); }).length;
+      chips += '<button class="chip" type="button" data-subtype="' + t.code + '" aria-pressed="' + (S.sub.type === t.code) + '">' +
+        pad3(t.code) + ' ' + esc(t.title) + ' <b>' + d + '/' + all.length + '</b></button>';
+    });
+    $('#subChips').innerHTML = chips;
+    restoreScroll(wrap, sx);
+
+    $('#subAllOpen').setAttribute('aria-pressed', String(S.sub.allOpen));
+    $('#subUn').setAttribute('aria-pressed', String(S.sub.un));
+
+    var intro = $('#subIntro');
+    if (S.sub.type) {
+      var tt = '';
+      TYPES.forEach(function (t) { if (t.code === S.sub.type) tt = t.title; });
+      intro.innerHTML = '<b>유형 ' + pad3(S.sub.type) + ' ' + esc(tt) + '</b> · ' + esc(TYPE_NOTE[S.sub.type] || '');
+    } else {
+      intro.innerHTML = '<b>PART 1~4 · 8개 유형 · ' + SUB.length + '문항</b> · 부등률부터 상정부하까지 순서대로';
+    }
+
+    var term = S.sub.q.trim().toLowerCase();
+    var list = SUB.filter(function (it) {
+      if (S.sub.type && it.type_code !== S.sub.type) return false;
+      if (S.sub.un && subDone(it.id)) return false;
+      if (term && it.plain.indexOf(term) < 0) return false;
+      return true;
+    });
+    $('#subList').innerHTML = list.map(subCard).join('');
+    $('#subCount').textContent = list.length + '문항' + (list.length === SUB.length ? '' : ' · 전체 ' + SUB.length);
+    $('#subEmpty').classList.toggle('on', !list.length);
+    paintNav();
+  }
+  function openZoom(src, label) {
+    var z = $('#zoom');
+    var im = $('#zoomImg');
+    im.src = src;
+    im.alt = label || '';
+    $('#zoomHint').textContent = label ? label + ' · 손가락으로 벌려 확대' : '손가락으로 벌려 확대';
+    z.hidden = false;
+    z.scrollTop = 0;
+    z.scrollLeft = 0;
+  }
+  function closeZoom() { $('#zoom').hidden = true; $('#zoomImg').src = ''; }
+
   /* ---------------- 탭 / 진행률 ---------------- */
   function setTab(t) {
-    if (['ck', 'note', 'lec', 'vid'].indexOf(t) < 0) t = 'ck';
+    if (['ck', 'note', 'lec', 'vid', 'sub'].indexOf(t) < 0) t = 'ck';
     S.tab = t;
     $$('.pane').forEach(function (p) { p.hidden = p.id !== 'pane-' + t; });
     $$('.tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === t)); });
@@ -429,7 +545,8 @@
     if (t === 'ck') renderCk();
     else if (t === 'note') renderNote();
     else if (t === 'lec') renderLec();
-    else renderVid();
+    else if (t === 'vid') renderVid();
+    else renderSub();
     paintNav();
   }
   function setSub(s) {
@@ -458,11 +575,13 @@
     var vidT = 0, vidS = 0;
     VG.forEach(function (g) { g.rows.forEach(function (r) { vidT++; if (get('v.' + r.id) === '1') vidS++; }); });
     var noteDone = fDone + shDone + qDone, noteTotal = F.length + SH.length + QZ.length;
+    var subDoneN = SUB.filter(function (it) { return subDone(it.id); }).length;
     var bars = {
       ck: ckDone / CK.length,
       note: noteDone / noteTotal,
       lec: lecT ? lecS / lecT : 0,
-      vid: vidT ? vidS / vidT : 0
+      vid: vidT ? vidS / vidT : 0,
+      sub: SUB.length ? subDoneN / SUB.length : 0
     };
     Object.keys(bars).forEach(function (k) {
       var b = $('[data-navbar="' + k + '"]');
@@ -492,6 +611,7 @@
       sheetRow('퀴즈 30 · 정답', qOk, QZ.length) +
       sheetRow('핵심강의 시청', lecS, lecT) +
       sheetRow('쇼츠·기출 시청', vidS, vidT) +
+      sheetRow('수변전 기출 풀이', SUB.filter(function (it) { return subDone(it.id); }).length, SUB.length) +
       '<div class="srow"><span>오답노트</span><b>' + wrong + '문항</b></div>';
   }
   function openSheet() { paintSheet(); $('#sheetWrap').hidden = false; }
@@ -511,14 +631,16 @@
     var msg = {
       ck: '단답 98의 외웠음 체크를 모두 지울까요?',
       note: '공식·단답 50·퀴즈·오답노트 기록을 모두 지울까요?',
-      video: '강의와 쇼츠·기출의 시청 체크를 모두 지울까요?'
+      video: '강의와 쇼츠·기출의 시청 체크를 모두 지울까요?',
+      sub: '수변전 기출의 풀었음·회독 기록을 모두 지울까요?'
     }[which];
     if (!msg || !window.confirm(msg)) return;
     if (which === 'ck') clearPrefixes(['ck.']);
     else if (which === 'note') clearPrefixes(['short.', 'f.', 'q.', 'qpick.']);
+    else if (which === 'sub') { clearPrefixes(['sub.']); S.sub.open = {}; S.sub.allOpen = false; }
     else clearPrefixes(['v.']);
     S.ck.open = {}; S.note.shortOpen = {}; retryPicks = {};
-    renderCk(); renderNote(); renderLec(); renderVid(); paintSheet();
+    renderCk(); renderNote(); renderLec(); renderVid(); renderSub(); paintSheet();
     toast('기록을 지웠어요');
   }
 
@@ -551,6 +673,55 @@
       else if (k === 'shUnmem') { S.note.shortUnmem = !on; renderShort(); }
       else if (k === 'lecUnseen') { S.lec.unseen = !on; renderLec(); }
       else if (k === 'vidUnseen') { S.vid.unseen = !on; renderVid(); }
+      else if (k === 'subUn') { S.sub.un = !on; renderSub(); }
+      else if (k === 'subAllOpen') { S.sub.allOpen = !on; renderSub(); toast(!on ? '모든 풀이를 펼쳤어요' : '풀이를 다시 접었어요'); }
+      return;
+    }
+
+    /* --- 수변전 --- */
+    var zimg = t.closest('[data-zoom]');
+    if (zimg) {
+      openZoom(zimg.getAttribute('data-zoom'), zimg.getAttribute('data-zlabel'));
+      return;
+    }
+    if (t.closest('#zoomX') || (t.id === 'zoom')) { closeZoom(); return; }
+    var stype = t.closest('[data-subtype]');
+    if (stype) {
+      S.sub.type = parseInt(stype.getAttribute('data-subtype'), 10) || 0;
+      renderSub();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var sopen = t.closest('[data-subopen]');
+    if (sopen) {
+      var sid = sopen.getAttribute('data-subopen');
+      var card = sopen.closest('.subcard');
+      var box = card ? card.querySelector('.solbox') : null;
+      if (!box) return;
+      var isOpen = !box.hidden;
+      box.hidden = isOpen;
+      if (!S.sub.allOpen) S.sub.open[sid] = !isOpen;
+      sopen.setAttribute('aria-expanded', String(!isOpen));
+      sopen.innerHTML = !isOpen ? ICO.eyeOff + '풀이 접기' : ICO.eye + '풀이 및 정답 확인';
+      if (!isOpen) toast('모범답안과 STUDY BOOST를 펼쳤어요');
+      return;
+    }
+    var sdone = t.closest('[data-subdone]');
+    if (sdone) {
+      var dn = sdone.getAttribute('data-subdone');
+      var was = subDone(dn);
+      put('sub.done.' + dn, was ? null : '1');
+      renderSub();
+      toast(was ? '풀었음 해제' : '풀었음으로 표시 — ' + SUB.filter(function (x) { return subDone(x.id); }).length + '/' + SUB.length);
+      return;
+    }
+    var srnd = t.closest('[data-subrnd]');
+    if (srnd) {
+      var rn = srnd.getAttribute('data-subrnd');
+      var next = subRnd(rn) + 1;
+      put('sub.rnd.' + rn, String(next));
+      renderSub();
+      toast(rn + '번 ' + next + '회독');
       return;
     }
 
@@ -674,6 +845,7 @@
       if (key.indexOf('ck.') === 0) S.ck.q = this.value;
       else if (key === 'sh') S.note.shortQ = this.value;
       else if (key === 'lec') S.lec.q = this.value;
+      else if (key === 'sub') { S.sub.q = this.value; }
       else if (key === 'vid') S.vid.q = this.value;
       render();
     });
@@ -682,10 +854,11 @@
   bindSearch('#shQ', 'sh', renderShort);
   bindSearch('#lecQ', 'lec', renderLec);
   bindSearch('#vidQ', 'vid', renderVid);
+  bindSearch('#subQ', 'sub', renderSub);
 
   /* ESC 닫기 */
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeSheet();
+    if (e.key === 'Escape') { closeSheet(); closeZoom(); }
   });
 
   /* D-day */
@@ -704,7 +877,7 @@
   S.quiz.ids = QZ.map(function (q) { return q.id; });
   var saved = get('tab');
   setTab(saved || 'ck');
-  renderFormula(); renderShort(); renderWrong(); renderLec(); renderVid();
+  renderFormula(); renderShort(); renderWrong(); renderLec(); renderVid(); renderSub();
   paintSheet();
 
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {

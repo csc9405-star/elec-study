@@ -1,0 +1,700 @@
+[
+ {
+  "id": 286,
+  "type_code": 83,
+  "type_title": "부등률",
+  "part": 1,
+  "years": "03-3, 04-3",
+  "priority": "금",
+  "book_page": 330,
+  "checkpoint": "부등률 = 각 수용가 최대수요전력의 합 ÷ 합성최대수요전력 · 부등률은 4 이상 · 표의 A, B, C 수용가로 합성최대수요전력 구하기",
+  "problem_imgs": [
+   "images/sub/286-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/286-s1.webp"
+  ]
+ },
+ {
+  "id": 287,
+  "type_code": 83,
+  "type_title": "부등률",
+  "part": 1,
+  "years": "13-2",
+  "priority": "금",
+  "book_page": 331,
+  "checkpoint": "표에서 최대수요전력·부등률을 읽어 공급설비 용량 산정 · (1)(2)(3) 설비용량과 최대수요전력",
+  "problem_imgs": [
+   "images/sub/287-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/287-s1.webp"
+  ]
+ },
+ {
+  "id": 288,
+  "type_code": 84,
+  "type_title": "합성최대수요전력",
+  "part": 1,
+  "years": "15-3",
+  "priority": "금",
+  "book_page": 332,
+  "checkpoint": "합성최대수요전력 = 각 수용가 최대수요전력의 합 ÷ 부등률 · 변압기 용량으로 환산",
+  "problem_imgs": [
+   "images/sub/288-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/288-s1.webp"
+  ]
+ },
+ {
+  "id": 289,
+  "type_code": 84,
+  "type_title": "합성최대수요전력",
+  "part": 1,
+  "years": "05-3, 17-2",
+  "priority": "금",
+  "book_page": 333,
+  "checkpoint": "수용가별 최대수요전력 → 합성최대수요전력 → 변압기 용량",
+  "problem_imgs": [
+   "images/sub/289-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/289-s1.webp"
+  ]
+ },
+ {
+  "id": 290,
+  "type_code": 84,
+  "type_title": "합성최대수요전력",
+  "part": 1,
+  "years": "14-2",
+  "priority": "금",
+  "book_page": 333,
+  "checkpoint": "수용률·부등률을 함께 적용한 합성최대수요전력 계산",
+  "problem_imgs": [
+   "images/sub/290-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/290-s1.webp"
+  ]
+ },
+ {
+  "id": 291,
+  "type_code": 84,
+  "type_title": "합성최대수요전력",
+  "part": 1,
+  "years": "22-2",
+  "priority": "금",
+  "book_page": 334,
+  "checkpoint": "부등률을 적용해 합성최대수요전력과 설비용량 산정",
+  "problem_imgs": [
+   "images/sub/291-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/291-s1.webp"
+  ]
+ },
+ {
+  "id": 292,
+  "type_code": 84,
+  "type_title": "합성최대수요전력",
+  "part": 1,
+  "years": "13-3",
+  "priority": "금",
+  "book_page": 334,
+  "checkpoint": "부하설비 용량 → 최대수요전력 → 합성최대수요전력",
+  "problem_imgs": [
+   "images/sub/292-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/292-s1.webp"
+  ]
+ },
+ {
+  "id": 293,
+  "type_code": 85,
+  "type_title": "직강압 방식 변압기 용량",
+  "part": 2,
+  "years": "13-3",
+  "priority": "금",
+  "book_page": 336,
+  "checkpoint": "직강압 방식: 수전전압을 직접 강압할 때 변압기 용량과 부하설비",
+  "problem_imgs": [
+   "images/sub/293-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/293-s1.webp"
+  ]
+ },
+ {
+  "id": 294,
+  "type_code": 85,
+  "type_title": "직강압 방식 변압기 용량",
+  "part": 2,
+  "years": "13-1",
+  "priority": "금",
+  "book_page": 337,
+  "checkpoint": "직강압 변압기 용량 = 부하설비 용량·수용률로 계산",
+  "problem_imgs": [
+   "images/sub/294-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/294-s1.webp"
+  ]
+ },
+ {
+  "id": 295,
+  "type_code": 85,
+  "type_title": "직강압 방식 변압기 용량",
+  "part": 2,
+  "years": "04-2, 11-1",
+  "priority": "금",
+  "book_page": 338,
+  "checkpoint": "직강압 방식 변압기 용량 산정 · 표준 용량으로 선정",
+  "problem_imgs": [
+   "images/sub/295-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/295-s1.webp"
+  ]
+ },
+ {
+  "id": 296,
+  "type_code": 85,
+  "type_title": "직강압 방식 변압기 용량",
+  "part": 2,
+  "years": "19-3",
+  "priority": "금",
+  "book_page": 338,
+  "checkpoint": "직강압 변압기 용량과 전류 계산",
+  "problem_imgs": [
+   "images/sub/296-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/296-s1.webp"
+  ]
+ },
+ {
+  "id": 297,
+  "type_code": 85,
+  "type_title": "직강압 방식 변압기 용량",
+  "part": 2,
+  "years": "16-3",
+  "priority": "금",
+  "book_page": 339,
+  "checkpoint": "직강압 방식에서 표준 변압기 용량 선정",
+  "problem_imgs": [
+   "images/sub/297-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/297-s1.webp"
+  ]
+ },
+ {
+  "id": 298,
+  "type_code": 85,
+  "type_title": "직강압 방식 변압기 용량",
+  "part": 2,
+  "years": "19-1",
+  "priority": "금",
+  "book_page": 340,
+  "checkpoint": "부하설비표에서 직강압 변압기 용량 산정",
+  "problem_imgs": [
+   "images/sub/298-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/298-s1.webp"
+  ]
+ },
+ {
+  "id": 299,
+  "type_code": 85,
+  "type_title": "직강압 방식 변압기 용량",
+  "part": 2,
+  "years": "24-3",
+  "priority": "금",
+  "book_page": 341,
+  "checkpoint": "직강압 변압기 용량 · 수용률과 역률 적용",
+  "problem_imgs": [
+   "images/sub/299-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/299-s1.webp"
+  ]
+ },
+ {
+  "id": 300,
+  "type_code": 85,
+  "type_title": "직강압 방식 변압기 용량",
+  "part": 2,
+  "years": "23-3",
+  "priority": "금",
+  "book_page": 342,
+  "checkpoint": "직강압 변압기 용량과 부하율",
+  "problem_imgs": [
+   "images/sub/300-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/300-s1.webp"
+  ]
+ },
+ {
+  "id": 301,
+  "type_code": 86,
+  "type_title": "2단 강압 방식 변압기 용량",
+  "part": 2,
+  "years": "11-2",
+  "priority": "금",
+  "book_page": 343,
+  "checkpoint": "2단 강압 방식: 1차·2차 변압기 용량과 부등률 적용",
+  "problem_imgs": [
+   "images/sub/301-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/301-s1.webp"
+  ]
+ },
+ {
+  "id": 302,
+  "type_code": 86,
+  "type_title": "2단 강압 방식 변압기 용량",
+  "part": 2,
+  "years": "09-1",
+  "priority": "금",
+  "book_page": 345,
+  "checkpoint": "2단 강압 방식 변압기 용량 산정",
+  "problem_imgs": [
+   "images/sub/302-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/302-s1.webp"
+  ]
+ },
+ {
+  "id": 303,
+  "type_code": 86,
+  "type_title": "2단 강압 방식 변압기 용량",
+  "part": 2,
+  "years": "23-2",
+  "priority": "금",
+  "book_page": 346,
+  "checkpoint": "2단 강압 방식의 변압기 용량과 부하설비",
+  "problem_imgs": [
+   "images/sub/303-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/303-s1.webp"
+  ]
+ },
+ {
+  "id": 304,
+  "type_code": 86,
+  "type_title": "2단 강압 방식 변압기 용량",
+  "part": 2,
+  "years": "03-2",
+  "priority": "금",
+  "book_page": 347,
+  "checkpoint": "2단 강압 방식 변압기 용량 산정",
+  "problem_imgs": [
+   "images/sub/304-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/304-s1.webp"
+  ]
+ },
+ {
+  "id": 305,
+  "type_code": 86,
+  "type_title": "2단 강압 방식 변압기 용량",
+  "part": 2,
+  "years": "09-2",
+  "priority": "금",
+  "book_page": 348,
+  "checkpoint": "2단 강압 방식 변압기 용량 산정",
+  "problem_imgs": [
+   "images/sub/305-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/305-s1.webp"
+  ]
+ },
+ {
+  "id": 306,
+  "type_code": 86,
+  "type_title": "2단 강압 방식 변압기 용량",
+  "part": 2,
+  "years": "11-3",
+  "priority": "금",
+  "book_page": 349,
+  "checkpoint": "2단 강압 방식 변압기 용량 산정",
+  "problem_imgs": [
+   "images/sub/306-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/306-s1.webp"
+  ]
+ },
+ {
+  "id": 307,
+  "type_code": 86,
+  "type_title": "2단 강압 방식 변압기 용량",
+  "part": 2,
+  "years": "07-2",
+  "priority": "금",
+  "book_page": 350,
+  "checkpoint": "2단 강압 방식 변압기 용량 산정",
+  "problem_imgs": [
+   "images/sub/307-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/307-s1.webp"
+  ]
+ },
+ {
+  "id": 308,
+  "type_code": 86,
+  "type_title": "2단 강압 방식 변압기 용량",
+  "part": 2,
+  "years": "16-1",
+  "priority": "금",
+  "book_page": 351,
+  "checkpoint": "2단 강압 방식 변압기 용량 산정",
+  "problem_imgs": [
+   "images/sub/308-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/308-s1.webp"
+  ]
+ },
+ {
+  "id": 309,
+  "type_code": 86,
+  "type_title": "2단 강압 방식 변압기 용량",
+  "part": 2,
+  "years": "05-1, 17-1",
+  "priority": "금",
+  "book_page": 353,
+  "checkpoint": "2단 강압 방식 변압기 용량 산정",
+  "problem_imgs": [
+   "images/sub/309-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/309-s1.webp"
+  ]
+ },
+ {
+  "id": 310,
+  "type_code": 87,
+  "type_title": "부하설비표에 의한 변압기 용량 선정",
+  "part": 2,
+  "years": "12-3, 20-1",
+  "priority": "금",
+  "book_page": 354,
+  "checkpoint": "부하설비표·전력퓨즈 정격·배전용 변압기 정격 → 변압기 용량 선정 · 역률개선용 콘덴서 용량",
+  "problem_imgs": [
+   "images/sub/310-p1.webp",
+   "images/sub/310-p2.webp",
+   "images/sub/310-p3.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/310-s1.webp",
+   "images/sub/310-s2.webp"
+  ]
+ },
+ {
+  "id": 311,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "14-3, 23-3",
+  "priority": "금",
+  "book_page": 360,
+  "checkpoint": "부하율 = 평균전력 ÷ 최대수요전력 × 100[%]",
+  "problem_imgs": [
+   "images/sub/311-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/311-s1.webp"
+  ]
+ },
+ {
+  "id": 312,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "06-2, 10-2, 18-2, 18-3",
+  "priority": "금",
+  "book_page": 361,
+  "checkpoint": "부하율과 부하곡선 계산",
+  "problem_imgs": [
+   "images/sub/312-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/312-s1.webp"
+  ]
+ },
+ {
+  "id": 313,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "17-1",
+  "priority": "금",
+  "book_page": 362,
+  "checkpoint": "부하곡선에서 부하율 구하기",
+  "problem_imgs": [
+   "images/sub/313-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/313-s1.webp"
+  ]
+ },
+ {
+  "id": 314,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "23-2",
+  "priority": "금",
+  "book_page": 363,
+  "checkpoint": "부하율 및 부하곡선 계산",
+  "problem_imgs": [
+   "images/sub/314-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/314-s1.webp"
+  ]
+ },
+ {
+  "id": 315,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "02-3, 05-1",
+  "priority": "금",
+  "book_page": 365,
+  "checkpoint": "부하곡선 면적으로 일 전력량·부하율 계산",
+  "problem_imgs": [
+   "images/sub/315-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/315-s1.webp"
+  ]
+ },
+ {
+  "id": 316,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "02-1, 13-1",
+  "priority": "금",
+  "book_page": 366,
+  "checkpoint": "부하곡선으로 일 전력량과 부하율 산정",
+  "problem_imgs": [
+   "images/sub/316-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/316-s1.webp",
+   "images/sub/316-s2.webp"
+  ]
+ },
+ {
+  "id": 317,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "16-2, 20-2",
+  "priority": "금",
+  "book_page": 368,
+  "checkpoint": "부하율 및 부하곡선 계산",
+  "problem_imgs": [
+   "images/sub/317-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/317-s1.webp",
+   "images/sub/317-s2.webp"
+  ]
+ },
+ {
+  "id": 318,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "23-1",
+  "priority": "금",
+  "book_page": 370,
+  "checkpoint": "부하곡선에서 최대수요전력·부하율",
+  "problem_imgs": [
+   "images/sub/318-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/318-s1.webp"
+  ]
+ },
+ {
+  "id": 319,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "07-3",
+  "priority": "금",
+  "book_page": 372,
+  "checkpoint": "부하율 및 부하곡선 계산",
+  "problem_imgs": [
+   "images/sub/319-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/319-s1.webp"
+  ]
+ },
+ {
+  "id": 320,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "02-2, 17-3",
+  "priority": "금",
+  "book_page": 374,
+  "checkpoint": "부하율 및 부하곡선 계산",
+  "problem_imgs": [
+   "images/sub/320-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/320-s1.webp"
+  ]
+ },
+ {
+  "id": 321,
+  "type_code": 88,
+  "type_title": "부하율 및 부하곡선",
+  "part": 3,
+  "years": "20-4·5",
+  "priority": "동",
+  "book_page": 376,
+  "checkpoint": "부하율·부하곡선 응용 계산",
+  "problem_imgs": [
+   "images/sub/321-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/321-s1.webp"
+  ]
+ },
+ {
+  "id": 322,
+  "type_code": 89,
+  "type_title": "계약전력",
+  "part": 4,
+  "years": "08-3, 13-2, 24-1",
+  "priority": "금",
+  "book_page": 378,
+  "checkpoint": "계약전력 = 설비용량·수용률·부등률로 산정",
+  "problem_imgs": [
+   "images/sub/322-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/322-s1.webp"
+  ]
+ },
+ {
+  "id": 323,
+  "type_code": 89,
+  "type_title": "계약전력",
+  "part": 4,
+  "years": "18-2",
+  "priority": "금",
+  "book_page": 379,
+  "checkpoint": "계약전력 산정",
+  "problem_imgs": [
+   "images/sub/323-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/323-s1.webp"
+  ]
+ },
+ {
+  "id": 324,
+  "type_code": 90,
+  "type_title": "상정부하에 따른 변압기 용량 선정",
+  "part": 4,
+  "years": "24-1",
+  "priority": "금",
+  "book_page": 380,
+  "checkpoint": "상정부하 = 표준부하[kVA/㎡] × 연면적[㎡]",
+  "problem_imgs": [
+   "images/sub/324-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/324-s1.webp"
+  ]
+ },
+ {
+  "id": 325,
+  "type_code": 90,
+  "type_title": "상정부하에 따른 변압기 용량 선정",
+  "part": 4,
+  "years": "06-3",
+  "priority": "금",
+  "book_page": 381,
+  "checkpoint": "표준부하·수용률·역률로 상정부하 변압기 용량 선정",
+  "problem_imgs": [
+   "images/sub/325-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/325-s1.webp"
+  ]
+ },
+ {
+  "id": 326,
+  "type_code": 90,
+  "type_title": "상정부하에 따른 변압기 용량 선정",
+  "part": 4,
+  "years": "02-2, 07-3, 12-1, 21-1",
+  "priority": "금",
+  "book_page": 382,
+  "checkpoint": "등급별 추정 전원 용량 → 변압기 용량 선정 · 단선 결선도",
+  "problem_imgs": [
+   "images/sub/326-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/326-s1.webp",
+   "images/sub/326-s2.webp"
+  ]
+ },
+ {
+  "id": 327,
+  "type_code": 90,
+  "type_title": "상정부하에 따른 변압기 용량 선정",
+  "part": 4,
+  "years": "05-3, 08-2, 12-2, 20-4·5",
+  "priority": "금",
+  "book_page": 385,
+  "checkpoint": "상정부하·수용률·부등률로 변압기 용량과 계약전력 산정",
+  "problem_imgs": [
+   "images/sub/327-p1.webp",
+   "images/sub/327-p2.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/327-s1.webp",
+   "images/sub/327-s2.webp",
+   "images/sub/327-s3.webp"
+  ]
+ },
+ {
+  "id": 328,
+  "type_code": 90,
+  "type_title": "상정부하에 따른 변압기 용량 선정",
+  "part": 4,
+  "years": "04-2",
+  "priority": "금",
+  "book_page": 389,
+  "checkpoint": "상정부하 → 변압기 용량·전선 굵기·전압강하·피뢰기 정격",
+  "problem_imgs": [
+   "images/sub/328-p1.webp"
+  ],
+  "solution_imgs": [
+   "images/sub/328-s1.webp",
+   "images/sub/328-s2.webp"
+  ]
+ }
+]

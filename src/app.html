@@ -147,7 +147,32 @@
     <div class="empty" id="vidEmpty"><b>조건에 맞는 영상이 없어요</b>검색어를 지우거나 다른 분류를 눌러 보세요.</div>
   </section>
 
+<!-- ================= 수변전 기출 풀이 ================= -->
+  <section class="pane" id="pane-sub" aria-label="수변전 기출 풀이" hidden>
+    <div class="prog">
+      <div class="prow"><span class="plabel">수변전 특성 43문항 · 유형 083~090</span><span class="pval" id="subAll">0/43</span></div>
+      <div class="track"><i id="subBar"></i></div>
+      <div class="pfoot"><span id="subLeft">43문항 남음</span><span class="phint">문제 먼저, 풀이는 접어 둠</span></div>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="subQ" type="search" placeholder="문항 번호·유형·키워드 검색" aria-label="수변전 문제 검색" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div class="switchrow">
+      <button class="switch" id="subUn" type="button" data-act="subUn" aria-pressed="false"><span class="knob"></span>안 푼 문제만</button>
+      <button class="switch" id="subAllOpen" type="button" data-act="subAllOpen" aria-pressed="false"><span class="knob"></span>풀이 모두 열기</button>
+    </div>
+    <div class="chipwrap"><div class="chips" id="subChips"></div></div>
+    <p class="typeintro" id="subIntro"></p>
+    <div class="countline"><span id="subCount">43문항</span></div>
+    <div class="cards" id="subList"></div>
+    <div class="empty" id="subEmpty"><b>조건에 맞는 문제가 없어요</b>검색어를 지우거나 다른 유형을 눌러 보세요.</div>
+  </section>
 </main>
+
+  
 
 <nav class="tabbar" aria-label="학습 탭">
   <div class="tabs" role="tablist">
@@ -167,6 +192,10 @@
       <span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.4h18M3 14.6h18M7.2 5v14M16.8 5v14"/></svg></span>
       <span>쇼츠·기출</span><i class="tprog"><b data-navbar="vid"></b></i>
     </button>
+    <button class="tab" role="tab" type="button" data-tab="sub" aria-selected="false">
+      <span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.6" width="17.6" height="16.8" rx="3"/><path d="M12.6 6.6 8.9 12.2h2.9l-1 4.4 3.7-5.6h-2.9z"/></svg></span>
+      <span>수변전</span><i class="tprog"><b data-navbar="sub"></b></i>
+    </button>
   </div>
 </nav>
 
@@ -180,6 +209,7 @@
       <button class="ghost" type="button" data-reset="ck">단답 98 기록 지우기</button>
       <button class="ghost" type="button" data-reset="note">노트·퀴즈 기록 지우기</button>
       <button class="ghost" type="button" data-reset="video">강의·영상 시청 기록 지우기</button>
+      <button class="ghost" type="button" data-reset="sub">수변전 기출 기록 지우기</button>
     </div>
     <p class="shint">iPhone은 Safari에서 <b>공유 → 홈 화면에 추가</b>를 누르면 앱처럼 전체 화면으로 열립니다. 기록은 이 기기에만 저장돼요.</p>
     <p class="sver" id="buildVer">ELEC STUDY · v1.0</p>
@@ -187,3 +217,11 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="zoom" id="zoom" hidden>
+  <button class="zx" type="button" id="zoomX" aria-label="닫기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img id="zoomImg" src="" alt="">
+  <span class="zh" id="zoomHint">손가락으로 벌려 확대</span>
+</div>

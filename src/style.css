@@ -254,7 +254,7 @@ main{max-width:560px;margin:0 auto;padding:12px 14px 26px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bar);
   -webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);
   border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:560px;margin:0 auto;padding:6px 6px 5px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;max-width:560px;margin:0 auto;padding:6px 6px 5px}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:3px 0 2px;
   color:var(--ink2);font-size:10.5px;font-weight:700;letter-spacing:-.02em;border-radius:10px}
 .tab .tico{height:22px;display:grid;place-items:center}
@@ -299,3 +299,44 @@ main{max-width:560px;margin:0 auto;padding:12px 14px 26px}
   main{padding:16px 18px 30px}
   .chipwrap{margin:0 -18px 10px;padding:0 18px}
 }
+
+/* ---------- 수변전 기출 풀이 ---------- */
+.qnum{font:800 11px/1 var(--mono);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.qpri{font:800 9.5px/1 var(--sans);color:#7A5A12;background:#FBF0CF;border:1px solid #EBD9A2;
+  padding:4px 6px;border-radius:6px;margin-left:auto;letter-spacing:0}
+.qpri.pri-동{color:#7A4426;background:#F7E6DA;border-color:#E8C9B4}
+@media (prefers-color-scheme: dark){
+  .qpri{color:#F5D98A;background:#2A2312;border-color:#4A3D1C}
+  .qpri.pri-동{color:#F0B48A;background:#2A1912;border-color:#4A2E1C}
+}
+.subcard{padding:10px 10px 9px}
+.subcard .qhead{margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.imgwrap{margin:0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:#fff}
+.imgwrap + .imgwrap{margin-top:6px}
+.imgwrap img{display:block;width:100%;height:auto;cursor:zoom-in}
+.solbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:9px 0 0;
+  border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue);
+  border-radius:10px;padding:10px 8px;font-size:12.5px;font-weight:750;letter-spacing:-.01em}
+.solbtn[aria-expanded="true"]{background:var(--card);color:var(--ink2);border-color:var(--line)}
+.solbtn svg{width:15px;height:15px}
+.solbox{margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--line)}
+.solbox[hidden]{display:none}
+.solbox .imgwrap{border-color:var(--line)}
+.subfoot{display:flex;align-items:center;gap:7px;margin-top:9px}
+.subfoot .rnd{border:1px solid var(--line);background:var(--paper-2);color:var(--ink2);
+  border-radius:9px;padding:8px 10px;font-size:11.5px;font-weight:750;line-height:1;white-space:nowrap}
+.subfoot .rnd b{font:800 11px var(--mono);color:var(--blue);margin-left:2px}
+.subfoot .mem{margin-left:auto;padding:8px 11px;font-size:11.5px}
+.subcard.done{border-color:var(--ok-line);background:linear-gradient(180deg,var(--ok-soft),var(--card) 42%)}
+.typeintro{font-size:11.5px;line-height:1.55;color:var(--ink2);margin:0 2px 9px}
+.typeintro b{color:var(--ink)}
+
+/* 이미지 확대 보기 */
+.zoom{position:fixed;inset:0;z-index:90;background:#0B1220;overflow:auto;-webkit-overflow-scrolling:touch}
+.zoom[hidden]{display:none}
+.zoom img{display:block;width:auto;max-width:none;height:auto;margin:0 auto}
+.zoom .zx{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.zoom .zx svg{width:18px;height:18px}
+.zoom .zh{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;
+  color:rgba(255,255,255,.75);font-size:11px;font-weight:600;pointer-events:none}

@@ -11,6 +11,7 @@ ck = json.loads((DATA / "cheatkey.json").read_text("utf-8"))
 pr = json.loads((DATA / "practical.json").read_text("utf-8"))
 g1 = json.loads((DATA / "gichul1.json").read_text("utf-8"))
 g2 = json.loads((DATA / "gichul2.json").read_text("utf-8"))
+sub = json.loads((DATA / "substation_problems.json").read_text("utf-8"))
 
 # --- lectures: number rows in order ---
 lec = []
@@ -36,7 +37,7 @@ for g in g1["groups"] + g2["groups"]:
 data = {
     "ck": {"data": ck["data"], "days": ck["days"]},
     "F": pr["F"], "short": pr["S"], "quiz": pr["Q"], "CATS": pr["CATS"],
-    "lec": lec, "vg": vg,
+    "lec": lec, "vg": vg, "sub": sub,
 }
 payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 payload = payload.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
@@ -53,7 +54,7 @@ html = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>전기 실기 통합 노트</title>
-<meta name="description" content="전기기사 실기 단답 98 · 단답 50 · 퀴즈 30 · 핵심강의 94편 · 쇼츠·기출 165편을 한 곳에 담은 오프라인 학습 노트">
+<meta name="description" content="전기기사 실기 단답 98 · 단답 50 · 퀴즈 30 · 핵심강의 94편 · 쇼츠·기출 165편 · 수변전 특성 43문항 유형별 풀이를 한 곳에 담은 오프라인 학습 노트">
 <meta name="theme-color" content="#F3F7FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A1220" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -81,7 +82,7 @@ html = f"""<!DOCTYPE html>
 manifest = {
     "name": "전기 실기 통합 노트",
     "short_name": "전기실기",
-    "description": "전기기사 실기 단답 98 · 단답 50 · 퀴즈 30 · 강의 94편 · 쇼츠·기출 165편 통합 학습 노트",
+    "description": "전기기사 실기 단답 98 · 단답 50 · 퀴즈 30 · 강의 94편 · 쇼츠·기출 165편 · 수변전 기출 43문항 통합 학습 노트",
     "lang": "ko",
     "dir": "ltr",
     "display": "standalone",
@@ -100,7 +101,7 @@ manifest = {
 (ROOT / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 sw = """/* 전기 실기 통합 노트 — 오프라인 캐시 */
-const CACHE = 'elec-study-v2';
+const CACHE = 'elec-study-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -148,5 +149,5 @@ self.addEventListener('fetch', (e) => {
 
 print("items:", len(data["ck"]["data"]), "ck /", len(pr["F"]), "F /", len(pr["S"]), "S /",
       len(pr["Q"]), "Q /", sum(len(g["rows"]) for g in lec), "lec /",
-      sum(len(g["rows"]) for g in vg), "vid")
+      sum(len(g["rows"]) for g in vg), "vid /", len(sub), "sub")
 print("index.html bytes:", len(html))

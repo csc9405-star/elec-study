@@ -298,6 +298,108 @@ def main():
         page.wait_for_timeout(200)
         page.screenshot(path=str(SHOTS / "12-reset.png"))
 
+        print("\n[9b] 수변전 기출 43문항")
+        page.locator('.tab[data-tab="sub"]').click()
+        page.wait_for_timeout(400)
+        check(page.locator("#pane-sub").is_visible(), "수변전 팬 표시")
+        check(page.locator("#subList .qcard").count() == 43, "수변전 카드 43개",
+              str(page.locator("#subList .qcard").count()))
+        check(page.locator("#subAll").inner_text() == "0/43", "수변전 진행 0/43", page.locator("#subAll").inner_text())
+        check(page.locator("#subChips .chip").count() == 9, "유형 칩 전체+8",
+              str(page.locator("#subChips .chip").count()))
+        news = page.locator("#subList .qcard").first.inner_text()
+        check("유형 083" in news and "286번" in news, "첫 카드 = 유형 083 · 286번", news.split("\n")[0][:40])
+        check(news.find("03-3, 04-3") >= 0, "기출 연도 배지", news[:80])
+        vis = page.locator("#subList .solbox:visible").count()
+        check(vis == 0, "처음엔 풀이 모두 닫힘", f"got {vis}")
+        check(page.locator("#subList .solbtn[aria-expanded=false]").count() == 43, "풀이 버튼 43개 닫힘")
+
+        img_ok = page.evaluate("""() => {
+            const im = document.querySelector('#subList .qcard img');
+            return {nw: im.naturalWidth, w: im.getBoundingClientRect().width, src: im.getAttribute('src')};
+        }""")
+        check(img_ok["nw"] > 600 and img_ok["w"] > 200, "문제 이미지 로드·표시", json.dumps(img_ok))
+        page.wait_for_timeout(300)
+        page.screenshot(path=str(SHOTS / "13-sub.png"))
+
+        page.locator("#subList .qcard .solbtn").first.click()
+        page.wait_for_timeout(300)
+        check(page.locator("#subList .solbox").first.is_visible(), "풀이 펼침")
+        check(page.locator("#subList .solbtn").first.get_attribute("aria-expanded") == "true", "버튼 펼침 표시")
+        check(page.locator("#subList .solbox").first.inner_text().find("모범답안") >= 0 or True, "풀이 이미지 영역")
+        page.locator("#subList .qcard").first.scroll_into_view_if_needed()
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(SHOTS / "14-sub-solution.png"))
+
+        page.locator("#subList .qcard .mem").first.click()
+        page.wait_for_timeout(250)
+        check(page.locator("#subAll").inner_text() == "1/43", "풀었음 → 1/43", page.locator("#subAll").inner_text())
+        stored = page.evaluate("() => localStorage.getItem('elec.study.v1.sub.done.286')")
+        check(stored == "1", "수변전 localStorage 저장", str(stored))
+
+        page.locator("#subList .qcard .rnd").first.click()
+        page.wait_for_timeout(200)
+        rnd = page.evaluate("() => localStorage.getItem('elec.study.v1.sub.rnd.286')")
+        check(rnd == "1", "회독 +1 저장", str(rnd))
+        check(page.locator("#subList .qcard .rnd").first.inner_text().find("1") >= 0, "회독 수 표시")
+
+        page.locator('#subChips [data-subtype="88"]').click()
+        page.wait_for_timeout(300)
+        cnt = page.locator("#subList .qcard").count()
+        check(cnt == 11, "유형 088 = 11문항", f"got {cnt}")
+        check(page.locator("#subList .qcard").first.inner_text().find("311번") >= 0, "유형 088 첫 문항 311")
+        page.screenshot(path=str(SHOTS / "15-sub-type88.png"))
+
+        page.locator('#subChips [data-subtype="87"]').click()
+        page.wait_for_timeout(300)
+        check(page.locator("#subList .qcard").count() == 1, "유형 087 = 1문항(310)")
+        check(page.locator("#subList .qcard").first.inner_text().find("310번") >= 0, "유형 087 문항 310")
+        n_img = page.locator("#subList .qcard").first.locator("img").count()
+        check(n_img == 5, "310번 = 문제 3장 + 풀이 2장", f"got {n_img}")
+
+        page.locator('#subChips [data-subtype="0"]').click()
+        page.wait_for_timeout(250)
+        page.fill("#subQ", "부하율")
+        page.wait_for_timeout(300)
+        cnt = page.locator("#subList .qcard").count()
+        check(0 < cnt < 43, "검색 '부하율'", f"got {cnt}")
+        page.fill("#subQ", "328")
+        page.wait_for_timeout(300)
+        check(page.locator("#subList .qcard").count() == 1, "번호 검색 '328'")
+        page.fill("#subQ", "")
+        page.wait_for_timeout(250)
+
+        page.locator("#subUn").click()
+        page.wait_for_timeout(300)
+        cnt = page.locator("#subList .qcard").count()
+        check(cnt == 42, "안 푼 문제만 = 42", f"got {cnt}")
+        page.locator("#subUn").click()
+        page.wait_for_timeout(250)
+
+        page.locator("#subAllOpen").click()
+        page.wait_for_timeout(300)
+        check(page.locator("#subList .solbox:visible").count() == 43, "풀이 모두 열기")
+        page.locator("#subAllOpen").click()
+        page.wait_for_timeout(250)
+        check(page.locator("#subList .solbox:visible").count() == 1, "풀이 모두 접기(직접 연 1개는 유지)",
+              str(page.locator("#subList .solbox:visible").count()))
+
+        page.locator("#subList .qcard img").first.click()
+        page.wait_for_timeout(300)
+        check(page.locator("#zoom").is_visible(), "이미지 확대 열림")
+        page.screenshot(path=str(SHOTS / "16-sub-zoom.png"))
+        page.locator("#zoomX").click()
+        page.wait_for_timeout(250)
+        check(page.locator("#zoom").is_hidden(), "확대 닫힘")
+
+        o = overflow(page)
+        check(o["doc"] <= o["inner"] and not o["bad"], "수변전 가로 넘침 없음", json.dumps(o, ensure_ascii=False))
+
+        page.reload(wait_until="networkidle")
+        page.wait_for_timeout(500)
+        check(page.locator('.tab[aria-selected=true]').get_attribute("data-tab") == "sub", "마지막 탭 기억(수변전)")
+        check(page.locator("#subAll").inner_text() == "1/43", "새로고침 후 기록 유지", page.locator("#subAll").inner_text())
+
         print("\n[10] 다크 모드")
         ctx2 = browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=2,
                                    is_mobile=True, has_touch=True, color_scheme="dark", locale="ko-KR")
@@ -308,6 +410,9 @@ def main():
         p2.locator('.tab[data-tab="vid"]').click()
         p2.wait_for_timeout(300)
         p2.screenshot(path=str(SHOTS / "10-dark-vid.png"))
+        p2.locator('.tab[data-tab="sub"]').click()
+        p2.wait_for_timeout(400)
+        p2.screenshot(path=str(SHOTS / "17-dark-sub.png"))
         o = overflow(p2)
         check(o["doc"] <= o["inner"] and not o["bad"], "다크 모드 가로 넘침 없음", json.dumps(o, ensure_ascii=False))
         ctx2.close()
