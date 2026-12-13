@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>전기 실기 통합 노트</title>
+<meta name="description" content="전기기사 실기 단답 98 · 단답 50 · 퀴즈 30 · 핵심강의 94편 · 쇼츠·기출 165편을 한 곳에 담은 오프라인 학습 노트">
+<meta name="theme-color" content="#F3F7FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1220" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="전기실기">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+/* 전기 실기 통합 PWA — 스타일 */
+:root{
+  --paper:#F3F7FC;
+  --paper-2:#E8EFF9;
+  --card:#FFFFFF;
+  --bar:rgba(243,247,252,.92);
+  --ink:#0E1B31;
+  --ink2:#586981;
+  --line:#D5E1F1;
+  --line-2:#E9F0F9;
+  --blue:#1D4ED8;
+  --blue-2:#3B82F6;
+  --blue-deep:#12306B;
+  --blue-soft:#E7EEFD;
+  --blue-line:#B9CCF5;
+  --on-blue:#FFFFFF;
+  --amber:#B45309;
+  --amber-soft:#FDF3E1;
+  --amber-line:#EFD9AE;
+  --ok:#0E7C6B;
+  --ok-soft:#E2F5EF;
+  --ok-line:#A7DCCF;
+  --ng:#B3261E;
+  --ng-soft:#FDECEA;
+  --ng-line:#F0BDB8;
+  --hl:#FFF1C9;
+  --shadow:0 1px 2px rgba(14,27,49,.045), 0 10px 24px -22px rgba(14,27,49,.5);
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,"JetBrains Mono",monospace;
+  --top:50px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0A1220;
+    --paper-2:#121E31;
+    --card:#111C2E;
+    --bar:rgba(10,18,32,.9);
+    --ink:#E8F0FC;
+    --ink2:#93A6C4;
+    --line:#22344F;
+    --line-2:#1B2A41;
+    --blue:#56A8FF;
+    --blue-2:#7CC0FF;
+    --blue-deep:#BFDCFF;
+    --blue-soft:#102239;
+    --blue-line:#2B4A72;
+    --on-blue:#04121F;
+    --amber:#F0B65B;
+    --amber-soft:#2A2013;
+    --amber-line:#4A3A1C;
+    --ok:#45D3B4;
+    --ok-soft:#0E2A26;
+    --ok-line:#1F5349;
+    --ng:#FF8A80;
+    --ng-soft:#2C1614;
+    --ng-line:#5A2B27;
+    --hl:#4A3C12;
+    --shadow:0 1px 2px rgba(0,0,0,.25), 0 10px 24px -22px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.55 var(--sans);letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
+button{font-family:inherit;cursor:pointer;color:inherit}
+a{color:var(--blue)}
+svg{display:block}
+
+/* ---------- 상단 ---------- */
+.top{position:sticky;top:0;z-index:40;background:var(--bar);
+  -webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px);
+  border-bottom:1px solid var(--line)}
+.topin{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;
+  height:var(--top);padding:0 14px;padding-top:env(safe-area-inset-top)}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{width:32px;height:32px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(150deg,#12306B,#1D4ED8 60%,#3B82F6);box-shadow:0 3px 10px -4px rgba(29,78,216,.8)}
+.logo svg{width:19px;height:19px;color:#fff}
+.brand h1{font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.brand p{font-size:9.5px;font-weight:600;color:var(--ink2);letter-spacing:.02em}
+.hright{display:flex;align-items:center;gap:8px;margin-left:auto}
+.dday{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.dday b{font:800 15px/1 var(--mono);color:var(--blue);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dday span{font-size:9px;font-weight:650;color:var(--ink2);margin-top:2px;font-variant-numeric:tabular-nums}
+.iconbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;color:var(--ink2);flex:0 0 auto}
+.iconbtn svg{width:17px;height:17px}
+
+/* ---------- 팬 ---------- */
+main{max-width:560px;margin:0 auto;padding:12px 14px 26px}
+.pane[hidden]{display:none}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 12px 10px;margin:0 0 10px;box-shadow:var(--shadow)}
+.prow{display:flex;align-items:baseline;gap:8px}
+.plabel{font-size:11.5px;font-weight:750;color:var(--ink2);letter-spacing:.005em}
+.pval{margin-left:auto;font:800 15px/1 var(--mono);color:var(--blue);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.track{height:7px;border-radius:4px;background:var(--paper-2);overflow:hidden;margin:8px 0 7px;border:1px solid var(--line-2)}
+.track i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--blue-2));transition:width .35s ease}
+.pfoot{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:600;color:var(--ink2)}
+.pfoot .phint{margin-left:auto;opacity:.8;font-weight:500}
+
+.tools{display:flex;gap:7px;margin:0 0 8px}
+.search{display:flex;align-items:center;gap:7px;flex:1 1 auto;min-width:0;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;height:38px;padding:0 10px}
+.search svg{width:15px;height:15px;color:var(--ink2);flex:0 0 auto}
+.search input{border:0;background:none;outline:none;font:inherit;font-size:13.5px;color:var(--ink);width:100%;min-width:0}
+.search input::placeholder{color:var(--ink2);opacity:.66}
+.switchrow{display:flex;gap:7px;margin:0 0 9px;flex-wrap:wrap}
+.switch{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:650;color:var(--ink2);white-space:nowrap}
+.switch .knob{width:26px;height:15px;border-radius:8px;background:var(--line);position:relative;transition:background .2s;flex:0 0 auto}
+.switch .knob::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;
+  background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.switch[aria-pressed="true"]{color:var(--blue);border-color:var(--blue-line);background:var(--blue-soft)}
+.switch[aria-pressed="true"] .knob{background:var(--blue)}
+.switch[aria-pressed="true"] .knob::after{transform:translateX(11px)}
+
+.chipwrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px 10px;padding:0 14px}
+.chipwrap::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:6px;width:max-content;padding:1px 0 2px}
+.chip{display:inline-flex;align-items:baseline;gap:3px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:7px 11px;font-size:12px;font-weight:650;color:var(--ink2);white-space:nowrap}
+.chip b{font:700 10px/1 var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums;opacity:.9}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.chip[aria-pressed="true"] b{color:var(--on-blue);opacity:.78}
+
+.countline{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:650;color:var(--ink2);margin:0 2px 8px}
+.countline .mini{margin-left:auto}
+
+.empty{display:none;text-align:center;padding:28px 16px;border:1.5px dashed var(--line);border-radius:15px;
+  color:var(--ink2);font-size:12.5px;line-height:1.6;background:var(--card)}
+.empty.on{display:block}
+.empty b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+
+/* ---------- 문제 카드 ---------- */
+.cards{display:block}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px 10px;
+  margin:0 0 9px;box-shadow:var(--shadow);transition:border-color .2s,background .2s}
+.qcard.mem-on{border-color:var(--ok-line);background:linear-gradient(180deg,var(--ok-soft),var(--card) 46%)}
+.qhead{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.qn{font:700 10.5px/1 var(--mono);color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);
+  padding:3px 6px;border-radius:6px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.qday{font:650 9.5px/1 var(--mono);color:var(--ink2);letter-spacing:.02em}
+.mem{margin-left:auto;border:1px solid var(--line);background:var(--paper-2);color:var(--ink2);
+  font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:8px;line-height:1}
+.mem[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+@media (prefers-color-scheme: dark){ .mem[aria-pressed="true"]{color:#06201B} }
+.qq{font-size:14.5px;font-weight:700;line-height:1.5;letter-spacing:-.015em;color:var(--ink)}
+.qa{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.62;color:var(--ink)}
+.qa ul,.qa ol{margin:5px 0 2px;padding-left:17px}
+.qa li{margin:3px 0}
+.qa p{margin:5px 0}
+.qa p:first-child{margin-top:0}
+.qa b{color:var(--blue-deep);font-weight:750}
+.qa code{font-family:var(--mono);font-size:12px;background:var(--blue-soft);padding:1px 4px;border-radius:4px}
+.qcard.closed .qa{display:none}
+.hint{display:none;align-items:center;gap:5px;margin-top:8px;font-size:10.5px;font-weight:650;color:var(--blue);opacity:.85}
+.hint span{font-size:11px}
+.qcard.closed .hint{display:flex}
+.qnote{margin:8px 0 0;padding:7px 9px;background:var(--amber-soft);border:1px solid var(--amber-line);
+  border-radius:8px;font-size:12px;line-height:1.5;color:var(--amber)}
+.qnote b{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--amber);margin-right:4px}
+
+/* 공식 카드 */
+.fcard .fttl{font-size:15px;font-weight:800;letter-spacing:-.02em;margin:1px 0 7px}
+.flines{font-family:var(--mono);font-size:12.5px;line-height:1.75;background:var(--paper-2);border:1px solid var(--line-2);
+  border-radius:9px;padding:9px 10px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;color:var(--ink);margin:0}
+.funits{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.funits li{position:relative;padding-left:12px;margin:3px 0}
+.funits li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--blue-line)}
+.feg{margin:8px 0 0;padding:8px 10px;border-radius:9px;background:var(--blue-soft);border:1px solid var(--blue-line);font-size:12.5px;line-height:1.55}
+.feg b{display:block;font:700 9.5px/1 var(--mono);letter-spacing:.05em;color:var(--blue);margin-bottom:4px}
+.feg p{margin:2px 0}
+
+/* ---------- 노트 서브탭 ---------- */
+.subnav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:12px;padding:3px;margin:0 0 11px;position:sticky;top:calc(var(--top) + env(safe-area-inset-top));z-index:25}
+.subnav button{border:0;background:transparent;padding:8px 1px;border-radius:9px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:-.01em}
+.subnav button[aria-selected="true"]{background:var(--card);color:var(--blue);box-shadow:0 1px 3px rgba(14,27,49,.12)}
+.subnav button b{font:700 9.5px var(--mono);font-variant-numeric:tabular-nums;margin-left:1px;opacity:.8}
+.subpane[hidden]{display:none}
+
+/* ---------- 퀴즈 ---------- */
+.qstats{display:flex;align-items:baseline;gap:5px;font-size:11px;font-weight:650;color:var(--ink2);margin:0 2px 9px}
+.qstats b{font:800 13px var(--mono);color:var(--blue)}
+.qstats .qright{margin-left:auto;font:700 11px var(--mono);color:var(--ink2);background:var(--paper-2);border:1px solid var(--line-2);padding:2px 6px;border-radius:6px}
+.sessionNote[hidden]{display:none}
+.sessionNote{font-size:10.5px;font-weight:650;color:var(--amber);background:var(--amber-soft);border:1px solid var(--amber-line);
+  border-radius:8px;padding:6px 9px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.sessionNote button{margin-left:auto;border:0;background:none;color:var(--amber);font-size:10.5px;font-weight:800;text-decoration:underline}
+.opts{display:grid;gap:7px;margin-top:10px}
+.opt{display:flex;align-items:flex-start;gap:9px;text-align:left;width:100%;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:11px;padding:10px 11px;font-size:13.5px;line-height:1.45;color:var(--ink);font-weight:550}
+.opt .k{font:700 10.5px/18px var(--mono);width:18px;height:18px;border-radius:5px;background:var(--card);border:1px solid var(--line);
+  text-align:center;flex:0 0 auto;margin-top:1px;color:var(--ink2)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.ng{background:var(--ng-soft);border-color:var(--ng)}
+.opt.ng .k{background:var(--ng);border-color:var(--ng);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.verdict{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.verdict svg{width:16px;height:16px;flex:0 0 auto}
+.verdict.ok{color:var(--ok)}
+.verdict.ng{color:var(--ng)}
+.exp{margin-top:8px;background:var(--paper-2);border:1px solid var(--line-2);border-radius:10px;padding:9px 10px;
+  font-size:12.5px;line-height:1.58;color:var(--ink2)}
+.exp b{color:var(--ink);font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;margin-right:4px}
+.qnav{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.qnav button{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 0;
+  font-size:12px;font-weight:700;color:var(--ink2)}
+.qnav button:disabled{opacity:.38}
+.qnav .pos{font:700 11px var(--mono);color:var(--ink2);min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.qfoot{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.wtag{font-size:10px;font-weight:700;color:var(--ng);background:var(--ng-soft);border:1px solid var(--ng-line);padding:4px 7px;border-radius:6px}
+.mini{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700;color:var(--ink2)}
+.mini.blue{color:var(--blue);border-color:var(--blue-line);background:var(--blue-soft)}
+.mini:disabled{opacity:.45}
+
+/* ---------- 강의·영상 ---------- */
+.vgroup{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px 6px;margin:0 0 10px;box-shadow:var(--shadow)}
+.vghead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vgname{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.vgtag{font:700 9px/1 var(--mono);letter-spacing:.03em;color:var(--amber);background:var(--amber-soft);
+  border:1px solid var(--amber-line);padding:3px 5px;border-radius:5px}
+.vgprog{margin-left:auto;font:700 10px var(--mono);color:var(--ink2);background:var(--paper-2);border:1px solid var(--line-2);
+  padding:3px 6px;border-radius:6px;font-variant-numeric:tabular-nums}
+.vgprog.done{color:var(--ok);background:var(--ok-soft);border-color:var(--ok-line)}
+.vgdesc{font-size:11.5px;line-height:1.5;color:var(--ink2);margin:4px 0 0}
+.plink{display:flex;align-items:center;gap:5px;margin:8px 0 2px;padding:7px 9px;border-radius:8px;
+  background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber);font-size:11px;font-weight:750;text-decoration:none}
+.vlist{list-style:none;margin:7px 0 0;padding:0}
+.vrow{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--line-2)}
+.vlist .vrow:last-child{border-bottom:0}
+.vnum{font:650 9.5px/1 var(--mono);color:var(--ink2);width:17px;flex:0 0 auto;font-variant-numeric:tabular-nums;opacity:.85}
+.vt{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.38;font-weight:600;color:var(--ink);text-decoration:none;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.vt:active{color:var(--blue)}
+.vdur{font:600 9.5px/1 var(--mono);color:var(--ink2);flex:0 0 auto;opacity:.9;font-variant-numeric:tabular-nums}
+.vchk{width:27px;height:27px;border-radius:8px;border:1px solid var(--line);background:var(--paper-2);color:var(--line);
+  flex:0 0 auto;display:grid;place-items:center}
+.vchk svg{width:14px;height:14px}
+.vchk[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.vchk:active{transform:scale(.94)}
+.vrow.seen .vt{color:var(--ink2);font-weight:550}
+.vrow.seen .vnum{opacity:.5}
+
+/* ---------- 하단 탭 ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bar);
+  -webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:560px;margin:0 auto;padding:6px 6px 5px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:3px 0 2px;
+  color:var(--ink2);font-size:10.5px;font-weight:700;letter-spacing:-.02em;border-radius:10px}
+.tab .tico{height:22px;display:grid;place-items:center}
+.tab svg{width:20px;height:20px}
+.tab[aria-selected="true"]{color:var(--blue)}
+.tprog{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--line);overflow:hidden}
+.tprog b{display:block;height:100%;width:0;background:currentColor;border-radius:2px;opacity:.85;transition:width .3s}
+
+/* ---------- 시트 ---------- */
+.sheetwrap{position:fixed;inset:0;z-index:70}
+.sheetwrap[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(6,12,24,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:84vh;overflow:auto;
+  background:var(--card);border-radius:20px 20px 0 0;border-top:1px solid var(--line);
+  padding:9px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -16px 42px rgba(0,0,0,.28);
+  animation:sheetUp .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.shandle{width:38px;height:4px;border-radius:2px;background:var(--line);margin:2px auto 12px}
+.sheet h2{font-size:15px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.srows{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;font-size:12px;font-weight:650;color:var(--ink2)}
+.srow b{font:700 11px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.srow .strack{grid-column:1/-1;height:5px;border-radius:3px;background:var(--paper-2);overflow:hidden}
+.srow .strack i{display:block;height:100%;background:var(--blue);border-radius:3px;width:0}
+.sacts{display:grid;gap:7px;margin:16px 0 0}
+.ghost{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;
+  font-weight:700;color:var(--ink2);text-align:left}
+.ghost:active{background:var(--line-2)}
+.shint{margin:14px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink2)}
+.shint b{color:var(--ink)}
+.sver{margin:10px 0 0;font:600 9.5px var(--mono);color:var(--ink2);opacity:.7;text-align:center;letter-spacing:.03em}
+
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  background:#0E1B31;color:#fff;font-size:12px;font-weight:650;padding:8px 14px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:88vw;text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme: dark){.toast{background:#E8F0FC;color:#0A1220}}
+
+@media (min-width:640px){
+  body{font-size:15px}
+  main{padding:16px 18px 30px}
+  .chipwrap{margin:0 -18px 10px;padding:0 18px}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.4 2 4.8 13.2a.7.7 0 0 0 .55 1.13h4.4l-1.5 7.1a.55.55 0 0 0 .98.45l8.6-11.2a.7.7 0 0 0-.55-1.13h-4.4l1.5-7.1A.55.55 0 0 0 13.4 2z"/></svg>
+      </span>
+      <div>
+        <h1>전기 실기</h1>
+        <p>실기 통합 노트</p>
+      </div>
+    </div>
+    <div class="hright">
+      <div class="dday" id="dday"><b>D-</b><span>2027.04.18</span></div>
+      <button class="iconbtn" id="btnSheet" type="button" aria-label="학습 진행과 설정" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ================= 단답 98 ================= -->
+  <section class="pane" id="pane-ck" aria-label="단답 98">
+    <div class="prog">
+      <div class="prow"><span class="plabel">단답 98 · 전기치트키 DAY 1~14</span><span class="pval" id="ckAll">0/98</span></div>
+      <div class="track"><i id="ckBar"></i></div>
+      <div class="pfoot"><span id="ckLeft">98문항 남음</span><span class="phint">카드를 누르면 답이 열려요</span></div>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="ckQ" type="search" placeholder="문항·키워드 검색" aria-label="단답 98 검색" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div class="switchrow">
+      <button class="switch" id="ckHide" type="button" data-act="ckHide" aria-pressed="true"><span class="knob"></span>답 가리기</button>
+      <button class="switch" id="ckUnmem" type="button" data-act="ckUnmem" aria-pressed="false"><span class="knob"></span>안 외운 것만</button>
+    </div>
+    <div class="chipwrap"><div class="chips" id="ckChips"></div></div>
+    <div class="countline"><span id="ckCount">98문항</span></div>
+    <div class="cards" id="ckList"></div>
+    <div class="empty" id="ckEmpty"><b>조건에 맞는 문항이 없어요</b>검색어를 지우거나 다른 DAY를 눌러 보세요.</div>
+  </section>
+
+  <!-- ================= 노트·퀴즈 ================= -->
+  <section class="pane" id="pane-note" aria-label="노트와 퀴즈" hidden>
+    <div class="subnav" id="noteSub" role="tablist" aria-label="노트 종류">
+      <button type="button" role="tab" data-sub="formula" aria-selected="true">공식 <b>6</b></button>
+      <button type="button" role="tab" data-sub="short" aria-selected="false">단답 <b>50</b></button>
+      <button type="button" role="tab" data-sub="quiz" aria-selected="false">퀴즈 <b>30</b></button>
+      <button type="button" role="tab" data-sub="wrong" aria-selected="false">오답 <b id="wrongBadge">0</b></button>
+    </div>
+
+    <div class="subpane" id="sub-formula" data-sub="formula">
+      <div class="prog">
+        <div class="prow"><span class="plabel">핵심 공식 6선</span><span class="pval" id="fAll">0/6</span></div>
+        <div class="track"><i id="fBar"></i></div>
+        <div class="pfoot"><span>계산 문제의 뼈대 · 외운 공식은 체크</span></div>
+      </div>
+      <div class="cards" id="fList"></div>
+    </div>
+
+    <div class="subpane" id="sub-short" data-sub="short" hidden>
+      <div class="prog">
+        <div class="prow"><span class="plabel">단답 50선</span><span class="pval" id="shAll">0/50</span></div>
+        <div class="track"><i id="shBar"></i></div>
+        <div class="pfoot"><span id="shLeft">50문항 남음</span><span class="phint">답 가리기로 자문자답</span></div>
+      </div>
+      <div class="tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="shQ" type="search" placeholder="단답 50 검색" aria-label="단답 50 검색" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="switchrow">
+        <button class="switch" id="shHide" type="button" data-act="shHide" aria-pressed="true"><span class="knob"></span>답 가리기</button>
+        <button class="switch" id="shUnmem" type="button" data-act="shUnmem" aria-pressed="false"><span class="knob"></span>안 외운 것만</button>
+      </div>
+      <div class="chipwrap"><div class="chips" id="shChips"></div></div>
+      <div class="cards" id="shList"></div>
+      <div class="empty" id="shEmpty"><b>조건에 맞는 단답이 없어요</b>검색어를 지우거나 다른 분야를 눌러 보세요.</div>
+    </div>
+
+    <div class="subpane" id="sub-quiz" data-sub="quiz" hidden>
+      <div class="qstats"><span>맞힘 <b id="quizOk">0</b></span><span class="qright" id="quizRate">0 푼 · 0%</span></div>
+      <div class="chipwrap"><div class="chips" id="quizChips"></div></div>
+      <p class="sessionNote" id="quizNote" hidden></p>
+      <div id="quizCard"></div>
+    </div>
+
+    <div class="subpane" id="sub-wrong" data-sub="wrong" hidden>
+      <div class="prog">
+        <div class="prow"><span class="plabel">오답노트</span><span class="pval" id="wrongCount">0문항</span></div>
+        <div class="track"><i id="wrongBar"></i></div>
+        <div class="pfoot"><span>틀린 문제가 자동으로 쌓여요</span></div>
+      </div>
+      <div class="switchrow">
+        <button class="mini blue" id="btnWrongSession" type="button">오답만 이어 풀기 →</button>
+      </div>
+      <div class="cards" id="wrongList"></div>
+      <div class="empty" id="wrongEmpty"><b>오답이 없어요</b>퀴즈에서 틀린 문제가 여기에 자동으로 쌓입니다.</div>
+    </div>
+  </section>
+
+  <!-- ================= 핵심강의 ================= -->
+  <section class="pane" id="pane-lec" aria-label="핵심강의" hidden>
+    <div class="prog">
+      <div class="prow"><span class="plabel">전기뿌수기 실기 강의 94편</span><span class="pval" id="lecAll">0/94</span></div>
+      <div class="track"><i id="lecBar"></i></div>
+      <div class="pfoot"><span id="lecLeft">94편 남음</span><span class="phint">제목을 누르면 유튜브로 열려요</span></div>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="lecQ" type="search" placeholder="강의 제목 검색 (예: 결선, 역률)" aria-label="강의 검색" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div class="switchrow">
+      <button class="switch" id="lecUnseen" type="button" data-act="lecUnseen" aria-pressed="false"><span class="knob"></span>안 본 것만</button>
+    </div>
+    <div class="chipwrap"><div class="chips" id="lecChips"></div></div>
+    <div class="countline"><span id="lecCount">94편</span></div>
+    <div id="lecList"></div>
+    <div class="empty" id="lecEmpty"><b>조건에 맞는 강의가 없어요</b>검색어를 지우거나 다른 분류를 눌러 보세요.</div>
+  </section>
+
+  <!-- ================= 쇼츠·기출 ================= -->
+  <section class="pane" id="pane-vid" aria-label="쇼츠와 기출" hidden>
+    <div class="prog">
+      <div class="prow"><span class="plabel">쇼츠·개념·기출 165편</span><span class="pval" id="vidAll">0/165</span></div>
+      <div class="track"><i id="vidBar"></i></div>
+      <div class="pfoot"><span id="vidLeft">165편 남음</span><span class="phint">쇼츠 36 · 개념 50 · 기출 79</span></div>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="vidQ" type="search" placeholder="제목으로 찾기 (예: 코로나, 결선)" aria-label="영상 검색" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div class="switchrow">
+      <button class="switch" id="vidUnseen" type="button" data-act="vidUnseen" aria-pressed="false"><span class="knob"></span>안 본 것만</button>
+    </div>
+    <div class="chipwrap"><div class="chips" id="vidChips"></div></div>
+    <div class="countline"><span id="vidCount">165편</span></div>
+    <div id="vidList"></div>
+    <div class="empty" id="vidEmpty"><b>조건에 맞는 영상이 없어요</b>검색어를 지우거나 다른 분류를 눌러 보세요.</div>
+  </section>
+
+</main>
+
+<nav class="tabbar" aria-label="학습 탭">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" type="button" data-tab="ck" aria-selected="true">
+      <span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.4"/><path d="M7 9h10M7 12.5h10M7 16h6"/></svg></span>
+      <span>단답 98</span><i class="tprog"><b data-navbar="ck"></b></i>
+    </button>
+    <button class="tab" role="tab" type="button" data-tab="note" aria-selected="false">
+      <span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.6A1.6 1.6 0 0 1 5.6 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.6A1.6 1.6 0 0 1 4 15.4z"/><path d="M20 5.6A1.6 1.6 0 0 0 18.4 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.4a1.6 1.6 0 0 0 1.6-1.6z"/></svg></span>
+      <span>노트·퀴즈</span><i class="tprog"><b data-navbar="note"></b></i>
+    </button>
+    <button class="tab" role="tab" type="button" data-tab="lec" aria-selected="false">
+      <span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M10.4 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg></span>
+      <span>핵심강의</span><i class="tprog"><b data-navbar="lec"></b></i>
+    </button>
+    <button class="tab" role="tab" type="button" data-tab="vid" aria-selected="false">
+      <span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.4h18M3 14.6h18M7.2 5v14M16.8 5v14"/></svg></span>
+      <span>쇼츠·기출</span><i class="tprog"><b data-navbar="vid"></b></i>
+    </button>
+  </div>
+</nav>
+
+<div class="sheetwrap" id="sheetWrap" hidden>
+  <div class="scrim" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="학습 진행과 설정">
+    <div class="shandle"></div>
+    <h2>학습 진행</h2>
+    <div class="srows" id="sheetRows"></div>
+    <div class="sacts">
+      <button class="ghost" type="button" data-reset="ck">단답 98 기록 지우기</button>
+      <button class="ghost" type="button" data-reset="note">노트·퀴즈 기록 지우기</button>
+      <button class="ghost" type="button" data-reset="video">강의·영상 시청 기록 지우기</button>
+    </div>
+    <p class="shint">iPhone은 Safari에서 <b>공유 → 홈 화면에 추가</b>를 누르면 앱처럼 전체 화면으로 열립니다. 기록은 이 기기에만 저장돼요.</p>
+    <p class="sver" id="buildVer">ELEC STUDY · v1.0</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var D = {"ck":{"data":[{"n":5,"d":1,"q":"지중전선로를 시설하는 방법 3가지를 쓰시오.","a":"\n<ul>\n<li><b>① 직접매설식<\/b> — 땅을 파서 방호물을 깐 뒤 전선을 넣고 흙으로 덮는 방식<\/li>\n<li><b>② 관로식<\/b> — 관(파이프)을 묻고 그 속에 전선을 넣는 방식<\/li>\n<li><b>③ 암거식<\/b> — 지하에 콘크리트 터널(암거)을 만들어 벽에 전선을 고정하는 방식<\/li>\n<\/ul>"},{"n":6,"d":1,"q":"지중 송전선로 설명의 빈칸을 채우시오. — 직접매설식으로 시설하는 경우 매설깊이는 ( ① ) 이상, 다만 차량 기타 중량물의 압력을 받을 우려가 없는 장소에서는 ( ② ) 이상.","a":"\n<ul>\n<li>① <b>1 m<\/b> 이상<\/li>\n<li>② <b>0.6 m<\/b> 이상<\/li>\n<\/ul>\n<p>매설깊이를 확보할 수 없을 때는 <b>위험 표시<\/b>를 하고, 차량 등 중량물의 압력에 견디는 재료(방호판)를 사용한다.<\/p>","note":"관로식은 ‘압력을 받을 우려가 있는 곳’이 원칙, 직접매설식은 ‘압력을 받을 우려가 없는 곳’이 예외 — 두 기준의 방향이 반대라 헷갈리는 부분."},{"n":7,"d":1,"q":"지중전선로의 전선으로 무엇을 사용하는가?","a":"\n<p><b>케이블<\/b>을 사용한다.<\/p>\n<p>흙·습기와 접촉해 누전 위험이 커지므로, 절연성능이 절연전선보다 우수한 케이블을 쓴다.<\/p>"},{"n":9,"d":1,"q":"지중전선로를 가공전선로와 비교해 장점 4가지와 단점 4가지를 쓰시오.","a":"\n<p><b>장점<\/b><\/p>\n<ul>\n<li>① 태풍·비 등 <b>기상조건의 영향을 거의 받지 않는다<\/b><\/li>\n<li>② 외부 노출이 적어 보수·점검 작업이 적다<\/li>\n<li>③ 중력의 부담이 없어 <b>회선 구성이 자유롭다<\/b><\/li>\n<li>④ 케이블·관로·흙에 덮여 <b>유도장해가 경감<\/b>된다<\/li>\n<\/ul>\n<p><b>단점<\/b><\/p>\n<ul>\n<li>① 방열이 어려워 <b>송전용량이 작다<\/b><\/li>\n<li>② 굴착·암거 시공으로 <b>건설비가 높다<\/b><\/li>\n<li>③ 굴착 공사 때문에 <b>공사기간이 길다<\/b><\/li>\n<li>④ <b>고장점 발견과 보수가 어렵다<\/b><\/li>\n<\/ul>"},{"n":11,"d":1,"q":"계통의 단락용량을 경감하는 대책 3가지를 쓰시오.","a":"\n<ul>\n<li>① <b>고임피던스 기기<\/b>를 채용한다<\/li>\n<li>② <b>한류리액터<\/b>를 설치한다<\/li>\n<li>③ 계통을 <b>분할<\/b>한다<\/li>\n<\/ul>\n<p>단락용량은 단락전류에 비례하고, 단락전류는 전압/임피던스이므로 임피던스를 키우는 것이 핵심.<\/p>"},{"n":15,"d":1,"q":"이중모선의 장점을 쓰시오.","a":"\n<p>모선이 2개이므로 <b>한쪽 모선이 고장 나거나 점검할 때 다른 모선으로 전력을 공급<\/b>할 수 있다.<\/p>\n<p>→ 전력공급을 중단하지 않고 점검·보수할 수 있다.<\/p>"},{"n":16,"d":1,"q":"모선전환용 차단기를 설치하는 목적을 쓰시오.","a":"\n<p>이중모선에서 한쪽 모선을 점검·보수할 때, <b>전력공급을 중단하지 않고 부하를 다른 모선으로 전환<\/b>하기 위해서.<\/p>\n<p>→ 이중모선에 사용하며, 목적은 이중모선의 장점과 같다(무정전 점검).<\/p>"},{"n":24,"d":1,"q":"스폿네트워크 수전방식을 설명하고 장점 4가지를 쓰시오.","a":"\n<p><b>정의<\/b> — 전용 배전용 변전소로부터 <b>2회선 이상의 배전선<\/b>으로 수전하고, 전용 네트워크 변압기의 <b>2차측을 상시 병렬운전<\/b>하는 방식.<\/p>\n<p><b>장점<\/b><\/p>\n<ul>\n<li>① 2회선 이상이므로 <b>무정전 공급이 가능<\/b>해 신뢰도가 높다<\/li>\n<li>② 여러 변압기가 함께 부하를 분담해 <b>전압변동이 작다<\/b><\/li>\n<li>③ <b>부하가 증가해도 적응성<\/b>이 좋다<\/li>\n<li>④ 부하밀도가 높은 지역에 적합하다(설비 이용률이 높다)<\/li>\n<\/ul>"},{"n":27,"d":2,"q":"역률 개선의 원리를 간단히 설명하시오.","a":"\n<p>부하와 <b>병렬로 전력용 콘덴서<\/b>를 설치하면, 콘덴서의 <b>진상 무효전류(IC)<\/b>가 유도성 부하의 <b>지상 무효전류(IL)<\/b>를 상쇄한다.<\/p>\n<p>→ 무효분 전류가 줄어 <b>선로전류가 감소<\/b>하고 역률이 개선된다. (결국 무효전류를 줄여 선로전류를 줄이는 것)<\/p>"},{"n":28,"d":2,"q":"역률이 저하될 때 수용가가 입는 손실 3가지를 쓰시오.","a":"\n<ul>\n<li>① <b>전력손실 증가<\/b> (P = I²R, 전류가 커지므로)<\/li>\n<li>② <b>전압강하 증가<\/b><\/li>\n<li>③ <b>전기요금 증가<\/b> — 같은 설비를 쓰려면 더 큰 수전설비 용량이 필요<\/li>\n<\/ul>"},{"n":29,"d":2,"q":"전력용 콘덴서를 설치하는 목적 4가지를 쓰시오.","a":"\n<ul>\n<li>① <b>역률 개선<\/b><\/li>\n<li>② <b>전력손실 경감<\/b><\/li>\n<li>③ <b>전압강하 경감<\/b><\/li>\n<li>④ <b>수전설비 용량의 여유<\/b> 확보(전기요금 경감)<\/li>\n<\/ul>\n<p>전압을 일정하게 두고 전류가 줄면 공급 전력이 줄어, 같은 기기를 더 작은 설비로 돌릴 수 있다.<\/p>"},{"n":31,"d":2,"q":"경부하 시 콘덴서를 과잉 투입(과보상)했을 때의 결점 4가지를 쓰시오.","a":"\n<ul>\n<li>① 콘덴서의 진상 무효전력이 남아 <b>단자전압이 상승<\/b>한다<\/li>\n<li>② <b>역률이 오히려 저하<\/b>된다<\/li>\n<li>③ <b>전력손실이 증가<\/b>한다<\/li>\n<li>④ 이상전류(고조파)로 <b>계전기가 오동작<\/b>하거나 사고가 발생한다<\/li>\n<\/ul>","note":"②와 ③은 역률 저하 → 전류 증가 → 손실 증가로 이어지는 같은 흐름."},{"n":32,"d":2,"q":"콘덴서 설치로 발생하는 제5고조파를 없애는 대책을 쓰시오.","a":"\n<p>콘덴서에 <b>직렬리액터<\/b>를 설치한다.<\/p>\n<ul>\n<li>조건 — 5ωL ≥ 1/(5ωC)<\/li>\n<li>리액터 용량 — 콘덴서 용량의 <b>4%<\/b>(이론값), 실무에서는 여유를 두어 <b>6%<\/b> 정도로 선정<\/li>\n<\/ul>"},{"n":33,"d":2,"q":"전력용 콘덴서에 직렬로 설치하는 리액터의 용량을 계산하시오.","a":"\n<p>5ωL = 1/(5ωC) 에서 <b>L = 1/(25ω²C)<\/b><\/p>\n<p>→ 리액터 용량 = <b>0.04 × 콘덴서 용량 = 4%<\/b> (실무는 약 6%)<\/p>","note":"‘5고조파를 잡으려다 몸이 남아난다’ → 이론 4%, 실무 6%로 외운다."},{"n":48,"d":2,"q":"모선·간선에 고조파전류를 발생시키는 기기가 있을 때 고조파 억제대책 5가지를 쓰시오.","a":"\n<ul>\n<li>① 전력변환장치의 <b>펄스 수를 증가<\/b>시킨다(다상화)<\/li>\n<li>② <b>고조파 필터<\/b>를 설치한다<\/li>\n<li>③ 전력용 콘덴서에 <b>직렬리액터<\/b>를 설치한다<\/li>\n<li>④ <b>복도체·다도체<\/b>를 사용한다(코로나 방지)<\/li>\n<li>⑤ 변압기를 <b>Δ결선<\/b>으로 한다(3고조파를 내부 순환)<\/li>\n<\/ul>"},{"n":59,"d":3,"q":"분기회로의 과전류보호장치를 분기점에서 몇 m 이내에 시설할 수 있는가?","a":"\n<p><b>3 m 이내<\/b><\/p>\n<p>원칙은 분기점에 바로 시설하는 것이고, 불가피한 경우 3 m까지 허용된다.<\/p>\n<ul>\n<li>분기점과 보호장치 사이에 분기회로·콘센트 등이 없을 것<\/li>\n<li>단락·화재·인체 위험을 최소화할 위치일 것<\/li>\n<li>전원측 보호장치(P1)로 분기회로가 보호되지 않을 것<\/li>\n<\/ul>"},{"n":62,"d":3,"q":"전압강하가 표의 값을 초과하는 것을 허용할 수 있는 경우 2가지를 쓰시오.","a":"\n<ul>\n<li>① <b>전동기를 기동할 때<\/b> — 기동 시 큰 전류가 흘러 전압강하가 커진다<\/li>\n<li>② <b>순시(돌입)전류가 흐르는 경우<\/b> — 차단기 투입 등으로 전류가 순간적으로 크게 흐를 때<\/li>\n<\/ul>\n<p>설비 특성상 순간적으로 큰 전류가 흐르는 경우에 한해 표의 최솟값을 예외로 허용한다.<\/p>"},{"n":79,"d":4,"q":"양호한 일반조명에서 등 간격은 등 높이의 몇 배 이내로 하는가?","a":"\n<p><b>S ≤ 1.5 H<\/b> (작업면에서 등까지의 높이 H의 1.5배 이내)<\/p>\n<p>1.5배 이내면 조명의 원형 확산이 서로 겹쳐 균일한 조도를 얻고, 넘으면 빛이 닿지 않는 부분이 생긴다.<\/p>"},{"n":82,"d":4,"q":"60Hz용 형광방전등을 50Hz에서 사용하면 광속과 점등시간은 어떻게 변하는가?","a":"\n<ul>\n<li>① <b>광속(밝기) 증가<\/b> — 주파수 저하 → 리액턴스 감소 → 전류 증가<\/li>\n<li>② <b>점등시간 지연<\/b> — 점등에 필요한 고전압 확립 능력이 저하<\/li>\n<\/ul>"},{"n":85,"d":4,"q":"단상 유도전동기를 기동방식에 따라 분류하면 4가지이다. 쓰시오.","a":"\n<ul>\n<li>① <b>반발기동형<\/b><\/li>\n<li>② <b>콘덴서기동형<\/b><\/li>\n<li>③ <b>분상기동형<\/b><\/li>\n<li>④ <b>셰이딩코일형<\/b><\/li>\n<\/ul>"},{"n":87,"d":4,"q":"단상 유도전동기의 기동방식별 역회전 방법을 쓰시오.","a":"\n<ul>\n<li>① <b>반발기동형<\/b> — 브러시 위치를 이동한다<\/li>\n<li>② <b>분상기동형<\/b> — 기동권선의 접속을 반대로 바꾼다<\/li>\n<li>③ <b>셰이딩코일형<\/b> — <b>역회전 불가<\/b><\/li>\n<\/ul>"},{"n":88,"d":4,"q":"분상기동형 단상 유도전동기의 회전방향을 바꾸는 방법을 쓰시오.","a":"\n<p><b>기동권선(보조권선)의 접속을 반대로 바꾼다.<\/b><\/p>\n<p>주권선과 기동권선의 전류 위상차가 반전되어 회전자계의 방향이 바뀐다.<\/p>"},{"n":94,"d":4,"q":"Y-Δ 기동을 설명하시오.","a":"\n<p>기동 시에는 <b>Y결선<\/b>으로 전압을 1/√3로 낮추어 기동하고, 기동이 끝나 안정되면 <b>Δ결선<\/b>으로 운전한다.<\/p>\n<ul>\n<li>전압 1/√3 → <b>기동전류 1/3<\/b><\/li>\n<li>기동 특성이 개선된다<\/li>\n<\/ul>"},{"n":95,"d":4,"q":"Y-Δ 기동전류는 전전압(직입) 기동전류의 몇 배인가?","a":"\n<p><b>1/3 배<\/b><\/p>\n<p>Y결선에서는 상전압이 1/√3이 되므로 전류는 (1/√3)² = 1/3로 줄어 안전하다.<\/p>"},{"n":96,"d":4,"q":"Y-Δ 기동으로 전동기를 기동·운전하는 순서를 쓰시오.","a":"\n<p>① 정지 상태에서 <b>Y결선(기동결선)<\/b>으로 기동 → ② 일정 시간 후 <b>Δ결선(운전결선)<\/b>으로 절환해 운전<\/p>","note":"Y = 기동(Start) 결선, Δ = 운전(Run) 결선."},{"n":101,"d":5,"q":"전기기기의 방폭구조 4가지를 쓰시오.","a":"\n<ul>\n<li>① <b>내압방폭구조<\/b> — 용기 내부 폭발이 외부로 퍼지지 않도록 견디는 구조<\/li>\n<li>② <b>유입방폭구조<\/b> — 불꽃이 생기는 부분을 절연유에 담근 구조<\/li>\n<li>③ <b>압력방폭구조<\/b> — 내부를 신선한 공기·질소로 가압해 외부 가스 유입을 막는 구조<\/li>\n<li>④ <b>안전증방폭구조<\/b> — 정상운전에서 불꽃·과열이 생기지 않도록 고급 부품과 충분한 간격으로 만든 구조<\/li>\n<\/ul>"},{"n":113,"d":5,"q":"비상용 동기발전기의 병렬운전 조건 4가지를 쓰시오.","a":"\n<ul>\n<li>① 기전력의 <b>크기<\/b>가 같을 것<\/li>\n<li>② 기전력의 <b>위상<\/b>이 같을 것<\/li>\n<li>③ 기전력의 <b>파형<\/b>이 같을 것<\/li>\n<li>④ 기전력의 <b>주파수<\/b>가 같을 것<\/li>\n<\/ul>"},{"n":117,"d":5,"q":"상용전원과 비상전원 운전 시 주의사항 — 두 전원이 동시에 투입되지 않도록 ( ① )을 설치하고, 정전 시 비상전원으로 자동 전환되도록 ( ② )를 설치한다.","a":"\n<ul>\n<li>① <b>인터록(상호 차단장치)<\/b><\/li>\n<li>② <b>자동절환장치<\/b><\/li>\n<\/ul>\n<p>두 전원은 전압·위상의 품질이 달라 동시에 투입되면 단락사고와 같은 대형 사고가 된다.<\/p>"},{"n":119,"d":5,"q":"단락비가 큰 동기발전기의 특성을 쓰시오.","a":"\n<ul>\n<li>① 기계의 <b>치수(크기)가 커진다<\/b><\/li>\n<li>② <b>가격이 높아진다<\/b><\/li>\n<li>③ 철손·풍손이 증가해 <b>효율이 저하<\/b>된다<\/li>\n<li>④ <b>전압변동률이 작고 안정도가 높다<\/b><\/li>\n<\/ul>"},{"n":123,"d":6,"q":"무부하시험과 단락시험으로 변압기 효율을 계산하는 방법을 설명하시오.","a":"\n<ul>\n<li><b>무부하시험<\/b> → <b>철손<\/b> 측정 (2차 개방)<\/li>\n<li><b>단락시험<\/b> → <b>동손<\/b> 측정 (2차 단락)<\/li>\n<\/ul>\n<p>η = 출력 / (출력 + 철손 + 동손) × 100 [%]<\/p>"},{"n":124,"d":6,"q":"변압기의 최대효율 조건을 쓰시오.","a":"\n<p><b>철손 = 동손<\/b> 일 때 (무부하손 = 부하손)<\/p>"},{"n":125,"d":6,"q":"변압기의 무부하손과 부하손을 설명하시오.","a":"\n<ul>\n<li><b>무부하손<\/b> — 부하 유무와 관계없이 발생하는 손실, 대표적으로 <b>철손<\/b><\/li>\n<li><b>부하손<\/b> — 부하전류의 크기에 따라 변하는 손실, 대표적으로 <b>동손<\/b>(권선 저항 손실)<\/li>\n<\/ul>"},{"n":146,"d":6,"q":"가스절연개폐장치(GIS)의 특성 5가지를 쓰시오. (경제성·비용 제외)","a":"\n<ul>\n<li>① SF6 가스의 우수한 절연성능 → 절연거리 축소 → <b>소형화<\/b><\/li>\n<li>② <b>활선부가 밀폐<\/b>되어 안전성이 높다<\/li>\n<li>③ 외기·오염의 영향을 받지 않아 <b>신뢰성이 높다<\/b><\/li>\n<li>④ <b>소음이 적고 환경과 조화<\/b>된다<\/li>\n<li>⑤ 밀폐구조로 외관 점검이 어려워 <b>고장 조기발견이 어렵다<\/b>(단점)<\/li>\n<\/ul>"},{"n":160,"d":6,"q":"운전 중인 CT의 2차측을 개방해서는 안 되는 이유를 쓰시오.","a":"\n<p>1차 부하전류가 전부 <b>여자전류<\/b>가 되어 철심의 자속이 커지고, 2차측에 <b>고전압이 유기<\/b>되어 CT의 절연이 파괴(소손)된다.<\/p>"},{"n":161,"d":6,"q":"운전 중인 CT 2차측 기기를 교체할 때 우선 조치와 그 이유를 쓰시오.","a":"\n<p><b>조치<\/b> — 2차측을 <b>단락<\/b>한다.<\/p>\n<p><b>이유<\/b> — 2차를 개방하면 1차 전류가 여자전류가 되어 자속이 커지고, 2차측에 고전압이 유기되어 절연이 파괴된다.<\/p>"},{"n":162,"d":6,"q":"운전 중인 CT 2차측 계기를 교체하는 순서를 쓰시오.","a":"\n<ul>\n<li>① CT <b>2차측을 단락<\/b>한다<\/li>\n<li>② 사용 중인 전류계를 제거하고 <b>새 계기로 교체<\/b>한다<\/li>\n<li>③ <b>단락선을 제거<\/b>한다<\/li>\n<\/ul>"},{"n":164,"d":6,"q":"CT의 비오차(ratio error)를 정의하고 공식을 쓰시오.","a":"\n<p>공칭변류비와 실제변류비의 차이를 <b>실제변류비에 대한 백분율<\/b>로 나타낸 것.<\/p>\n<p>비오차 = (공칭변류비 − 실제변류비) / 실제변류비 × 100 [%]<\/p>","note":"기준은 항상 ‘실제 측정값’."},{"n":165,"d":6,"q":"CT의 과전류강도를 설명하시오. — 열적 과전류강도 S와 기계적 과전류강도","a":"\n<ul>\n<li><b>열적 과전류강도<\/b> — S = Sn·√t (Sn: 정격과전류, t: 통전시간[초]). 통전시간이 길수록 강도는 작아진다<\/li>\n<li><b>기계적 과전류강도<\/b> — 전자기력에 견디는 1차전류의 최대치로, <b>열적 과전류강도의 2.5배<\/b><\/li>\n<\/ul>"},{"n":169,"d":6,"q":"Y-Δ 결선 변압기를 비율차동계전기로 보호할 때 CT를 어떻게 결선하는가?","a":"\n<p>변압기 결선과 <b>반대<\/b>로 결선한다.<\/p>\n<ul>\n<li>변압기 <b>Y결선측 → CT는 Δ결선<\/b><\/li>\n<li>변압기 <b>Δ결선측 → CT는 Y결선<\/b><\/li>\n<\/ul>\n<p>변압기 결선에 따라 생기는 <b>30° 위상차를 보상<\/b>하기 위해서.<\/p>"},{"n":173,"d":7,"q":"차단기(CB)의 기능을 쓰시오.","a":"\n<p>① <b>부하전류를 개폐<\/b>하고, ② <b>고장전류(단락·과부하)를 차단<\/b>한다.<\/p>"},{"n":175,"d":7,"q":"다음 차단기의 명칭을 쓰시오. — OCB, ABB, GCB, MBB","a":"\n<ul>\n<li><b>OCB<\/b> — 유입차단기(절연유로 소호)<\/li>\n<li><b>ABB<\/b> — 공기폭발차단기(Air Blast, 압축공기를 분사해 소호)<\/li>\n<li><b>GCB<\/b> — 가스차단기(SF6)<\/li>\n<li><b>MBB<\/b> — 자기차단기(자기력으로 소호)<\/li>\n<\/ul>"},{"n":176,"d":7,"q":"ACB의 우리말 명칭을 쓰시오.","a":"\n<p><b>기중차단기<\/b> — 대기압의 공기로 아크를 소호한다.<\/p>\n<p>ABB(공기폭발차단기)는 압축공기를 순간 분사해 소호하는 것으로, ACB와 다르다.<\/p>"},{"n":177,"d":7,"q":"VCB의 특성 3가지를 쓰시오.","a":"\n<ul>\n<li>① <b>차단시간이 짧고 차단성능이 우수<\/b><\/li>\n<li>② <b>수명이 길다<\/b><\/li>\n<li>③ <b>화재 위험이 적어 안전<\/b>하다<\/li>\n<\/ul>"},{"n":178,"d":7,"q":"GCB에 사용하는 가스의 명칭을 쓰시오.","a":"\n<p><b>SF6<\/b> (육불화황 가스)<\/p>"},{"n":179,"d":7,"q":"특고압·저압 차단기 3종의 영문 약호와 우리말 명칭을 쓰시오.","a":"\n<p><b>특고압 차단기<\/b><\/p>\n<ul>\n<li><b>OCB<\/b> 유입차단기 · <b>VCB<\/b> 진공차단기 · <b>GCB<\/b> 가스차단기<\/li>\n<\/ul>\n<p><b>저압 차단기<\/b><\/p>\n<ul>\n<li><b>ACB<\/b> 기중차단기 · <b>MCCB<\/b> 배선용차단기 · <b>ELB<\/b> 누전차단기<\/li>\n<\/ul>"},{"n":181,"d":7,"q":"차단기의 트립방식 4가지를 들고 각각을 간단히 설명하시오.","a":"\n<ul>\n<li>① <b>직류(축전지)식<\/b> — 축전지를 상시 충전해 두고, 사고 시 직류전원으로 트립<\/li>\n<li>② <b>콘덴서식(CTD)<\/b> — 미리 충전한 콘덴서의 전하를 방전시켜 트립<\/li>\n<li>③ <b>전류식<\/b> — 고장전류를 CT로 검출해 그 힘으로 트립<\/li>\n<li>④ <b>부족전압식<\/b> — 전압이 일정값 이하로 떨어지면 유지력이 약해져 차단<\/li>\n<\/ul>"},{"n":183,"d":7,"q":"사용전압이 22.9kV일 때 차단기의 트립전원으로 적당한 방식은?","a":"\n<p><b>직류식 또는 콘덴서식<\/b><\/p>\n<p>66kV 이상은 직류식이 의무지만, 22.9kV에서도 직류식을 쓸 수 있다(오히려 확실).<\/p>"},{"n":184,"d":7,"q":"66kV 이상 수전설비 차단기의 트립전원 방식은?","a":"\n<p><b>직류식<\/b><\/p>"},{"n":186,"d":7,"q":"누전차단기 설치 예시표에서 △, □, −(설치 불필요)가 뜻하는 바를 쓰시오.","a":"\n<ul>\n<li><b>△<\/b> — 주택에 시설하는 기계기구에 설치하는 경우(<b>조건부<\/b> 설치)<\/li>\n<li><b>□<\/b> — 옥외·옥측에 시설하는 전동기를 가진 기계기구(가정용 에어컨·냉동고·쇼케이스·자판기 등)에 <b>설치 권장<\/b><\/li>\n<li><b>−<\/b> — <b>설치 불필요<\/b> : 150V 이하 옥내, 300V 이하(220V) 옥내<\/li>\n<\/ul>\n<p>판단 기준은 ‘빗물이 튀는가’ — 옥측내(빗물이 들이치지 않는 곳)는 불필요, 옥측외는 위험.<\/p>","note":"영상에서는 표의 ○△□ 배열을 그림으로 설명하므로, 이 카드에는 뜻이 분명한 △·□·−만 정리했다."},{"n":189,"d":7,"q":"전력퓨즈의 역할을 간단히 쓰시오.","a":"\n<p>정격전류를 <b>안전하게 통전<\/b>하고, 일정 이상의 <b>과전류가 흐르면 용단<\/b>되어 회로를 차단해 <b>기기를 보호<\/b>한다.<\/p>"},{"n":190,"d":7,"q":"퓨즈의 성능 특성 3가지를 쓰시오.","a":"\n<ul>\n<li>① <b>용단특성<\/b> — 과전류가 흘러 용단될 때까지의 시간<\/li>\n<li>② <b>단시간 허용특성<\/b> — 돌입전류 등에 용단되지 않고 견디는 특성(비용단 특성)<\/li>\n<li>③ <b>전차단특성<\/b> — 용단부터 아크 소멸까지 전류를 완전히 차단하는 특성<\/li>\n<\/ul>"},{"n":191,"d":7,"q":"PF 한류퓨즈의 결점 4가지를 쓰시오.","a":"\n<ul>\n<li>① 용단되면 <b>재투입이 불가능<\/b>하다<\/li>\n<li>② 돌입전류 등 <b>과전류에도 용단<\/b>될 수 있다<\/li>\n<li>③ 차단 시 <b>과전압이 발생<\/b>한다<\/li>\n<li>④ <b>동작시간·전류특성을 조정<\/b>할 수 없다<\/li>\n<\/ul>"},{"n":192,"d":7,"q":"전력퓨즈의 최대 결점은 무엇인가?","a":"\n<p><b>재투입이 불가능<\/b>하다 — 용단되면 버리고 새것으로 교체해야 한다.<\/p>"},{"n":210,"d":8,"q":"개폐기의 기능 비교표에서 각 기기가 할 수 있는 동작을 구분하시오. (퓨즈·차단기·부하개폐기·단로기·전자접촉기)","a":"\n<ul>\n<li><b>퓨즈<\/b> — 회로 분리(용단), <b>단락보호<\/b><\/li>\n<li><b>차단기(CB)<\/b> — 무부하·부하 개폐, <b>과부하·단락 차단<\/b><\/li>\n<li><b>부하개폐기(LBS·ASS)<\/b> — 무부하·부하 개폐, <b>과부하 차단<\/b>까지(단락은 불가)<\/li>\n<li><b>단로기(DS)<\/b> — <b>무부하 개폐만<\/b><\/li>\n<li><b>전자접촉기(MC)<\/b> — <b>무부하·부하 개폐만<\/b> (고장전류 차단 불가)<\/li>\n<\/ul>","note":"MS는 MC에 열동계전기(THR)·EOCR을 붙인 것 → 과부하 차단까지 가능. 문제에 ‘MS’가 나오면 과부하에도 표시."},{"n":212,"d":8,"q":"가스절연 개폐장치의 장점 4가지를 쓰시오.","a":"\n<ul>\n<li>① 절연거리를 줄여 <b>소형화<\/b>할 수 있다<\/li>\n<li>② 활선부가 완전 <b>밀폐되어 안전<\/b>하다<\/li>\n<li>③ 대기오염의 영향을 받지 않아 <b>신뢰성이 높다<\/b><\/li>\n<li>④ 개폐 시 <b>소음이 적다<\/b><\/li>\n<\/ul>"},{"n":213,"d":8,"q":"GIS에 사용하는 가스는?","a":"\n<p><b>SF6<\/b> (육불화황 가스)<\/p>"},{"n":219,"d":8,"q":"피뢰기의 기능상 요구사항 4가지를 쓰시오.","a":"\n<ul>\n<li>① <b>속류 차단능력(내량)이 클 것<\/b><\/li>\n<li>② <b>제한전압이 낮을 것<\/b><\/li>\n<li>③ <b>상용주파 방전개시전압이 높을 것<\/b><\/li>\n<li>④ <b>충격 방전개시전압이 낮을 것<\/b><\/li>\n<\/ul>","note":"정상상태(상용주파)에서는 쉽게 방전하면 안 되므로 높게, 이상상태(충격)에서는 빨리 방전해야 하므로 낮게 — 에어백과 같은 이치."},{"n":220,"d":8,"q":"피뢰기를 설치해야 하는 장소 4가지를 쓰시오.","a":"\n<ul>\n<li>① 발전소·변전소 또는 이와 동등한 장소의 <b>가공전선 인입구·인출구<\/b><\/li>\n<li>② 특고압 가공전선에 접속하는 <b>배전용 변압기의 고압측 및 특고압측<\/b><\/li>\n<li>③ 고압·특고압 가공전선으로 수전하는 <b>수용가의 인입구<\/b><\/li>\n<li>④ <b>가공전선과 지중전선의 접속점<\/b><\/li>\n<\/ul>"},{"n":222,"d":8,"q":"설치장소에 따른 피뢰기의 정격방전전류를 쓰시오.","a":"\n<ul>\n<li><b>배전선로(22.9kV)<\/b> — 2,500 A<\/li>\n<li><b>변전소<\/b> — 5,000 A (66kV 이하), 10,000 A (154kV 이상)<\/li>\n<\/ul>","note":"설치장소를 먼저 나누고, 그다음 전압을 본다."},{"n":230,"d":8,"q":"피뢰기와 비슷한 구조로, 순간 이상전압(서지)으로부터 회로를 보호하는 기기의 명칭은?","a":"\n<p><b>서지흡수기(SA, Surge Absorber)<\/b><\/p>"},{"n":232,"d":8,"q":"VCB와 몰드변압기를 설치할 때 필요한 부속장치와 그 설치 위치를 쓰시오.","a":"\n<p>부속장치 — <b>서지흡수기(SA)<\/b><\/p>\n<p>위치 — <b>VCB 2차측과 변압기 1차측 사이<\/b><\/p>"},{"n":233,"d":9,"q":"수용률의 의미를 쓰시오.","a":"\n<p>수용설비가 <b>동시에 사용되는 정도<\/b>(동시 사용률)를 나타낸 것.<\/p>\n<p>에어컨과 전기장판처럼 같이 쓰지 않는 설비는 큰 쪽만 계산에 넣는다.<\/p>"},{"n":234,"d":9,"q":"수용률의 정의(식)를 쓰시오.","a":"\n<p>수용률 = <b>최대수요전력 / 부하설비용량 합계 × 100 [%]<\/b><\/p>"},{"n":235,"d":9,"q":"일정 기간의 최대수요전력과 설비용량 합의 비율을 무엇이라 하는가?","a":"\n<p><b>수용률<\/b><\/p>"},{"n":243,"d":9,"q":"다음 계전기의 명칭을 쓰시오. — OCR, UVR, OVR, GR, OPR, PWR","a":"\n<ul>\n<li><b>OCR<\/b> 과전류계전기<\/li>\n<li><b>UVR<\/b> 부족(저)전압계전기<\/li>\n<li><b>OVR<\/b> 과전압계전기<\/li>\n<li><b>GR<\/b> 지락계전기<\/li>\n<li><b>OPR<\/b> 결상계전기(Open Phase)<\/li>\n<li><b>PWR<\/b> 전력계전기<\/li>\n<\/ul>"},{"n":244,"d":9,"q":"계전기의 기기번호 27, 44, 47, 50, 51, 52, 59, 64, 67, 87의 명칭을 쓰시오.","a":"\n<ul>\n<li><b>27<\/b> 부족전압계전기<\/li>\n<li><b>44<\/b> 거리계전기<\/li>\n<li><b>47<\/b> 결상·역상전압계전기<\/li>\n<li><b>50<\/b> 단락·지락선택계전기<\/li>\n<li><b>51<\/b> 과전류·지락과전류계전기<\/li>\n<li><b>52<\/b> 차단기(접촉기)<\/li>\n<li><b>59<\/b> 과전압계전기<\/li>\n<li><b>64<\/b> 지락과전압계전기<\/li>\n<li><b>67<\/b> 지락방향계전기<\/li>\n<li><b>87<\/b> 비율차동계전기<\/li>\n<\/ul>"},{"n":256,"d":9,"q":"다음 기기의 명칭과 용도를 쓰시오. — MOF, ZCT, VS, AS, CB·OCB, OS, PF, OCR, GR, SGR, LA, CH, SC, TC, CLR","a":"\n<ul>\n<li><b>MOF<\/b> 전력수급용 계기용변성기 — CT·PT 일체로 고전압·대전류를 저전압·소전류로 변성, 전력량 계량 기준<\/li>\n<li><b>ZCT<\/b> 영상변류기 — 지락 시 영상전류 검출<\/li>\n<li><b>VS<\/b> 전압계 전환스위치 — 1개의 전압계로 3상 전압 측정<\/li>\n<li><b>AS<\/b> 전류계 전환스위치 — 1개의 전류계로 3상 전류 측정<\/li>\n<li><b>CB<\/b> 차단기 — 부하전류 개폐 및 고장전류 차단<\/li>\n<li><b>OCB<\/b> 유입차단기 — 절연유로 소호하는 차단기<\/li>\n<li><b>OS<\/b> 유입개폐기 — 부하전류 개폐(고장전류 차단은 불가)<\/li>\n<li><b>PF<\/b> 전력퓨즈 — 단락전류 등 고장전류 차단<\/li>\n<li><b>OCR<\/b> 과전류계전기 — 과전류 시 동작<\/li>\n<li><b>GR<\/b> 지락계전기 — 지락 시 동작<\/li>\n<li><b>SGR<\/b> 선택지락계전기 — 다회선 중 고장 회선만 선택 차단<\/li>\n<li><b>LA<\/b> 피뢰기 — 이상전압을 대지로 방전<\/li>\n<li><b>CH<\/b> 케이블헤드 — 케이블 종단 처리로 절연·플래시오버 방지<\/li>\n<li><b>SC<\/b> 전력용 콘덴서 — 역률 개선<\/li>\n<li><b>TC<\/b> 트립코일 — 계전기 신호로 차단기를 동작<\/li>\n<li><b>CLR<\/b> 한류저항기 — 고장전류를 제한<\/li>\n<\/ul>"},{"n":259,"d":9,"q":"분로리액터를 설치하는 목적을 쓰시오.","a":"\n<p><b>페란티 현상<\/b>(무부하·경부하 시 선로 전압 상승)을 방지하기 위해서.<\/p>"},{"n":260,"d":9,"q":"다음 리액터의 명칭을 쓰시오. — ① 단락전류 제한 ② 페란티 현상 방지(병렬 접속) ③ 변압기 중성점 아크 소호","a":"\n<ul>\n<li>① <b>한류리액터<\/b><\/li>\n<li>② <b>분로리액터<\/b>(Shunt Reactor, 병렬 접속)<\/li>\n<li>③ <b>소호리액터<\/b><\/li>\n<\/ul>"},{"n":265,"d":10,"q":"다음 약호의 명칭과 목적을 쓰시오. — PF, LA, COS, PT, CT, ZCT, LS, 87T, DM","a":"\n<ul>\n<li><b>PF<\/b> 전력퓨즈 — 고장전류(특히 단락전류) 차단<\/li>\n<li><b>LA<\/b> 피뢰기 — 이상전압을 대지로 방전해 선로 보호<\/li>\n<li><b>COS<\/b> 컷아웃스위치 — 퓨즈에 개폐 기능을 더한 것, 과전류 차단 및 개폐<\/li>\n<li><b>PT<\/b> 계기용변압기 — 고전압을 저전압으로 변성<\/li>\n<li><b>CT<\/b> 계기용변류기 — 대전류를 소전류로 변성<\/li>\n<li><b>ZCT<\/b> 영상변류기 — 지락 시 영상전류 검출(3회선이 통과)<\/li>\n<li><b>LS<\/b> 선로개폐기 — 부하전류 개폐<\/li>\n<li><b>87T<\/b> 변압기 비율차동계전기 — 변압기 내부 고장 보호<\/li>\n<li><b>DM<\/b> 최대수요전력계 — 최대수요전력 측정<\/li>\n<\/ul>"},{"n":266,"d":10,"q":"LS와 87T의 명칭을 쓰시오.","a":"\n<ul>\n<li><b>LS<\/b> 선로개폐기(부하개폐기)<\/li>\n<li><b>87T<\/b> 변압기 비율차동계전기<\/li>\n<\/ul>"},{"n":268,"d":10,"q":"보호계전방식 구성에서 ①~④의 명칭을 쓰고, ⑤~⑦을 검출부·판정부·동작부로 구분하시오.","a":"\n<ul>\n<li>① <b>차단기(CB)<\/b><\/li>\n<li>② <b>CT<\/b>(변류기)<\/li>\n<li>③ <b>PT<\/b>(계기용변압기)<\/li>\n<li>④ <b>보호계전기<\/b><\/li>\n<li>⑤ <b>검출부<\/b> — 고장전류·전압 검출<\/li>\n<li>⑥ <b>판정부<\/b> — 검출값이 고장인지 판정<\/li>\n<li>⑦ <b>동작부<\/b> — 판정 결과에 따라 차단기를 동작<\/li>\n<\/ul>"},{"n":270,"d":10,"q":"수전실을 큐비클형으로 시설할 때 고압반·저압반의 면수와 수납기기를 구분하시오.","a":"\n<p><b>고압반 4면<\/b><\/p>\n<ul>\n<li>① 전력퓨즈(PF)·피뢰기(LA)<\/li>\n<li>② 계기용변압변류기(MOF)<\/li>\n<li>③ 컷아웃스위치(COS)·변압기<\/li>\n<li>④ 수전 개폐기(LBS)<\/li>\n<\/ul>\n<p><b>저압반 2면<\/b><\/p>\n<ul>\n<li>① 기중차단기(ACB)<\/li>\n<li>② 배선용차단기(MCCB)<\/li>\n<\/ul>","note":"큐비클의 칸 하나를 ‘1면’이라 한다. 영상은 그림의 배열대로 4면·2면으로 정리한다."},{"n":271,"d":10,"q":"22.9kV-Y 계통에서 LA에 사용해야 하는 부속장치는?","a":"\n<p><b>단로기(DS, 아이솔레이터)<\/b> — 점검 시 피뢰기를 계통에서 분리하기 위해.<\/p>"},{"n":272,"d":10,"q":"수전설비를 지중 인입선으로 시설할 때 예비선을 포함해 몇 회선 이상으로 하는 것이 좋은가?","a":"\n<p><b>2회선 이상<\/b><\/p>\n<p>지중선은 고장 시 교체가 어렵기 때문에 처음부터 예비회선을 두어 정전 피해를 줄인다.<\/p>"},{"n":273,"d":10,"q":"22.9kV-Y 지중 인입선에 사용하는 케이블은?","a":"\n<ul>\n<li><b>CNCV-W<\/b> (방수형)<\/li>\n<li><b>TR-CNCV-W<\/b> (내트리형)<\/li>\n<\/ul>"},{"n":275,"d":10,"q":"소용량 수전에서 PF(전력퓨즈) 대신 사용할 수 있는 것과 그 조건은?","a":"\n<p><b>COS(컷아웃스위치)<\/b><\/p>\n<p>조건 — <b>정격차단전류 10kA 이상<\/b>인 것<\/p>"},{"n":280,"d":10,"q":"정류기를 충전 전용이 아니라 상시 직류부하와 병렬로 사용하는 충전방식은?","a":"\n<p><b>부동충전방식<\/b><\/p>"},{"n":281,"d":10,"q":"축전지와 충전기를 병렬로 접속해 사용하는 충전방식은?","a":"\n<p><b>부동충전방식<\/b><\/p>"},{"n":282,"d":10,"q":"부동충전방식에서 충전기의 역할을 쓰시오.","a":"\n<ul>\n<li>평상시 <b>부하에 전력을 공급<\/b>하고, <b>축전지의 자기방전을 보충<\/b>한다<\/li>\n<li>부하가 급증해 충전기만으로 부족할 때는 <b>축전지가 부담을 분담<\/b>한다<\/li>\n<\/ul>"},{"n":283,"d":10,"q":"균등충전방식을 간단히 설명하시오.","a":"\n<p>3개월에 1회 정도 <b>일정 전압으로 충전<\/b>하여, 각 전지에 생긴 <b>전압차(전위차)를 균등<\/b>하게 해 용량을 회복시키는 방법.<\/p>"},{"n":293,"d":10,"q":"납축전지에서 전해액 비중이 낮아지고 전압계 지침이 역전되었다. 예상되는 원인은?","a":"\n<p><b>축전지(충전기)의 극성을 반대로 접속<\/b>했다 — 역접속.<\/p>\n<p>직류는 극성 방향이 중요하므로 반대로 물리면 지침이 반대로 움직인다.<\/p>"},{"n":294,"d":10,"q":"축전지 충전부의 온도가 상승하거나 소손되는 원인을 쓰시오.","a":"\n<ul>\n<li>① <b>충전장치의 고장<\/b><\/li>\n<li>② <b>과충전<\/b><\/li>\n<li>③ <b>단자가 노출<\/b>된 경우<\/li>\n<li>④ 직류인데 <b>교류가 과도하게 혼입<\/b>된 경우<\/li>\n<\/ul>"},{"n":296,"d":10,"q":"납축전지의 이상 예측 원인 — ① 전 셀의 전압 불평형이 크고 비중이 낮다 ② 전 셀의 비중이 모두 높다 ③ 전해액이 변색되고 가스가 다량 발생한다","a":"\n<ul>\n<li>① <b>장기간 미충전<\/b>(방전 상태로 방치)으로 전지 전압이 불균형<\/li>\n<li>② <b>증류수 부족<\/b>으로 황산 농도가 높아짐<\/li>\n<li>③ <b>불순물 혼입<\/b><\/li>\n<\/ul>"},{"n":297,"d":10,"q":"희황산의 비중은 표준인데 액면이 낮아 극판이 노출되었다. 조치는?","a":"\n<p><b>증류수를 보충<\/b>한다.<\/p>\n<p>황산 성분은 그대로이므로 액면만 올리면 된다(황산을 더 넣지 않는다).<\/p>"},{"n":298,"d":11,"q":"UPS를 우리말로 쓰시오.","a":"\n<p><b>무정전전원공급장치<\/b> (Uninterruptible Power Supply)<\/p>"},{"n":299,"d":11,"q":"컴퓨터 등 중요 부하에 무정전으로 전원을 공급하는 계통도에서 ①~⑤에 들어갈 설비의 명칭을 쓰시오.","a":"\n<ul>\n<li>① <b>자동전압조정장치(AVR)<\/b> — 과·부족전압을 막아 일정 전압 유지<\/li>\n<li>② <b>절환개폐기<\/b>(전환스위치·변환개폐기)<\/li>\n<li>③ <b>축전지<\/b><\/li>\n<li>④ <b>컨버터(정류기)<\/b> — AC를 DC로 변환해 충전<\/li>\n<li>⑤ <b>인버터<\/b> — DC를 AC로 변환해 부하에 공급<\/li>\n<\/ul>\n<p>상용전원과 비상발전기는 <b>동시에 투입하면 안 되므로<\/b> 절환개폐기를 두 곳에 설치한다.<\/p>"},{"n":300,"d":11,"q":"UPS의 원리를 블록도로 설명하시오.","a":"\n<ul>\n<li>평상시 — 상용 AC → <b>컨버터로 DC 변환<\/b> → 축전지 충전 + <b>인버터로 AC 변환<\/b>해 부하 공급<\/li>\n<li>정전 시 — 축전지의 DC를 <b>인버터로 AC 변환<\/b>해 무정전 공급<\/li>\n<li>축전지 용량이 부족하면 — <b>비상발전기<\/b>를 가동해 계속 공급<\/li>\n<\/ul>"},{"n":301,"d":11,"q":"UPS와 CVCF — UPS는 어떤 장치이고, CVCF는 무엇의 약자인가? 그림의 ①·②는?","a":"\n<ul>\n<li><b>UPS<\/b> — 무정전전원공급장치(Uninterruptible Power Supply)<\/li>\n<li><b>CVCF<\/b> — <b>정전압 정주파수 장치<\/b> (Constant Voltage Constant Frequency)<\/li>\n<li>① <b>컨버터<\/b> ② <b>인버터<\/b><\/li>\n<\/ul>"},{"n":302,"d":11,"q":"UPS에서 AC를 DC로, DC를 AC로 변환하는 부품의 명칭은?","a":"\n<ul>\n<li>AC → DC : <b>컨버터(Converter)<\/b><\/li>\n<li>DC → AC : <b>인버터(Inverter)<\/b><\/li>\n<\/ul>"},{"n":303,"d":11,"q":"컴퓨터·마이크로프로세서용 UPS 회로에서 ①~④의 명칭과 기능을 쓰고, 바이패스 변압기를 두는 이유를 설명하시오.","a":"\n<ul>\n<li>① <b>컨버터<\/b> — AC를 DC로 변환<\/li>\n<li>② <b>축전지<\/b> — DC 전력을 저장<\/li>\n<li>③ <b>인버터<\/b> — DC를 사용 계통에 맞는 AC로 변환<\/li>\n<li>④ <b>절환개폐기<\/b> — 상용전원과 인버터 출력을 절환해 무정전 공급<\/li>\n<\/ul>\n<p><b>바이패스 변압기를 두는 이유<\/b><\/p>\n<ul>\n<li>전기적 <b>절연<\/b> — 1·2차를 분리해 이상전압이 넘어오는 것을 차단<\/li>\n<li><b>무정전 공급 보장<\/b> — UPS·축전지의 점검이나 고장 시 우회로로 전원을 계속 공급<\/li>\n<\/ul>"},{"n":317,"d":11,"q":"지락이 발생했을 때 건전상의 대지전위 변화를 설명하시오.","a":"\n<ul>\n<li>고장상의 대지전위 — <b>0 V<\/b><\/li>\n<li>건전상의 대지전위 — 지락 전보다 <b>√3배 상승<\/b><\/li>\n<\/ul>"},{"n":336,"d":12,"q":"고압·특고압 전로의 절연내력시험 방법을 설명하시오.","a":"\n<p>규정에서 정한 <b>시험전압<\/b>을 <b>충전부와 대지 사이<\/b>에 <b>10분간 연속 인가<\/b>하여 견디는지 확인한다.<\/p>\n<p>충전부 — 전력을 공급하기 위해 전기·전류가 흐르는 부분.<\/p>"},{"n":337,"d":12,"q":"절연내력시험 전압표의 값을 채우시오. — 최대사용전압별 시험전압 배수","a":"\n<ul>\n<li>7kV 이하 — <b>1.5배<\/b><\/li>\n<li>170kV 초과 — <b>0.64배<\/b><\/li>\n<li>7kV 초과 25kV 이하 : <b>중성점 다중접지 0.9배<\/b>(22.9kV 계통)<\/li>\n<li>비접지 — <b>1.25배<\/b><\/li>\n<li>중성점 접지 — <b>1.1배<\/b><\/li>\n<li>중성점 직접접지 — <b>0.72배<\/b><\/li>\n<\/ul>","note":"실기에서는 표의 조건을 스스로 읽어야 한다. 7~25kV는 국내 22.9kV 계통이라 다중접지(0.9배)로 본다."},{"n":340,"d":13,"q":"지중배전선로 전력케이블의 고유저항(고장점) 측정법 3가지를 쓰시오.","a":"\n<ul>\n<li>① <b>머레이루프법<\/b> — 저항이 길이에 비례하는 성질로 고장점 위치 계산<\/li>\n<li>② <b>펄스레이더법<\/b> — 펄스를 보내 반사되어 오는 시간으로 거리 측정<\/li>\n<li>③ <b>전기용량법<\/b>(정전브리지법) — 대지 정전용량이 길이에 비례하는 성질 이용<\/li>\n<\/ul>"},{"n":341,"d":13,"q":"지중케이블의 고장점 검출법 3가지와 각각의 용도를 쓰시오.","a":"\n<ul>\n<li>① <b>머레이루프법<\/b> — 지락·단락 고장<\/li>\n<li>② <b>펄스레이더법<\/b> — 지락·3상단락, 단선(선로가 이어져 있을 때)<\/li>\n<li>③ <b>전기용량법<\/b> — 단선 여부 확인<\/li>\n<\/ul>"},{"n":344,"d":13,"q":"다음 측정법을 고장점 측정법과 절연열화(건전성) 측정법으로 구분하시오. — 머레이루프법, 금속브리지법, 전기용량법, 펄스레이더법, 메거, tanδ, 부분방전 측정","a":"\n<p><b>고장점 측정법<\/b><\/p>\n<ul>\n<li>머레이루프법 · 금속브리지법 · 전기용량법 · 펄스레이더법<\/li>\n<\/ul>\n<p><b>절연열화 측정법<\/b><\/p>\n<ul>\n<li><b>절연저항계(메거)법<\/b> · <b>유전정접(tanδ)법<\/b> · <b>부분방전 측정법<\/b><\/li>\n<\/ul>"},{"n":359,"d":14,"q":"한국전기설비규정에 규정된 용어 — P도체(직류·중간도체 겸용), P도체(직류·선도체 겸용), PN도체(교류)의 명칭과 뜻을 쓰시오.","a":"\n<ul>\n<li><b>PEM도체<\/b> — 보호도체 겸용 <b>중간도체<\/b>(직류). 중간도체는 교류의 중성선에 해당<\/li>\n<li><b>PEL도체<\/b> — 보호도체 겸용 <b>선도체<\/b>(직류). 전력을 공급하는 도체와 보호도체를 겸함<\/li>\n<li><b>PEN도체<\/b> — 보호도체 겸용 <b>중성도체<\/b>(교류)<\/li>\n<\/ul>","note":"PE = 보호도체. 뒤에 붙는 M(중간)·L(선)·N(중성)만 구분하면 된다."}],"days":[{"d":1,"n":8},{"d":2,"n":7},{"d":3,"n":2},{"d":4,"n":8},{"d":5,"n":4},{"d":6,"n":10},{"d":7,"n":14},{"d":8,"n":8},{"d":9,"n":8},{"d":10,"n":16},{"d":11,"n":7},{"d":12,"n":2},{"d":13,"n":3},{"d":14,"n":1}]},"F":[{"id":1,"cat":"배전 · 선로","title":"전압강하 · 전력손실","lines":["e = 2 I (R cosθ + X sinθ)      … 단상 2선식","e = √3 I (R cosθ + X sinθ)     … 3상 3선식","e = 2ρLI / A   (단상)          ρ = 1/58 ≈ 0.0172 Ω·mm²/m","e = √3ρLI / A  (3상)           L[m], A[mm²]","Pℓ = 2 I² R  (단상)  /  3 I² R  (3상)"],"units":["L은 m, A는 mm², I는 A — 단위를 섞으면 1,000배 틀린다.","동선 ρ = 1/58 ≈ 0.0172, 알루미늄 ρ = 1/34 ≈ 0.0294 Ω·mm²/m.","강하율 = e ÷ 전압 × 100 — 단상은 220V, 3상은 선간 380V 기준."],"eg":["220V · 30A · 50m · 동 6㎟ → e = 0.0344×50×30 ÷ 6 = 8.6V (3.9%)","KEC 저압 조명 3%(6.6V) 초과 → 10㎟로 올리면 5.16V (2.3%) 통과"],"note":"6kV 미만 단거리는 리액턴스 X를 무시하고 R만으로 계산한다."},{"id":2,"cat":"수변전 설비","title":"변압기 용량 · %Z · 단락전류","lines":["In = P / (√3 × V)        [A]   P[kVA], V[kV]","%Z = (Vs / Vn) × 100     [%]","Is = In × 100 / %Z       [A]","Ps = √3 × V × Is         [MVA]  V[kV], Is[kA]"],"units":["P가 kVA이고 V를 kV로 넣어야 In이 A로 나온다 — 380V는 0.38로.","%Z는 2차 단락 후 1차 전류가 정격일 때의 1차 인가전압 Vs로 구한다.","차단기 정격차단전류 ≥ Is, 정격차단용량 ≥ Ps 로 선정한다."],"eg":["22.9kV/380V · 1,000kVA · %Z 5% → In = 1000 ÷ (1.732×0.38) = 1,519A","Is = 1,519 × 100 ÷ 5 = 30,387A ≈ 30.4kA","22.9kV 차단기 12.5kA → Ps = 1.732×22.9×12.5 = 495.8 ≈ 500MVA"],"note":"%Z가 작을수록 단락전류는 커지고 전압변동률은 작아진다 — 늘 이 두 문장을 바꿔 묻는다."},{"id":3,"cat":"배전 · 선로","title":"역률 개선 콘덴서 용량 Q","lines":["Qc = P (tanθ₁ − tanθ₂)   [kvar]","tanθ = √(1 / cos²θ − 1)","3상이면 위 Qc가 3상 전체 용량 (Δ결선이면 선간전압 기준)"],"units":["P는 유효전력 kW, Qc는 kvar — 피상전력 kVA와 구분해서 쓴다.","θ₁은 개선 전, θ₂는 개선 후 역률의 각. 역률은 cosθ.","콘덴서 용량은 전압의 제곱에 비례 — 정격전압이 낮은 것을 쓰면 용량이 줄어든다."],"eg":["100kW, 역률 0.6 → 0.9 : tanθ₁ = 1.333, tanθ₂ = 0.484","Qc = 100 × (1.333 − 0.484) = 84.9 kvar → 85kvar 선정"],"note":"0.9 → 0.95는 100kW에서 15.5kvar뿐 — 개선 폭이 좁을수록 이득이 급감한다."},{"id":4,"cat":"조명 · 감리","title":"조명 광속법 — 등수 N","lines":["N = (E × A) / (F × U × M)","E 조도[lx] · A 면적[m²] · F 램프 1개 광속[lm]","U 조명률 · M 보수율 (무차원)"],"units":["F는 등기구가 아니라 램프 1개의 광속 — 2등용 등기구면 2로 나눠 등기구 수를 낸다.","E는 작업면 기준 조도, A는 바닥 면적(m × m).","N은 등수 — 소수점이 나오면 올림하고 배치를 조정한다."],"eg":["사무실 10m×20m, 300lx, 3,000lm, U 0.6, M 0.8","N = 60,000 ÷ (3,000×0.48) = 41.7 → 42등"],"note":"조도가 두 배면 등수도 두 배, 광속이 두 배면 등수는 절반 — 비례 관계로 검산한다."},{"id":5,"cat":"수변전 설비","title":"CT · PT비 · 차단기 정격","lines":["CT비 = 1차 정격전류 / 5A","PT비 = 1차 전압 / 110V","차단기 정격전류 ≥ 1.25 × 부하전류","Ps = √3 × V[kV] × Is[kA]   [MVA]"],"units":["CT·PT 2차는 계기·계전기 표준값 5A · 110V — 분모는 고정이다.","차단기는 정격전류 · 정격차단전류 · 정격차단시간을 함께 본다.","트립방식: 직류전원(DC 축전지) · 콘덴서 · 교류전원(CT) · 부족전압(UVT)."],"eg":["22.9kV/380V 1,000kVA → 1차전류 25.2A → CT 30/5A, PT 22,900/110V","380V 1,000kVA 1,519A → 차단기 2,000AF / 1,600AT"],"note":"CT비를 키우면 계전기 감도가 떨어지고, 줄이면 과부하 때 포화한다."},{"id":6,"cat":"KEC 기준","title":"KEC 접지 · 전압강하 · 허용전류","lines":["TT계통 : R_A × IΔn ≤ 50V      (R_A ≤ 100Ω)","변압기 중성점 : R ≤ 150 / (1선 지락전류[A])  [Ω]","전압강하 : 저압 조명 3% · 기타 5% / 고압이상 6% · 8%","허용전류 : 표값 × 주위온도 보정 × 포설 보정"],"units":["접지는 Ω, 지락전류는 A. 150은 상수 — 1~2초 차단이면 300, 1초 이내면 600.","전압강하는 수용가 인입구부터 기기까지, %는 공칭전압 기준.","보정계수는 1보다 작은 값을 곱한다 — 곱셈을 빼먹으면 허용전류를 과대평가한다."],"eg":["22.9kV 1선 지락전류 200A → 중성점 접지저항 ≤ 150 ÷ 200 = 0.75Ω","30mA 누전차단기 → 계산 1,667Ω이지만 상한 100Ω 적용"],"note":"종별접지(1종 10Ω · 3종 100Ω)는 2021년 KEC에서 폐지 — 옛 답을 그대로 쓰면 틀린다."}],"short":[{"id":1,"cat":"수변전 설비","q":"수변전 설비에서 수전부터 부하까지 기기 순서를 쓰시오.","a":"<b>인입구(LA)<\/b> → <b>MOF(CT·PT)<\/b> → <b>수전용 차단기(VCB 또는 LBS+PF)<\/b> → <b>변압기<\/b> → <b>배전용 차단기(ACB)<\/b> → 부하. 여기에 보호계전기·축전지·감시제어반이 붙는다."},{"id":2,"cat":"수변전 설비","q":"변압기 병렬운전 조건 4가지를 쓰시오.","a":"① <b>극성(단자 극성) 일치<\/b> ② <b>권수비(변압비) 같을 것<\/b> ③ <b>%임피던스 같을 것<\/b> ④ <b>결선에 의한 위상각 같을 것<\/b>. 저압은 용량비 1:3 이내로 맞추는 것이 좋다."},{"id":3,"cat":"수변전 설비","q":"LBS(부하개폐기)의 기능과 단점을 쓰시오.","a":"<b>부하전류는 개폐<\/b>할 수 있으나 <b>단락전류는 차단할 수 없다<\/b> → <b>한류퓨즈(PF)와 조합<\/b>해 사용한다. 소형·저가·보수가 간단해 수전설비 인입 개폐기로 쓴다."},{"id":4,"cat":"수변전 설비","q":"VCB(진공차단기)의 특징 3가지를 쓰시오.","a":"<b>진공 중 아크 소호<\/b>로 소호 능력이 우수, <b>소형·경량<\/b>, <b>개폐 수명이 길고 보수 간편<\/b>, 화재·폭발 위험이 적다."},{"id":5,"cat":"수변전 설비","q":"MOF의 역할과 CT·PT의 2차 정격을 쓰시오.","a":"고전압·대전류를 계기와 계전기가 다룰 수 있는 값으로 <b>변성<\/b>한다. <b>PT 2차 110V, CT 2차 5A<\/b>."},{"id":6,"cat":"수변전 설비","q":"변압기 비율차동계전기(87T)의 목적과 설치 시 주의점은?","a":"<b>변압기 내부 고장<\/b>(권선 단락·층간 단락) 보호. 정상 시 CT 2차 전류가 평형이 되도록 <b>CT비를 변압비에 맞추고<\/b>, 변압기 결선(Y-Δ)에 맞춰 <b>CT 결선을 보정<\/b>한다."},{"id":7,"cat":"수변전 설비","q":"변압기 %임피던스(%Z) 측정 방법을 쓰시오.","a":"<b>2차를 단락<\/b>하고 1차에 가변전압을 인가해 <b>1차 전류가 정격<\/b>이 될 때의 인가전압 Vs를 읽는다. <b>%Z = Vs ÷ 정격전압 × 100<\/b>. 이때 전압계·전류계·전력계 지시로 임피던스 와트도 함께 구한다."},{"id":8,"cat":"수변전 설비","q":"유입변압기 절연유의 역할 3가지를 쓰시오.","a":"<b>절연<\/b>, <b>냉각<\/b>(대류로 열 방출), <b>소호<\/b>(고장 시 아크 소멸). 열화 감시를 위해 브리더·방압변·온도계를 함께 둔다."},{"id":9,"cat":"수변전 설비","q":"스폿네트워크 방식의 장단점을 쓰시오.","a":"장점 — 부하 밀집 지역에 적합, <b>고장 구간이 자동 분리<\/b>되어 신뢰도·전압 유지가 좋고 증설이 쉽다. 단점 — <b>보호 방식이 복잡<\/b>, 네트워크 변압기 병렬 시 <b>순환전류<\/b>가 흐르며 설치비가 비싸다."},{"id":10,"cat":"피뢰기·접지","q":"피뢰기의 3대 기능(구비 조건)을 쓰시오.","a":"<b>이상전압(뇌서지)을 대지로 방전<\/b>, <b>속류를 신속히 차단<\/b>, <b>정상전압에는 절연을 유지<\/b>(절연 회복). → 방전 · 속류차단 · 절연회복."},{"id":11,"cat":"피뢰기·접지","q":"피뢰기 정격전압의 선정 기준을 쓰시오.","a":"계통 <b>최고전압과 접지방식<\/b>을 기준으로 한다. 비접지·소호리액터 접지 — <b>선간전압의 1.3배<\/b>(6.6kV → 9kV), 중성점 직접접지(다중접지) — <b>상전압의 1.3배 정도<\/b>(22.9kV-Y → 18kV)."},{"id":12,"cat":"피뢰기·접지","q":"피뢰기의 설치 위치와 접지선 시설 시 주의점은?","a":"변압기·기기 <b>인입구 가까이<\/b>, 보호대상 기기와 <b>최단거리<\/b>에 설치. 접지선은 <b>짧고 곧게<\/b>(굽힘 최소), <b>접지저항 10Ω 이하<\/b>로 한다."},{"id":13,"cat":"피뢰기·접지","q":"접지의 목적 4가지를 쓰시오.","a":"<b>감전 방지<\/b>(인체 보호), <b>기기·설비 보호<\/b>, <b>이상전압 억제와 전위 안정<\/b>, <b>보호계전기 동작·절연 협조<\/b>, 정전기·노이즈 방지."},{"id":14,"cat":"피뢰기·접지","q":"계통접지와 보호접지의 차이를 쓰시오.","a":"계통접지 — 변압기 중성점 등 <b>전로를 대지에 접속<\/b>해 계통 전위를 고정하고 지락 고장전류의 통로를 만든다. 보호접지 — <b>기기 금속제 외함<\/b>을 접지해 고장 시 감전을 막는다(등전위본딩 포함)."},{"id":15,"cat":"피뢰기·접지","q":"접지저항 측정(전위강하법) 방법을 쓰시오.","a":"접지극 E에서 <b>20m 이상<\/b> 떨어진 전류보조극 C, 그 사이 중간(약 10m)에 전위보조극 P를 <b>일직선<\/b>으로 박고 <b>교류<\/b>로 측정한다. 직류는 분극 때문에 쓰지 않는다."},{"id":16,"cat":"피뢰기·접지","q":"등전위본딩의 목적은?","a":"금속제 외함·배관·구조체를 접속해 <b>동시에 닿을 수 있는 부분의 전위차를 없애<\/b> 감전·화재·노이즈를 막는다."},{"id":17,"cat":"피뢰기·접지","q":"KEC 접지도체의 최소 단면적을 쓰시오. (2026.1.6 개정)","a":"구리 — <b>저압 6㎟, 고압 이상 16㎟<\/b> / 철 <b>50㎟<\/b> 이상. 피뢰시스템이 접속되면 구리 <b>16㎟<\/b> 이상. <b>알루미늄은 접지도체로 쓸 수 없다<\/b>."},{"id":18,"cat":"전동기·시퀀스","q":"3상 유도전동기의 회전 원리를 쓰시오.","a":"3상 전류가 <b>회전자계<\/b>를 만들고, 이 자계가 회전자 도체를 쇄교해 <b>유도전류<\/b>가 흐른다. 자계와 유도전류의 상호작용으로 <b>토크<\/b>가 생겨 자계 방향으로 회전한다."},{"id":19,"cat":"전동기·시퀀스","q":"Y-Δ 기동의 원리와 기동전류·토크를 쓰시오.","a":"운전 시 Δ결선인 전동기를 <b>기동할 때만 Y로 접속<\/b>해 상전압을 1/√3로 낮춘다. <b>기동전류·기동토크 모두 1/3<\/b>이 된다."},{"id":20,"cat":"전동기·시퀀스","q":"리액터 기동에서 전류와 토크는 어떻게 되나?","a":"직렬 리액터로 <b>전압을 낮춰<\/b> 기동한다. 전류는 전압에 비례, <b>토크는 전압의 제곱<\/b>에 비례 → 전압을 1/√3로 하면 전류 1/√3, <b>토크 1/3<\/b>."},{"id":21,"cat":"전동기·시퀀스","q":"인버터(VVVF) 제어의 목적을 쓰시오.","a":"전압과 주파수를 함께 바꿔 <b>V/f를 일정<\/b>하게 유지 → <b>자속을 지키며 연속 속도 제어<\/b>, 기동전류 감소, 절전·역률 개선."},{"id":22,"cat":"전동기·시퀀스","q":"전동기 보호에 쓰는 계전기·기구를 3가지 이상 쓰시오.","a":"과부하 — <b>열동계전기(THR)<\/b>, 단락 — <b>퓨즈·배선용차단기(MCCB)<\/b>, 결상 — <b>결상계전기<\/b>, 과전류 — <b>CT + OCR<\/b>, 지락 — <b>누전차단기(ZCT)<\/b>."},{"id":23,"cat":"전동기·시퀀스","q":"시퀀스 회로에서 인터록의 목적은?","a":"정·역회전 동시 투입처럼 <b>위험한 동작을 막는 상호 잠금<\/b>. 전기적 인터록(상대 회로의 b접점)과 기계적 인터록을 함께 쓴다."},{"id":24,"cat":"전동기·시퀀스","q":"자기유지회로의 구성을 설명하시오.","a":"기동 스위치(BS, a접점)와 <b>병렬로 보조계전기·MC의 a접점<\/b>을 접속 — 버튼에서 손을 떼도 여자가 유지된다. <b>정지 스위치(b접점)를 직렬<\/b>로 넣어 해제한다."},{"id":25,"cat":"전동기·시퀀스","q":"전동기 절연저항 측정 방법과 판정은?","a":"전원을 끊고 <b>방전 후<\/b> <b>500V 절연저항계<\/b>로 권선–대지 간을 측정한다. 220V급은 <b>1MΩ 이상<\/b>(전기설비기술기준 제52조 저압전로 절연저항 표)이면 적합."},{"id":26,"cat":"전동기·시퀀스","q":"농형과 권선형 유도전동기의 차이를 쓰시오.","a":"농형 — 회전자가 다람쥐장 구조, <b>구조 간단·보수 용이·저가<\/b>, 기동전류가 크다. 권선형 — 2차에 <b>외부저항<\/b>을 접속해 기동전류를 줄이고 <b>기동토크를 키우며 속도제어<\/b>가 가능하다."},{"id":27,"cat":"배전·선로","q":"배전방식 3가지와 특징을 쓰시오.","a":"<b>방사상식<\/b> — 간단·저렴하나 사고 시 정전 범위가 크다. <b>환상식<\/b> — 사고 구간을 분리해 신뢰도가 높고 보호가 복잡하다. <b>저압 네트워크식<\/b> — 신뢰도·전압 유지가 우수하나 보호·설치비 부담이 크다."},{"id":28,"cat":"배전·선로","q":"가공배전선로의 구성 요소를 쓰시오.","a":"<b>전주 · 전선 · 애자 · 완금·완철 · 인류클램프 · 주상변압기 · 개폐기(PAS·LBS) · 피뢰기 · 접지 · 케이블·접속재<\/b>."},{"id":29,"cat":"배전·선로","q":"ACSR · OC · CV의 특징을 쓰시오.","a":"<b>ACSR<\/b>(강심알루미늄연선) — 강도가 좋아 가공선로용. <b>OC<\/b>(경동연선) — 도전율이 좋아 배전선로용. <b>CV<\/b>(가교폴리에틸렌 절연전선) — 절연전선·지중 매설용, 내열·내수."},{"id":30,"cat":"배전·선로","q":"코로나 현상의 발생 조건·장해·방지책을 쓰시오.","a":"조건 — <b>높은 전압, 얇은 전선, 낮은 기압, 비 온 뒤 습도가 높을 때<\/b>. 장해 — <b>코로나 손실<\/b>, 잡음·통신 유도 장해, 절연 열화. 방지 — <b>복도체<\/b>, 굵은 전선, 표면을 매끄럽게."},{"id":31,"cat":"배전·선로","q":"배전선로의 고장 종류를 쓰시오.","a":"<b>1선 지락, 선간 단락, 단선, 과부하<\/b>, 역조류·전압 이상. 실제로는 지락·단선이 대부분이며 낙뢰·염해·수목·새가 원인이다."},{"id":32,"cat":"배전·선로","q":"배전계통 중성선 다중접지의 목적은?","a":"중성선을 여러 곳에서 접지해 <b>지락 시 고장전류 통로를 확보<\/b>하고 <b>중성선 전위 상승을 억제<\/b>해 저압측 감전·기기 손상을 줄인다. 단상 부하 불평형 전류의 귀로도 된다."},{"id":33,"cat":"배전·선로","q":"전력용 콘덴서(조상설비)의 효과를 쓰시오.","a":"<b>역률 개선<\/b>, 선로 손실·전압강하 감소, 설비 용량 여유, 전기요금 절감. 과보상 시 전압 상승과 고조파 확대에 주의한다."},{"id":34,"cat":"배전·선로","q":"배전선로 보호기기를 4가지 쓰시오.","a":"<b>리클로저<\/b>(재폐로 차단기), <b>섹쇼널라이저<\/b>(구간 개폐기), <b>PBS<\/b>(기중부하개폐기), <b>컷아웃스위치(CO)<\/b> — 주상변압기 보호용."},{"id":35,"cat":"조명·감리","q":"조명률과 보수율을 정의하시오.","a":"<b>조명률 U<\/b> — 등기구에서 나온 광속 중 <b>작업면에 도달하는 비율<\/b>(실지수·반사율로 결정). <b>보수율 M<\/b> — 사용 중 <b>오염·광속 저하<\/b>를 고려해 설계에 곱하는 계수(0.7~0.8)."},{"id":36,"cat":"조명·감리","q":"광속법으로 등수를 구하는 순서를 쓰시오.","a":"① 기준 조도 E 결정 ② 면적 A 산출 ③ 조명률 U·보수율 M 결정 ④ <b>N = E·A ÷ (F·U·M)<\/b> 계산 ⑤ 소수점 올림·배치 조정."},{"id":37,"cat":"조명·감리","q":"대표 광원의 특징을 쓰시오.","a":"<b>LED<\/b> — 고효율·장수명. <b>형광등<\/b> — 면광원·연색 좋음, 수은 함유. <b>메탈할라이드<\/b> — 고연색·고휘도, 투광조명. <b>고압나트륨<\/b> — 효율 최고·연색 나쁨(도로·터널)."},{"id":38,"cat":"조명·감리","q":"전반조명·국부조명·병용조명의 차이는?","a":"<b>전반조명<\/b> — 천장 전체에 균일 조명(눈부심 적고 그림자 없음). <b>국부조명<\/b> — 작업면만 집중 조명(효율적이나 대비가 심함). <b>병용조명<\/b> — 둘을 함께 써 균일도와 효율을 동시에 잡는다."},{"id":39,"cat":"조명·감리","q":"비상조명과 유도등의 목적, 예비전원을 쓰시오.","a":"정전·화재 시 <b>피난과 작업<\/b>을 위해 <b>비상조명등·유도등(피난구·통로·객석)<\/b>을 설치한다. 상용전원 정전 시 <b>자동 점등<\/b>되도록 <b>축전지·발전기<\/b> 등 예비전원을 확보한다."},{"id":40,"cat":"조명·감리","q":"배광곡선으로 알 수 있는 것은?","a":"광원(등기구)에서 나오는 빛의 <b>공간적 광도 분포<\/b> — 배광의 넓이·대칭성, 최대광도 방향을 알 수 있어 조명률·눈부심 판단에 쓰인다."},{"id":41,"cat":"조명·감리","q":"전기공사 감리원의 주요 업무를 쓰시오.","a":"<b>설계도서·시방서대로 시공되는지 확인·감독<\/b>, 품질·안전·공정 관리, 자재·시공 검사, <b>은폐 부분 확인<\/b>, 시운전·준공검사, 감리보고서 작성."},{"id":42,"cat":"조명·감리","q":"감리 시 은폐·매설 부분에서 확인할 사항을 쓰시오.","a":"배관·접지극·접지선의 <b>매설 깊이와 재료<\/b>, 전선관 곡률·접속 상태, 방수·부식 방지, <b>사진 촬영·검측 기록<\/b>, 절연저항·접지저항 측정값."},{"id":43,"cat":"KEC 기준","q":"KEC의 정식 명칭과 적용 시점·지위를 쓰시오.","a":"<b>한국전기설비규정<\/b>. <b>2021.1.1 이후<\/b> 설치되는 전기설비에 적용되며, 전기설비기술기준 제4조의 <b>적합성 판단 기준<\/b>(대한전기협회 제정·기후에너지환경부 승인)이다."},{"id":44,"cat":"KEC 기준","q":"KEC 접지시스템의 구분 3가지를 쓰시오.","a":"<b>계통접지<\/b>(전로와 대지 접속), <b>보호접지<\/b>(감전보호 목적의 기기 접지·등전위본딩), <b>피뢰시스템접지<\/b>(뇌격전류 방류). 시설 형태는 단독·공통·통합접지."},{"id":45,"cat":"KEC 기준","q":"저압 TT계통에서 감전보호 조건식을 쓰시오.","a":"<b>R_A × IΔn ≤ 50V<\/b> (R_A: 노출도전부 접지극+보호도체 저항, IΔn: 누전차단기 정격동작전류). 2025.12 개정으로 노출도전부 접지극 저항은 <b>100Ω 이하<\/b>."},{"id":46,"cat":"KEC 기준","q":"변압기 중성점 접지저항 값은?","a":"고압·특고압측 <b>1선 지락전류로 150을 나눈 값<\/b> 이하. 1~2초 내 자동 차단이면 <b>300<\/b>, 1초 이내 차단이면 <b>600<\/b>으로 나눈 값."},{"id":47,"cat":"KEC 기준","q":"KEC 수용가 설비의 전압강하 기준은?","a":"인입구~기기까지 <b>저압수전 조명 3%·기타 5%<\/b>, <b>고압 이상 수전 조명 6%·기타 8%<\/b> 이하. 기동 중 전동기, 돌입전류가 큰 기기는 더 큰 값이 허용된다."},{"id":48,"cat":"KEC 기준","q":"저압전로의 절연저항 기준은?","a":"전기설비기술기준 <b>제52조<\/b> 표 값 이상. <b>220V 이하 옥내배선 1MΩ 이상<\/b>(2021년 상향). 측정이 어려운 회로는 250V DC로 낮춰 측정하되 1MΩ 이상."},{"id":49,"cat":"KEC 기준","q":"전선 허용전류를 정할 때 적용하는 보정은?","a":"제조사 표의 기준 조건과 다르면 <b>주위온도 보정계수<\/b>와 <b>다조·관로·단열 포설 보정계수<\/b>를 곱한다. 차단기 정격은 <b>보정 후 허용전류 이하<\/b>로 선정한다."},{"id":50,"cat":"KEC 기준","q":"저압 접촉보호의 기본보호와 고장보호를 쓰시오.","a":"<b>기본보호<\/b> — 절연, 방호물·외함, 장벽으로 직접 접촉 방지. <b>고장보호<\/b> — 자동차단(TN/TT/IT), 보호도체·등전위본딩, 누전차단기(RCD), 이중절연."}],"quiz":[{"id":1,"cat":"배전·선로","q":"220V 단상 2선식, 전류 30A, 길이 50m, 동선 6㎟일 때 전압강하는?","opts":["4.3V","8.6V","17.2V","5.2V"],"a":1,"exp":"e = 2ρLI ÷ A = 2 × 0.0172 × 50 × 30 ÷ 6 = 8.6V. 3상 3선식이면 √3을 곱해 7.4V가 된다."},{"id":2,"cat":"배전·선로","q":"위 회로(220V, 8.6V 강하)의 전압강하율은?","opts":["1.9%","2.3%","3.9%","5.2%"],"a":2,"exp":"8.6 ÷ 220 × 100 = 3.9%. KEC 저압 조명 기준 3%(6.6V)를 넘으므로 10㎟로 올려야 한다(2.3%)."},{"id":3,"cat":"KEC 기준","q":"KEC 232.3.9에서 저압으로 수전하는 수용가 설비의 조명 전압강하 기준은?","opts":["3%","5%","6%","8%"],"a":0,"exp":"저압수전은 조명 3%·기타 5%, 고압 이상 수전은 조명 6%·기타 8% 이하다."},{"id":4,"cat":"수변전 설비","q":"3상 22.9kV/380V, 1,000kVA, %Z 5%인 변압기의 2차 단락전류는?","opts":["약 15.2kA","약 30.4kA","약 60.8kA","약 3.04kA"],"a":1,"exp":"In = 1000 ÷ (1.732 × 0.38) = 1,519A → Is = 1,519 × 100 ÷ 5 = 30,387A ≈ 30.4kA."},{"id":5,"cat":"수변전 설비","q":"위 변압기(1,000kVA, 380V)의 2차 정격전류는?","opts":["약 1,519A","약 2,640A","약 877A","약 1,000A"],"a":0,"exp":"In = P ÷ (√3 × V) = 1000 ÷ (1.732 × 0.38) = 1,519A. 22.9kV 1차측은 25.2A."},{"id":6,"cat":"수변전 설비","q":"22.9kV 계통에서 차단기 정격차단전류가 12.5kA일 때 정격차단용량은?","opts":["약 286MVA","약 496MVA","약 860MVA","약 124MVA"],"a":1,"exp":"Ps = √3 × V × Is = 1.732 × 22.9 × 12.5 = 495.8 ≈ 500MVA."},{"id":7,"cat":"수변전 설비","q":"변압기 %Z가 작아질 때 나타나는 현상으로 맞는 것은?","opts":["단락전류 감소·전압변동률 증가","단락전류 증가·전압변동률 감소","단락전류·전압변동률 모두 증가","아무 변화 없음"],"a":1,"exp":"%Z가 작으면 임피던스가 작아 단락전류는 커지고, 부하 변동에 따른 전압변동률은 작아진다."},{"id":8,"cat":"배전·선로","q":"유효전력 100kW의 역률을 0.6에서 0.9로 개선할 콘덴서 용량은?","opts":["약 85kvar","약 55kvar","약 100kvar","약 15kvar"],"a":0,"exp":"Qc = P(tanθ₁ − tanθ₂) = 100 × (1.333 − 0.484) = 84.9kvar."},{"id":9,"cat":"배전·선로","q":"역률 cosθ = 0.8일 때 tanθ 값은?","opts":["0.60","0.75","1.00","1.33"],"a":1,"exp":"tanθ = √(1/cos²θ − 1) = √(1/0.64 − 1) = √0.5625 = 0.75."},{"id":10,"cat":"조명·감리","q":"300lx, 면적 200m², 램프 광속 3,000lm, 조명률 0.6, 보수율 0.8일 때 필요한 등수는?","opts":["28등","34등","42등","50등"],"a":2,"exp":"N = E·A ÷ (F·U·M) = 60,000 ÷ (3,000×0.48) = 41.7 → 올림해서 42등."},{"id":11,"cat":"조명·감리","q":"조명률에 대한 설명으로 맞는 것은?","opts":["작업면에 도달하는 광속의 비율","램프 광속의 시간에 따른 감소율","등기구의 소비전력 비율","벽면 반사광의 합"],"a":0,"exp":"조명률은 등기구에서 나온 광속 중 작업면에 도달하는 비율로, 실지수·반사율로 결정된다. 광속 감소는 보수율이 반영한다."},{"id":12,"cat":"조명·감리","q":"보수율을 설계에 곱하는 이유는?","opts":["광속이 늘어나므로","오염·열화로 인한 광속 저하를 반영하려고","전압강하를 보정하려고","눈부심을 줄이려고"],"a":1,"exp":"사용 중 먼지·광원 열화로 조도가 떨어지므로, 초기 설계에서 0.7~0.8의 보수율을 곱해 여유를 둔다."},{"id":13,"cat":"수변전 설비","q":"CT·PT의 2차 정격으로 맞는 것은?","opts":["CT 5A, PT 110V","CT 110A, PT 5V","CT 1A, PT 220V","CT 5A, PT 220V"],"a":0,"exp":"계기·계전기 표준값은 CT 2차 5A, PT 2차 110V. CT비·PT비를 구할 때 분모가 된다."},{"id":14,"cat":"수변전 설비","q":"22.9kV/380V, 1,000kVA 변압기 1차측 CT비로 가장 적절한 것은?","opts":["10/5A","30/5A","100/5A","300/5A"],"a":1,"exp":"1차전류 = 1000 ÷ (1.732 × 22.9) = 25.2A → 정격전류를 조금 넘는 30/5A를 선정한다."},{"id":15,"cat":"수변전 설비","q":"변압기 병렬운전 조건으로 옳지 않은 것은?","opts":["극성이 일치할 것","권수비가 같을 것","%임피던스가 같을 것","정격용량이 같을 것"],"a":3,"exp":"조건은 극성·권수비·%임피던스·위상각이다. 용량은 같을 필요가 없고, 저압에서는 1:3 이내를 권장한다."},{"id":16,"cat":"피뢰기·접지","q":"피뢰기의 기능으로 옳지 않은 것은?","opts":["이상전압을 대지로 방전","속류를 차단","정상전압에서 절연 유지","역률 개선"],"a":3,"exp":"피뢰기는 방전·속류차단·절연회복이 3대 기능이다. 역률 개선은 전력용 콘덴서의 역할."},{"id":17,"cat":"피뢰기·접지","q":"22.9kV-Y 계통(중성점 다중접지)에 쓰는 피뢰기의 정격전압은?","opts":["9kV","18kV","24kV","3.3kV"],"a":1,"exp":"22.9kV-Y는 상전압 13.2kV에 접지계수를 곱해 18kV를 쓴다. 비접지 6.6kV 계통이면 선간전압×1.3 = 9kV."},{"id":18,"cat":"KEC 기준","q":"KEC에서 종별접지(1종 10Ω·3종 100Ω)에 대한 설명으로 맞는 것은?","opts":["2021년 KEC 시행으로 폐지되었다","2026년에 신설되었다","고압 설비에만 적용된다","저압 설비에만 적용된다"],"a":0,"exp":"KEC는 종별접지를 폐지하고 계통접지·보호접지·피뢰시스템접지와 허용접촉전압 기준으로 바꿨다."},{"id":19,"cat":"KEC 기준","q":"저압 TT계통의 감전보호 조건식은?","opts":["R_A × IΔn ≤ 50V","Z_s × I_a ≤ U₀","R_A × I_d ≤ 120V","R_A × IΔn ≥ 50V"],"a":0,"exp":"TT계통은 R_A × IΔn ≤ 50V. Z_s × I_a ≤ U₀는 TN계통, R_A × I_d는 IT계통(직류 120V) 조건이다."},{"id":20,"cat":"KEC 기준","q":"변압기 고압·특고압측 중성점 접지저항 값은?","opts":["1선 지락전류 ÷ 150","1선 지락전류 × 150","10Ω 고정","100Ω 고정"],"a":0,"exp":"KEC 142.5 — 1선 지락전류로 150을 나눈 값 이하. 1~2초 자동차단이면 300, 1초 이내면 600."},{"id":21,"cat":"KEC 기준","q":"KEC 접지도체 최소 단면적으로 맞는 것은? (2026.1.6 개정)","opts":["구리 저압 6㎟ · 고압 이상 16㎟","구리 저압 2.5㎟ · 고압 6㎟","모두 16㎟","알루미늄 6㎟"],"a":0,"exp":"2026.1.6 개정으로 구리는 저압 6㎟, 고압 이상 16㎟, 철 50㎟ 이상. 알루미늄은 접지도체로 사용할 수 없다."},{"id":22,"cat":"수변전 설비","q":"LBS에 대한 설명으로 맞는 것은?","opts":["단락전류를 차단할 수 있다","부하전류는 개폐할 수 있으나 단락전류는 차단할 수 없다","변압기 보호 전용 계전기다","계기용 변성기다"],"a":1,"exp":"LBS는 부하 개폐용이라 단락전류 차단 능력이 없다. 그래서 한류퓨즈(PF)와 조합해 수전설비에 쓴다."},{"id":23,"cat":"수변전 설비","q":"VCB(진공차단기)의 소호 매체는?","opts":["SF6 가스","진공","절연유","압축공기"],"a":1,"exp":"VCB는 진공 중 아크 소호를 이용한다. SF6는 GIS, 절연유는 유입차단기(OCB)의 매체다."},{"id":24,"cat":"전동기·시퀀스","q":"60Hz 4극 유도전동기의 동기속도는?","opts":["1,200rpm","1,500rpm","1,800rpm","3,600rpm"],"a":2,"exp":"Ns = 120f ÷ P = 120 × 60 ÷ 4 = 1,800rpm. 60Hz 6극이면 1,200rpm."},{"id":25,"cat":"전동기·시퀀스","q":"동기속도 1,800rpm, 회전수 1,740rpm일 때 슬립은?","opts":["2.3%","3.3%","3.4%","6.0%"],"a":1,"exp":"s = (Ns − N) ÷ Ns × 100 = 60 ÷ 1,800 × 100 = 3.33%."},{"id":26,"cat":"전동기·시퀀스","q":"Y-Δ 기동에서 기동전류와 기동토크는 직입기동 대비 얼마인가?","opts":["1/2","1/3","1/√3","1/9"],"a":1,"exp":"Y결선으로 상전압이 1/√3이 되고, 전류·토크 모두 1/3로 줄어든다(토크는 전압의 제곱)."},{"id":27,"cat":"전동기·시퀀스","q":"리액터 기동으로 전압을 1/√3로 낮추면 토크는?","opts":["1/√3","1/3","1/9","변화 없음"],"a":1,"exp":"전류는 전압에 비례해 1/√3, 토크는 전압의 제곱에 비례해 1/3이 된다."},{"id":28,"cat":"전동기·시퀀스","q":"시퀀스 회로에서 인터록의 목적으로 맞는 것은?","opts":["과부하 보호","정·역회전 동시 투입 방지","역률 개선","절연 강화"],"a":1,"exp":"인터록은 상대 동작을 잠가 위험한 동시 투입을 막는다. 전기적(b접점) 방식과 기계적 방식을 병용한다."},{"id":29,"cat":"배전·선로","q":"코로나 현상의 방지 대책으로 가장 적절한 것은?","opts":["전선을 가늘게 한다","복도체를 사용한다","전압을 높인다","애자 수를 줄인다"],"a":1,"exp":"복도체는 전선 표면 전위경도를 낮춰 코로나를 줄인다. 굵은 전선, 표면을 매끄럽게 하는 것도 대책이다."},{"id":30,"cat":"KEC 기준","q":"220V 저압전로 옥내배선의 절연저항 기준은?","opts":["0.1MΩ","0.2MΩ","0.4MΩ","1MΩ"],"a":3,"exp":"전기설비기술기준 제52조 — 220V 이하 옥내배선은 1MΩ 이상. 2021년에 상향된 기준이다."}],"CATS":["수변전 설비","피뢰기·접지","전동기·시퀀스","배전·선로","조명·감리","KEC 기준"],"lec":[{"cat":"theory","name":"이론","tag":"꿀개념","desc":"실기 전 범위를 25편으로 훑는 기본 코스 · 계산 문제의 뼈대를 잡는다","rows":[{"n":1,"vid":"xfoxm3hHUwE","title":"꿀 개념 강의노트 무료 배포(전기기사, 전기산업기사 실기)","dur":"2:56","href":"https://youtu.be/xfoxm3hHUwE"},{"n":2,"vid":"1ak8Wj0jAWc","title":"[꿀개념 1편] 기출문제에 나오는 모든 변압기 결선법 총 정리","dur":"26:18","href":"https://youtu.be/1ak8Wj0jAWc"},{"n":3,"vid":"Ez9gno7yWDQ","title":"[꿀개념 2편] 기출문제에 나오는 변압기 절연 내력 시험 총 정리","dur":"20:40","href":"https://youtu.be/Ez9gno7yWDQ"},{"n":4,"vid":"y0nl880ofbM","title":"[꿀개념 3편] 기출문제에 나오는 모든 배율기 분류기 총 정리","dur":"8:38","href":"https://youtu.be/y0nl880ofbM"},{"n":5,"vid":"aqrhqNU9ztY","title":"[꿀개념 4편] PT, CT 결선법 총 정리","dur":"15:53","href":"https://youtu.be/aqrhqNU9ztY"},{"n":6,"vid":"pPVXTvrn9RE","title":"[꿀개념 5편] 비율차동계전기 결선법 5분컷","dur":"4:55","href":"https://youtu.be/pPVXTvrn9RE"},{"n":7,"vid":"v0HXYhWuz5A","title":"[꿀개념 6편] 개폐기 총 정리","dur":"22:18","href":"https://youtu.be/v0HXYhWuz5A"},{"n":8,"vid":"iBytlcJydNI","title":"[꿀개념 7편] 기출문제에 나오는 모든 발전기 전동기 공식 총정리","dur":"26:19","href":"https://youtu.be/iBytlcJydNI"},{"n":9,"vid":"dtfCc52JO8Q","title":"[꿀개념 8편] 기출문제에 나오는 가동접속 & 차동접속","dur":"18:33","href":"https://youtu.be/dtfCc52JO8Q"},{"n":10,"vid":"gagRjNMEJec","title":"[꿀개념 9편] MOF 옆에 오는것들 총 정리","dur":"2:41","href":"https://youtu.be/gagRjNMEJec"},{"n":11,"vid":"eLXyrR5TYiM","title":"[꿀개념 10편] 기출문제 나오는 충전전류, 충전용량 총 정리","dur":"24:43","href":"https://youtu.be/eLXyrR5TYiM"},{"n":12,"vid":"D5W7FFggsmA","title":"[꿀개념 11편] 차단용량 vs 단락용량","dur":"19:08","href":"https://youtu.be/D5W7FFggsmA"},{"n":13,"vid":"yogQR4fh6hk","title":"[꿀개념 12편] 전선 굵기 공식 완벽 정리","dur":"14:09","href":"https://youtu.be/yogQR4fh6hk"},{"n":14,"vid":"W0y0UptCbV0","title":"[꿀개념 13편] 역률 개선 총 정리","dur":"20:44","href":"https://youtu.be/W0y0UptCbV0"},{"n":15,"vid":"Ry6kuX0IUWI","title":"[꿀개념 14편] NOR만의 회로, NAND만의 회로","dur":"9:29","href":"https://youtu.be/Ry6kuX0IUWI"},{"n":16,"vid":"V2geV7HcKPo","title":"[꿀개념 15편] PLC 한강에 끝내기","dur":"16:55","href":"https://youtu.be/V2geV7HcKPo"},{"n":17,"vid":"U6iPjquvv6A","title":"[꿀개념 16편] 전선 가닥수 구하기 1 - 방 1곳에서 전등 키기","dur":"10:14","href":"https://youtu.be/U6iPjquvv6A"},{"n":18,"vid":"Q3GSo2fhURw","title":"[꿀개념 16편] 전선 가닥수 구하기 2 - 방 2곳에서 전등 키기","dur":"5:04","href":"https://youtu.be/Q3GSo2fhURw"},{"n":19,"vid":"I_E45GtmBbw","title":"[꿀개념 16편] 전선 가닥수 구하기 3 - 방 3곳에서 전등 키기 I","dur":"9:15","href":"https://youtu.be/I_E45GtmBbw"},{"n":20,"vid":"OJSi2LqqkuU","title":"[꿀개념 16편] 전선 가닥수 구하기 4 - 방 3곳에서 전등 키기 II","dur":"9:35","href":"https://youtu.be/OJSi2LqqkuU"},{"n":21,"vid":"lFyrVx_fZnE","title":"[꿀개념 16편] 전선 가닥수 질문 - A스위치에서 전등으로 갈 때 전선은 왜 함께 못쓰나요?","dur":"4:15","href":"https://youtu.be/lFyrVx_fZnE"},{"n":22,"vid":"vBW1ATJbx_Y","title":"[꿀개념 17편] 수변전 설비 끝내기 - 기기 명칭 및 기호","dur":"46:46","href":"https://youtu.be/vBW1ATJbx_Y"},{"n":23,"vid":"37NsFDkHfXs","title":"[꿀개념 17편] 수변전 설비 끝내기 - 특고압 표준결선도","dur":"28:43","href":"https://youtu.be/37NsFDkHfXs"},{"n":24,"vid":"62Uinb1zB90","title":"[꿀개념 17편] 수변전 설비 - 고압 수전 설비","dur":"13:28","href":"https://youtu.be/62Uinb1zB90"},{"n":25,"vid":"HJXpeExc9c8","title":"[꿀개념 18편] 조명 설비 - 조명용어","dur":"15:40","href":"https://youtu.be/HJXpeExc9c8"},{"n":26,"vid":"sS_hoDoDOo8","title":"[꿀개념 19편] 조명 설비 - 실지수 및 조도 계산","dur":"27:12","href":"https://youtu.be/sS_hoDoDOo8"}],"pl":"","plText":""},{"cat":"basic","name":"계산기·기초","tag":"공학용 계산기","desc":"공학용 계산기 세팅과 벡터·허수·호도법 — 계산에서 시간 버리지 않기","rows":[{"n":1,"vid":"5E6uuI6dUgU","title":"계산기 꿀팁 1강","dur":"5:05","href":"https://youtu.be/5E6uuI6dUgU"},{"n":2,"vid":"q90S6MdxS20","title":"계산기 꿀팁 2강","dur":"5:49","href":"https://youtu.be/q90S6MdxS20"},{"n":3,"vid":"1AB5jhQ4Z5g","title":"계산기 꿀팁 3강","dur":"2:06","href":"https://youtu.be/1AB5jhQ4Z5g"},{"n":4,"vid":"6IBhFsX3cbw","title":"계산기 리셋 방법 + i를 쓸 수 있는 상태로 되돌리기","dur":"1:25","href":"https://youtu.be/6IBhFsX3cbw"},{"n":5,"vid":"E7XlBwS3KdM","title":"전기기사 필기 시험 전 반드시 알아야 할것들 + 계산기 꿀팁","dur":"12:00","href":"https://youtu.be/E7XlBwS3KdM"},{"n":6,"vid":"ZBpfSrutg5M","title":"전기기사 벡터 이것만 알면 됨","dur":"8:03","href":"https://youtu.be/ZBpfSrutg5M"},{"n":7,"vid":"XDFyweL6yeo","title":"허수란? - 전기기사 합격을 위해 반드시 들어야함","dur":"17:17","href":"https://youtu.be/XDFyweL6yeo"},{"n":8,"vid":"Jgszuf8OCDU","title":"호도법 : 180도 = 파이","dur":"8:27","href":"https://youtu.be/Jgszuf8OCDU"}],"pl":"","plText":""},{"cat":"short","name":"단답·암기","tag":"전뿌식 암기법","desc":"출퇴근·휴게시간에 틀어두는 암기 코스 · 연도별 총정리부터 콘서트까지","rows":[{"n":1,"vid":"ZBhtthPTBzA","title":"실기 단답 전뿌식 암기법 2025년 총 정리","dur":"46:56","href":"https://youtu.be/ZBhtthPTBzA"},{"n":2,"vid":"uoL1S64S-oM","title":"실기 단답 전뿌식 암기법 2024년 총 정리","dur":"43:10","href":"https://youtu.be/uoL1S64S-oM"},{"n":3,"vid":"Q7G-Y7ew2No","title":"실기 단답 전뿌식 암기법 2023년 총 정리","dur":"23:33","href":"https://youtu.be/Q7G-Y7ew2No"},{"n":4,"vid":"cWKFcsZ7i5M","title":"실기 단답 전뿌식 암기법 2022년 총 정리","dur":"21:25","href":"https://youtu.be/cWKFcsZ7i5M"},{"n":5,"vid":"D4GobFDy4vM","title":"실기 단답 전뿌식 암기법 2021년 총 정리","dur":"33:13","href":"https://youtu.be/D4GobFDy4vM"},{"n":6,"vid":"i33S0b1h030","title":"잠동현상 함께 이해해요!","dur":"9:52","href":"https://youtu.be/i33S0b1h030"},{"n":7,"vid":"jEyrDTFJsD8","title":"변압기 호흡작용 함께 이해해요!","dur":"13:04","href":"https://youtu.be/jEyrDTFJsD8"},{"n":8,"vid":"MZaMn23P7Tk","title":"변압기 병렬운전 조건 이해하기!","dur":"15:27","href":"https://youtu.be/MZaMn23P7Tk"},{"n":9,"vid":"ae2YiDCJ7HE","title":"실지수 정격 3초 암기법(+실지수 논란 정리)","dur":"7:20","href":"https://youtu.be/ae2YiDCJ7HE"},{"n":10,"vid":"6x9c8DxvTI0","title":"단락비가 크다면?(전기기사 실기 2015년 2회)","dur":"3:38","href":"https://youtu.be/6x9c8DxvTI0"},{"n":11,"vid":"6gNw2MhYQfM","title":"피뢰기 구비조건 4가지(기사실기 단답)","dur":"5:49","href":"https://youtu.be/6gNw2MhYQfM"},{"n":12,"vid":"ADhh9T6D5sE","title":"실기 단답 암기법 콘서트 - 0. 정격값 총 정리","dur":"20:42","href":"https://youtu.be/ADhh9T6D5sE"},{"n":13,"vid":"6YmTvEceQ1c","title":"실기 단답 암기법 콘서트 - 1. 전기기호","dur":"4:56","href":"https://youtu.be/6YmTvEceQ1c"}],"pl":"https://www.youtube.com/playlist?list=PLima8mAJzF2hBncI3fThtUJdogSw6qJ8s","plText":"암기법 쇼츠 36편 전체 보기"},{"cat":"kec","name":"KEC","tag":"설비기준 특강","desc":"한국전기설비규정 개정 포인트 — 공사·산업기사 기출로 확인하는 3편","rows":[{"n":1,"vid":"U3XIMod5Kg4","title":"전뿌 실기 KEC 특강 - 1편 전기공사기사 기출분석","dur":"24:21","href":"https://youtu.be/U3XIMod5Kg4"},{"n":2,"vid":"Dpyr8v8bWSE","title":"전뿌 실기 KEC 특강 - 2편 전기공사산업기사 기출분석","dur":"28:20","href":"https://youtu.be/Dpyr8v8bWSE"},{"n":3,"vid":"TZh-W8SK7yU","title":"전뿌 실기 KEC 특강 - 3편 전기산업기사 기출 분석","dur":"17:01","href":"https://youtu.be/TZh-W8SK7yU"}],"pl":"","plText":""},{"cat":"past","name":"특강·기출","tag":"설마특강 · 기출","desc":"설마특강으로 빈틈을 메우고, 자주 막히는 기출 유형만 골라 본다","rows":[{"n":1,"vid":"B-9BVD_wrEs","title":"설마특강 1강 PU법","dur":"45:41","href":"https://youtu.be/B-9BVD_wrEs"},{"n":2,"vid":"REMgqJ5Nnu0","title":"설마특강 2강 신간센 단답","dur":"15:32","href":"https://youtu.be/REMgqJ5Nnu0"},{"n":3,"vid":"qB6OklJ-DFE","title":"설마특강 3강 변연장 델타","dur":"12:33","href":"https://youtu.be/qB6OklJ-DFE"},{"n":4,"vid":"jrEgiTLzMEA","title":"설마특강 4강 물 저항기","dur":"13:20","href":"https://youtu.be/jrEgiTLzMEA"},{"n":5,"vid":"wmTbFxsBpho","title":"설마특강 5강 병원 배선도","dur":"14:49","href":"https://youtu.be/wmTbFxsBpho"},{"n":6,"vid":"NOoNitsXu_g","title":"설마특강 6강 전자블로우","dur":"15:26","href":"https://youtu.be/NOoNitsXu_g"},{"n":7,"vid":"_UPGc26Idlw","title":"설마특강 7강 영상변류기 차폐층의 접지선","dur":"7:57","href":"https://youtu.be/_UPGc26Idlw"},{"n":8,"vid":"2grMr1m28eQ","title":"설마특강 8강 다이오드 매트릭스","dur":"10:29","href":"https://youtu.be/2grMr1m28eQ"},{"n":9,"vid":"MrrX5_aCb5M","title":"설마특강 9강 감시반","dur":"22:30","href":"https://youtu.be/MrrX5_aCb5M"},{"n":10,"vid":"_aYKNaPeZPo","title":"설마특강 10강 모선 보호 계전 방식","dur":"15:37","href":"https://youtu.be/_aYKNaPeZPo"},{"n":11,"vid":"6I-xo8Higyc","title":"설마특강 11강 AS, VS결선도","dur":"16:01","href":"https://youtu.be/6I-xo8Higyc"},{"n":12,"vid":"Hrow5Z57lHw","title":"설마특강 12강 심실세동전류","dur":"3:50","href":"https://youtu.be/Hrow5Z57lHw"},{"n":13,"vid":"SnqO3uBxkdU","title":"설마특강 13강 UPS","dur":"15:45","href":"https://youtu.be/SnqO3uBxkdU"},{"n":14,"vid":"0a2wn32NUuY","title":"설마특강 14강 전구 수 구하기","dur":"13:35","href":"https://youtu.be/0a2wn32NUuY"},{"n":15,"vid":"21BMh2PaJ3U","title":"설마특강 15강 부하분담","dur":"14:05","href":"https://youtu.be/21BMh2PaJ3U"},{"n":16,"vid":"S6RHdc1N-AI","title":"4회 5회 전기기사실기 논란문제들","dur":"24:01","href":"https://youtu.be/S6RHdc1N-AI"},{"n":17,"vid":"jBNnvDJ_yqM","title":"2021년 제3회 전기기사 실기 총평","dur":"18:43","href":"https://youtu.be/jBNnvDJ_yqM"},{"n":18,"vid":"VodOORcVlUM","title":"2021년 제3회 전기산업기사 실기 총평","dur":"9:46","href":"https://youtu.be/VodOORcVlUM"},{"n":19,"vid":"3lmgn-IaviU","title":"2전력계법 오결선(2019년 2회, 2009년 2회)","dur":"26:06","href":"https://youtu.be/3lmgn-IaviU"},{"n":20,"vid":"3-13O8dOLpU","title":"전압강하 문제 마스터 1강(2017년 1회)","dur":"5:47","href":"https://youtu.be/3-13O8dOLpU"},{"n":21,"vid":"0nXWeHVYjzU","title":"전압강하 문제 마스터 2강(2014년 1회)","dur":"16:47","href":"https://youtu.be/0nXWeHVYjzU"},{"n":22,"vid":"wqCvKqYaIdQ","title":"전압강하 문제 마스터 3강(2011년 1회)","dur":"7:31","href":"https://youtu.be/wqCvKqYaIdQ"},{"n":23,"vid":"qCxVyVrRPy4","title":"매번 출제 되는 역률 개선 문제(2022년 제2회 전기기사 실기)","dur":"13:54","href":"https://youtu.be/qCxVyVrRPy4"},{"n":24,"vid":"P0nZup7ZWX0","title":"역률개선 - 전용량의 진짜 의미","dur":"14:47","href":"https://youtu.be/P0nZup7ZWX0"},{"n":25,"vid":"brFe3cGVsZ8","title":"카르노맵 15분 컷","dur":"18:03","href":"https://youtu.be/brFe3cGVsZ8"},{"n":26,"vid":"pa8KM3h5L9k","title":"AF/AT 정격 도대체 어떻게 하냐?","dur":"9:21","href":"https://youtu.be/pa8KM3h5L9k"},{"n":27,"vid":"8wxXXaLwCKI","title":"10분만에 PT CT 적산전력량계 결선법 끝내기","dur":"10:35","href":"https://youtu.be/8wxXXaLwCKI"},{"n":28,"vid":"BtBrVavOY3Q","title":"결선법 한번에 끝내기!(와이결선, 델타결선, v결선, 역v결선)","dur":"8:59","href":"https://youtu.be/BtBrVavOY3Q"},{"n":29,"vid":"n9UJWkAGG_8","title":"옴법으로 단락전류 구하기(2015년 2회)","dur":"10:21","href":"https://youtu.be/n9UJWkAGG_8"},{"n":30,"vid":"PrTCW1R_MHs","title":"전기기기 유도전동기 비례추이 문제 쉽게 풀기(2014년 2회)","dur":"6:39","href":"https://youtu.be/PrTCW1R_MHs"},{"n":31,"vid":"aGQeCThR8l0","title":"변압기 1대 고장 V결선 동손은???(2006년 1회)","dur":"11:32","href":"https://youtu.be/aGQeCThR8l0"},{"n":32,"vid":"K2mz61ddcuo","title":"순환 전류 문제 공식없이 풀기(2014년 2회)","dur":"8:10","href":"https://youtu.be/K2mz61ddcuo"},{"n":33,"vid":"GLI0ypX-FpE","title":"조도 vs 광속발산도(전기기사 실기)","dur":"5:28","href":"https://youtu.be/GLI0ypX-FpE"},{"n":34,"vid":"C-q16uLwD-s","title":"공급능력 vs 공급전력","dur":"6:31","href":"https://youtu.be/C-q16uLwD-s"},{"n":35,"vid":"IbFyq4lk3F0","title":"논란의 ELB 정격감도전류 문제 정리(2012년 3회)","dur":"28:30","href":"https://youtu.be/IbFyq4lk3F0"},{"n":36,"vid":"KwG6XOdrGN0","title":"부하분담비 문제 쉽게 풀기(2014년 3회차)","dur":"6:02","href":"https://youtu.be/KwG6XOdrGN0"},{"n":37,"vid":"3n2VgJZw80w","title":"가동접속 차동접속 이해하며 풀기","dur":"12:01","href":"https://youtu.be/3n2VgJZw80w"},{"n":38,"vid":"R27Mf6bEgQ8","title":"3상3선식 2회선문제 (전기기사 2019년 3회)","dur":"6:02","href":"https://youtu.be/R27Mf6bEgQ8"}],"pl":"https://www.youtube.com/playlist?list=PLima8mAJzF2jrYTE_Rf4RjpMATwz85rnu","plText":"기출문제 해설 127편 전체 보기"},{"cat":"how","name":"공부법·시험","tag":"공부 순서","desc":"어디서 시작할지, 시험 당일 뭘 챙길지 — 순서와 마음가짐","rows":[{"n":1,"vid":"QTChhcZE_VQ","title":"실기 공부방법","dur":"17:30","href":"https://youtu.be/QTChhcZE_VQ"},{"n":2,"vid":"wn7pJKBBMlI","title":"실기 공부법 + 가져야할 마음가짐","dur":"9:26","href":"https://youtu.be/wn7pJKBBMlI"},{"n":3,"vid":"QUjOFPn57-I","title":"전기기사, 전기산업기사 실기 공부방법","dur":"24:41","href":"https://youtu.be/QUjOFPn57-I"},{"n":4,"vid":"Un2IMcjFCpQ","title":"단답 공부 방법","dur":"9:16","href":"https://youtu.be/Un2IMcjFCpQ"},{"n":5,"vid":"1-phgb6RJ0c","title":"시험장 입실 전 마지막 체크리스트","dur":"22:14","href":"https://youtu.be/1-phgb6RJ0c"},{"n":6,"vid":"rX3Dh0Czljw","title":"실기 시험 얼마 안남았는데 뭐해야할까?","dur":"7:24","href":"https://youtu.be/rX3Dh0Czljw"}],"pl":"https://www.youtube.com/playlist?list=PLima8mAJzF2jUOO4_KqHPWSlB-wSDkOLT","plText":"실기 공부법 영상 전체 보기"}],"vg":[{"key":"shorts","name":"암기 쇼츠","tag":"전뿌식","desc":"1분 안에 끝나는 암기 컷 36편 — 자투리 시간에 한 편씩","rows":[{"n":1,"id":"k9ieGCVCRNE","title":"코로나 임계전압 공식(feat. 전뿌 마미 대디)","dur":"","href":"https://www.youtube.com/watch?v=k9ieGCVCRNE"},{"n":2,"id":"RRrOwchoXQY","title":"코로나 손실 암기법","dur":"","href":"https://www.youtube.com/watch?v=RRrOwchoXQY"},{"n":3,"id":"6SdPqwjSc_Y","title":"가스 절연 변전소 특징","dur":"","href":"https://www.youtube.com/watch?v=6SdPqwjSc_Y"},{"n":4,"id":"blx0UqGtBRI","title":"산업용 주택용 차단기 동작전류 부동작전류","dur":"","href":"https://www.youtube.com/watch?v=blx0UqGtBRI"},{"n":5,"id":"CJexpWgdWGo","title":"방폭 구조 종류","dur":"","href":"https://www.youtube.com/watch?v=CJexpWgdWGo"},{"n":6,"id":"sXjQLCBc-4I","title":"코로나 손실","dur":"","href":"https://www.youtube.com/watch?v=sXjQLCBc-4I"},{"n":7,"id":"iCJXxViO-9g","title":"지중전선로 장점, 단점","dur":"","href":"https://www.youtube.com/watch?v=iCJXxViO-9g"},{"n":8,"id":"jL_sPmjVh-M","title":"누전 경보기, 누전 화재 경보기, 배선차단기 그림 기호","dur":"","href":"https://www.youtube.com/watch?v=jL_sPmjVh-M"},{"n":9,"id":"9lWOOvZCeF8","title":"코로나 임계전압 공식","dur":"","href":"https://www.youtube.com/watch?v=9lWOOvZCeF8"},{"n":10,"id":"hIwtQg5ZR4A","title":"PEN만 교류!","dur":"","href":"https://www.youtube.com/watch?v=hIwtQg5ZR4A"},{"n":11,"id":"o_NEkOQaU88","title":"간장 배수","dur":"","href":"https://www.youtube.com/watch?v=o_NEkOQaU88"},{"n":12,"id":"rvilsKRwl3M","title":"지역구 단결을 해야할 때가 왔습니다...","dur":"","href":"https://www.youtube.com/watch?v=rvilsKRwl3M"},{"n":13,"id":"EGLtIqK38O0","title":"퓨즈의 용단 및 동작특성 10초 암기법","dur":"","href":"https://www.youtube.com/watch?v=EGLtIqK38O0"},{"n":14,"id":"_dtSiDud8kQ","title":"1분 암기법 전선의 공칭 단면적","dur":"","href":"https://www.youtube.com/watch?v=_dtSiDud8kQ"},{"n":15,"id":"dLFSYZJcUfM","title":"변연장 델타 결선 암기법","dur":"","href":"https://www.youtube.com/watch?v=dLFSYZJcUfM"},{"n":16,"id":"togEyH-zhKE","title":"축전지 설비의 구성요소(with 동성T)","dur":"","href":"https://www.youtube.com/watch?v=togEyH-zhKE"},{"n":17,"id":"ZNEYgEcUtkQ","title":"광도 공식 암기","dur":"","href":"https://www.youtube.com/watch?v=ZNEYgEcUtkQ"},{"n":18,"id":"t4jEvJHLWnI","title":"전선 공칭 단면적 암기법","dur":"","href":"https://www.youtube.com/watch?v=t4jEvJHLWnI"},{"n":19,"id":"YvDy9hPSjJM","title":"다이어트 성공","dur":"","href":"https://www.youtube.com/watch?v=YvDy9hPSjJM"},{"n":20,"id":"eX1Gx8fqv1A","title":"미모의 서울아이유?!(2012년 3회)","dur":"","href":"https://www.youtube.com/watch?v=eX1Gx8fqv1A"},{"n":21,"id":"GgdFlQUXRiQ","title":"Still식? 도둑질하다?","dur":"","href":"https://www.youtube.com/watch?v=GgdFlQUXRiQ"},{"n":22,"id":"fN_T4FsV7oI","title":"고..고부간의 갈등?","dur":"","href":"https://www.youtube.com/watch?v=fN_T4FsV7oI"},{"n":23,"id":"uTZxo2I6hyE","title":"꼭 기억해주세요","dur":"","href":"https://www.youtube.com/watch?v=uTZxo2I6hyE"},{"n":24,"id":"Njy_3bPpArQ","title":"분전반, 배전반, 제어반 암기법","dur":"","href":"https://www.youtube.com/watch?v=Njy_3bPpArQ"},{"n":25,"id":"Au4GxAIG4II","title":"어촌에간 전뿌","dur":"","href":"https://www.youtube.com/watch?v=Au4GxAIG4II"},{"n":26,"id":"dB0IKB786hA","title":"농촌에간 전뿌","dur":"","href":"https://www.youtube.com/watch?v=dB0IKB786hA"},{"n":27,"id":"jeFM9iYJUt0","title":"물기 닦는 전뿌","dur":"","href":"https://www.youtube.com/watch?v=jeFM9iYJUt0"},{"n":28,"id":"JAODyohVsBo","title":"직류에서 교류로 변환하는 기기는?","dur":"","href":"https://www.youtube.com/watch?v=JAODyohVsBo"},{"n":29,"id":"lVYO2rq2Qnk","title":"전선의 구비조건 암기법!","dur":"","href":"https://www.youtube.com/watch?v=lVYO2rq2Qnk"},{"n":30,"id":"Q2tKXLwCNGE","title":"과전류 계전기 탭 전류 정격 10초 암기법","dur":"","href":"https://www.youtube.com/watch?v=Q2tKXLwCNGE"},{"n":31,"id":"xlq0U2at64M","title":"HID 램프 종류 1분만에 외우기(2003년도 3회)","dur":"","href":"https://www.youtube.com/watch?v=xlq0U2at64M"},{"n":32,"id":"0ZDl_P3JOhU","title":"전기기사 단답 암기신공 - 전동기 진동과 소음 원인 5가지","dur":"","href":"https://www.youtube.com/watch?v=0ZDl_P3JOhU"},{"n":33,"id":"t2HxGLYhswY","title":"버스덕트의 종류","dur":"","href":"https://www.youtube.com/watch?v=t2HxGLYhswY"},{"n":34,"id":"JtEpnLCJLT0","title":"CT 점검시 2차측 단락 하는 이유?","dur":"","href":"https://www.youtube.com/watch?v=JtEpnLCJLT0"},{"n":35,"id":"etxNXNGNzRM","title":"1분만에 배전반 분전반 구별법","dur":"","href":"https://www.youtube.com/watch?v=etxNXNGNzRM"},{"n":36,"id":"u88B32KC5Og","title":"실기 처음이신분 1분만 들어보세요!","dur":"","href":"https://www.youtube.com/watch?v=u88B32KC5Og"}]},{"key":"concept","name":"개념·논점","tag":"왜?","desc":"공식이 왜 그렇게 되는지, 논란 문제는 어떻게 정리됐는지 50편 — 계산 전에 뼈대부터","rows":[{"n":1,"id":"5DbRjuhnmL8","title":"축전지 셀 당 허용 최저 전압 공식 외우지마세요!","dur":"","href":"https://www.youtube.com/watch?v=5DbRjuhnmL8"},{"n":2,"id":"uUKRaFvUvN8","title":"등기구수 논란 종결 25개년을 분석했습니다!","dur":"","href":"https://www.youtube.com/watch?v=uUKRaFvUvN8"},{"n":3,"id":"Any5WshwExU","title":"분배법칙만 알면 됩니다! 불대수 간략화 꿀팁","dur":"","href":"https://www.youtube.com/watch?v=Any5WshwExU"},{"n":4,"id":"kYMQ8lyX7XA","title":"FUN=ADE의 진짜 의미!","dur":"","href":"https://www.youtube.com/watch?v=kYMQ8lyX7XA"},{"n":5,"id":"FxE90_GPBUI","title":"리액터 기동 vs 기동보상기법","dur":"","href":"https://www.youtube.com/watch?v=FxE90_GPBUI"},{"n":6,"id":"ogD1m4gbaoc","title":"도대체 언제? 단상이냐 3상이냐?","dur":"","href":"https://www.youtube.com/watch?v=ogD1m4gbaoc"},{"n":7,"id":"SK7UzMaZrlk","title":"Pn은 기준용량인가? 정격용량인가?","dur":"","href":"https://www.youtube.com/watch?v=SK7UzMaZrlk"},{"n":8,"id":"SKp70EuBdt8","title":"전동기 발전기 공식에서 효율의 위치는?","dur":"","href":"https://www.youtube.com/watch?v=SKp70EuBdt8"},{"n":9,"id":"7d1AH72UZY0","title":"FUN=ADE 암기하지말고 이해하자!(feat. 애들이 FUN하게 논다.)","dur":"","href":"https://www.youtube.com/watch?v=7d1AH72UZY0"},{"n":10,"id":"v3qLh8QKWL0","title":"부등률이란?","dur":"","href":"https://www.youtube.com/watch?v=v3qLh8QKWL0"},{"n":11,"id":"GLI0ypX-FpE","title":"조도 vs 광속발산도","dur":"","href":"https://www.youtube.com/watch?v=GLI0ypX-FpE"},{"n":12,"id":"XI9vCc3T6EU","title":"공식만 암기했던 실지수의 진짜 의미","dur":"","href":"https://www.youtube.com/watch?v=XI9vCc3T6EU"},{"n":13,"id":"XPhtlQB3-Oo","title":"전선 가닥수 구하기 4편 - 방3곳에서 전등 키기2","dur":"","href":"https://www.youtube.com/watch?v=XPhtlQB3-Oo"},{"n":14,"id":"T2H76Wz62ts","title":"전선 가닥수 구하기 3편 - 방3곳에서 전등 키기","dur":"","href":"https://www.youtube.com/watch?v=T2H76Wz62ts"},{"n":15,"id":"5sgeXiY8ZH4","title":"전선 가닥수 구하기 2편 - 방2곳에서 전등 키기","dur":"","href":"https://www.youtube.com/watch?v=5sgeXiY8ZH4"},{"n":16,"id":"91ONAlh_KXM","title":"전선 가닥수 구하기 1편 - 방1곳에서 전등 키기","dur":"","href":"https://www.youtube.com/watch?v=91ONAlh_KXM"},{"n":17,"id":"YQQTlsklVxY","title":"NOR만의 회로 NAND만의 회로","dur":"","href":"https://www.youtube.com/watch?v=YQQTlsklVxY"},{"n":18,"id":"BA02mzrcFtY","title":"스코트결선(T결선)","dur":"","href":"https://www.youtube.com/watch?v=BA02mzrcFtY"},{"n":19,"id":"sMerrAGO59c","title":"전기기사, 전기산업기사에 나오는 모든 발전기 전동기 공식 총정리","dur":"","href":"https://www.youtube.com/watch?v=sMerrAGO59c"},{"n":20,"id":"XpLaIHJ3-gQ","title":"개폐기 총 정리","dur":"","href":"https://www.youtube.com/watch?v=XpLaIHJ3-gQ"},{"n":21,"id":"i33S0b1h030","title":"잠동현상 함께 이해해요!","dur":"","href":"https://www.youtube.com/watch?v=i33S0b1h030"},{"n":22,"id":"hSMP0YR3so8","title":"역률 개선 문제 총정리","dur":"","href":"https://www.youtube.com/watch?v=hSMP0YR3so8"},{"n":23,"id":"jEyrDTFJsD8","title":"변압기 호흡작용 함께 이해해요!","dur":"","href":"https://www.youtube.com/watch?v=jEyrDTFJsD8"},{"n":24,"id":"C-q16uLwD-s","title":"공급능력 vs 공급전력","dur":"","href":"https://www.youtube.com/watch?v=C-q16uLwD-s"},{"n":25,"id":"MZaMn23P7Tk","title":"변압기 병렬운전 조건 이해하기!","dur":"","href":"https://www.youtube.com/watch?v=MZaMn23P7Tk"},{"n":26,"id":"brFe3cGVsZ8","title":"카르노맵 15분 컷","dur":"","href":"https://www.youtube.com/watch?v=brFe3cGVsZ8"},{"n":27,"id":"pa8KM3h5L9k","title":"AF/AT 정격 도대체 어떻게 하냐?","dur":"","href":"https://www.youtube.com/watch?v=pa8KM3h5L9k"},{"n":28,"id":"P0nZup7ZWX0","title":"역률개선 - 전용량의 진짜 의미","dur":"","href":"https://www.youtube.com/watch?v=P0nZup7ZWX0"},{"n":29,"id":"ae2YiDCJ7HE","title":"실지수 정격 3초 암기법(+실지수 논란 정리)","dur":"","href":"https://www.youtube.com/watch?v=ae2YiDCJ7HE"},{"n":30,"id":"_7PAFRpBUEg","title":"전선 가닥수 뿌수기 - 2강 3로스위치 4로스위치","dur":"","href":"https://www.youtube.com/watch?v=_7PAFRpBUEg"},{"n":31,"id":"iIgokWd0fUQ","title":"전선 가닥수 뿌수기 - 1강 단로스위치","dur":"","href":"https://www.youtube.com/watch?v=iIgokWd0fUQ"},{"n":32,"id":"ZXXnsGsgtWc","title":"PLC 그룹 지정 15분 만에 끝내기","dur":"","href":"https://www.youtube.com/watch?v=ZXXnsGsgtWc"},{"n":33,"id":"un6iYzkAiSU","title":"전선 굵기 공식 10분만에 끝내기","dur":"","href":"https://www.youtube.com/watch?v=un6iYzkAiSU"},{"n":34,"id":"BtBrVavOY3Q","title":"결선법 한번에 끝내기!(와이결선, 델타결선, v결선, 역v결선)","dur":"","href":"https://www.youtube.com/watch?v=BtBrVavOY3Q"},{"n":35,"id":"hPXAjnJ868I","title":"가동접속 차동접속 문제풀이","dur":"","href":"https://www.youtube.com/watch?v=hPXAjnJ868I"},{"n":36,"id":"3n2VgJZw80w","title":"가동접속 차동접속 이해하며 풀기","dur":"","href":"https://www.youtube.com/watch?v=3n2VgJZw80w"},{"n":37,"id":"OetqjUOkJA4","title":"충전전류 충전용량 1강에 끝내기(꼭 봐주세요)","dur":"","href":"https://www.youtube.com/watch?v=OetqjUOkJA4"},{"n":38,"id":"MSL7Ymyhxpk","title":"단권변압기 220?200?","dur":"","href":"https://www.youtube.com/watch?v=MSL7Ymyhxpk"},{"n":39,"id":"bo2ge1avCGk","title":"실수하기 쉬운 문제들","dur":"","href":"https://www.youtube.com/watch?v=bo2ge1avCGk"},{"n":40,"id":"jaIbl3aDfyA","title":"역률 다르면 나눈다며 ㅡㅡ","dur":"","href":"https://www.youtube.com/watch?v=jaIbl3aDfyA"},{"n":41,"id":"cTSVKKMcank","title":"차단용량 vs 단락용량","dur":"","href":"https://www.youtube.com/watch?v=cTSVKKMcank"},{"n":42,"id":"RyhrW7dFb1c","title":"수변전 pf? cos?","dur":"","href":"https://www.youtube.com/watch?v=RyhrW7dFb1c"},{"n":43,"id":"8wxXXaLwCKI","title":"10분만에 PT CT 적산전력량계 결선법 끝내기","dur":"","href":"https://www.youtube.com/watch?v=8wxXXaLwCKI"},{"n":44,"id":"ZirZlG8Koa8","title":"변압기 절연 내력 시험 총정리","dur":"","href":"https://www.youtube.com/watch?v=ZirZlG8Koa8"},{"n":45,"id":"jircBGR359E","title":"NOR만의 NAND만의 회로","dur":"","href":"https://www.youtube.com/watch?v=jircBGR359E"},{"n":46,"id":"p3LRSAAGxX4","title":"역v결선 그리기","dur":"","href":"https://www.youtube.com/watch?v=p3LRSAAGxX4"},{"n":47,"id":"PLjq6gaugBs","title":"충전전류 충전용량 - 10분만에 끝내기(암기할 필요x) 1강","dur":"","href":"https://www.youtube.com/watch?v=PLjq6gaugBs"},{"n":48,"id":"EOYQCa6s7t4","title":"충전전류 충전용량 - 10분만에 끝내기(암기할 필요x) 2강","dur":"","href":"https://www.youtube.com/watch?v=EOYQCa6s7t4"},{"n":49,"id":"A-B1rg8I3mI","title":"와이결선 델타결선 쉽게 하는방법","dur":"","href":"https://www.youtube.com/watch?v=A-B1rg8I3mI"},{"n":50,"id":"pSN0ocqvlco","title":"부등률 개념","dur":"","href":"https://www.youtube.com/watch?v=pSN0ocqvlco"}]},{"key":"y2020","name":"2020년대 기출","tag":"최신","desc":"2020년 이후 실기·산업기사 기출 해설 10편 — 최근 출제 흐름 그대로","rows":[{"n":1,"id":"Wu0_0Rd8hws","title":"전기기사 수험생도 필청 고난도 전산기 문제 중학교 수학으로 끝!?(2023년 2회)","dur":"","href":"https://www.youtube.com/watch?v=Wu0_0Rd8hws"},{"n":2,"id":"Ql9sDZAbxYQ","title":"역률 80% 부하를 추가하는 역률개선 문제(2022년 2회)","dur":"","href":"https://www.youtube.com/watch?v=Ql9sDZAbxYQ"},{"n":3,"id":"qCxVyVrRPy4","title":"매번 출제 되는 역률 개선 문제(2022년 제2회)","dur":"","href":"https://www.youtube.com/watch?v=qCxVyVrRPy4"},{"n":4,"id":"fCjqkWXln88","title":"네트워크 변압기 문제 공식 없이 풀기(2012년 1회, 2022년 1회)","dur":"","href":"https://www.youtube.com/watch?v=fCjqkWXln88"},{"n":5,"id":"YekQTfRxJd4","title":"2020년 4,5회 손실계수 문제 논란 완벽 정리","dur":"","href":"https://www.youtube.com/watch?v=YekQTfRxJd4"},{"n":6,"id":"KQryDhYA0yo","title":"2020년 4,5회 손실계수 문제 논란 정리","dur":"","href":"https://www.youtube.com/watch?v=KQryDhYA0yo"},{"n":7,"id":"kQY5ileSS5c","title":"GPT 1강에 끝(2016년 1회, 2020년 2회)","dur":"","href":"https://www.youtube.com/watch?v=kQY5ileSS5c"},{"n":8,"id":"OGV-4WHS_mw","title":"적산전력량계 전력 공식 이해하기(2021년 2회차)","dur":"","href":"https://www.youtube.com/watch?v=OGV-4WHS_mw"},{"n":9,"id":"7ZmOkJ0HwKY","title":"AB간? AN간?, 복선도, 헷갈리는 표 문제 정리하기(2020년 3회, 2018년 1회, 2017년 1회)","dur":"","href":"https://www.youtube.com/watch?v=7ZmOkJ0HwKY"},{"n":10,"id":"gbw3uDGAY_g","title":"연선의 외경 구하기(2020년 1회 기출문제)","dur":"","href":"https://www.youtube.com/watch?v=gbw3uDGAY_g"}]},{"key":"y2015","name":"2015~2019 기출","tag":"최근 5개년","desc":"2015~2019년 실기·산업기사 기출 해설 28편 — 지금 출제와 가장 가까운 구간","rows":[{"n":1,"id":"mtNeRhpLb2E","title":"출력 구할 때 부하율은 왜 안곱하나요? (2017년 3회)","dur":"","href":"https://www.youtube.com/watch?v=mtNeRhpLb2E"},{"n":2,"id":"wRBUHe4SkWM","title":"오차율 vs 보정율(2009년 3회, 2019년 3회)","dur":"","href":"https://www.youtube.com/watch?v=wRBUHe4SkWM"},{"n":3,"id":"8NQLrp71fBw","title":"변압기 용량 구할 때 부등률을 도대체 언제 나누냐?(2017년 3회, 2018년 3회)","dur":"","href":"https://www.youtube.com/watch?v=8NQLrp71fBw"},{"n":4,"id":"W5lbSypUN6g","title":"전동기 총화? 전류 총화? 뭐로 구해야 하지?(2016년 3회, 2017년 3회)","dur":"","href":"https://www.youtube.com/watch?v=W5lbSypUN6g"},{"n":5,"id":"2we7Plg68kM","title":"A B C의 \"평균\"수요전력이라면서 왜 3을 안나누죠???(2016년 1회)","dur":"","href":"https://www.youtube.com/watch?v=2we7Plg68kM"},{"n":6,"id":"USQ1nr4Ot5w","title":"무접점 시퀀스 회로??? 이런 혼종이 다 있나(2018년 1회차)","dur":"","href":"https://www.youtube.com/watch?v=USQ1nr4Ot5w"},{"n":7,"id":"U0WSgypdiWQ","title":"균등부하 문제 수학문제처럼 풀기!(2015년 3회)","dur":"","href":"https://www.youtube.com/watch?v=U0WSgypdiWQ"},{"n":8,"id":"JS8SOVT4i1w","title":"균등부하에서는 왜 1/2를 곱해줄까?(2015년 3회차)","dur":"","href":"https://www.youtube.com/watch?v=JS8SOVT4i1w"},{"n":9,"id":"M_FPTUVCRRk","title":"CT 정격 산정할때 변압기 표준용량을 대입할까? 변압기 계산값을 대입할까?(2018년도3회차)","dur":"","href":"https://www.youtube.com/watch?v=M_FPTUVCRRk"},{"n":10,"id":"3lmgn-IaviU","title":"2전력계법 오결선(2019년 2회, 2009년 2회)","dur":"","href":"https://www.youtube.com/watch?v=3lmgn-IaviU"},{"n":11,"id":"rgaEpBvXqUM","title":"주보호 무엇이 답인가요?(2019년 1회)","dur":"","href":"https://www.youtube.com/watch?v=rgaEpBvXqUM"},{"n":12,"id":"wI-lsNSBKqM","title":"입체각 논란 구 vs 원뿔(2019년 1회)","dur":"","href":"https://www.youtube.com/watch?v=wI-lsNSBKqM"},{"n":13,"id":"1A90PYdcnHA","title":"변압기 기자재 문제(2019년 3회, 2001년 3회, 2003년 2회)","dur":"","href":"https://www.youtube.com/watch?v=1A90PYdcnHA"},{"n":14,"id":"oad9HuFqHH0","title":"2018년 1회 델타결선 시 동손 브이결선시 동손","dur":"","href":"https://www.youtube.com/watch?v=oad9HuFqHH0"},{"n":15,"id":"ZT4VQxOpmRU","title":"헷갈리는 타임차트, 논리회로 문제(2017년 3회)","dur":"","href":"https://www.youtube.com/watch?v=ZT4VQxOpmRU"},{"n":16,"id":"6x9c8DxvTI0","title":"단락비가 크다면?(2015년 2회)","dur":"","href":"https://www.youtube.com/watch?v=6x9c8DxvTI0"},{"n":17,"id":"dJwFC904v3Y","title":"1/58 * 100/97의 뜻(2016년 2회)","dur":"","href":"https://www.youtube.com/watch?v=dJwFC904v3Y"},{"n":18,"id":"R27Mf6bEgQ8","title":"3상3선식 2회선문제 (2019년 3회)","dur":"","href":"https://www.youtube.com/watch?v=R27Mf6bEgQ8"},{"n":19,"id":"vlRKAfkegcc","title":"전압강하계수 어디다 곱해야 할까?(2015년 3회)","dur":"","href":"https://www.youtube.com/watch?v=vlRKAfkegcc"},{"n":20,"id":"oZLRBlav-kU","title":"4단자정수문제 상전압이냐? 선간전압이냐?(2018년 3회)","dur":"","href":"https://www.youtube.com/watch?v=oZLRBlav-kU"},{"n":21,"id":"n9UJWkAGG_8","title":"옴법으로 단락전류 구하기(2015년 2회)","dur":"","href":"https://www.youtube.com/watch?v=n9UJWkAGG_8"},{"n":22,"id":"uDZlhqYTDYg","title":"단락전류 루트삼 나누는 이유(2015년 1회)","dur":"","href":"https://www.youtube.com/watch?v=uDZlhqYTDYg"},{"n":23,"id":"RdcATKpsb8E","title":"배율기 분류기 문제 1분컷(2015년 1회)","dur":"","href":"https://www.youtube.com/watch?v=RdcATKpsb8E"},{"n":24,"id":"3-13O8dOLpU","title":"전압강하 문제 마스터 1강(2017년 1회)","dur":"","href":"https://www.youtube.com/watch?v=3-13O8dOLpU"},{"n":25,"id":"RV2dNFF_GIg","title":"kVA구하라면서 kVA가 나와있네?(2018년 3회)","dur":"","href":"https://www.youtube.com/watch?v=RV2dNFF_GIg"},{"n":26,"id":"BQRSCS5NO0o","title":"2분만에 어려운 결선도 쉽게 암기하기(2016년 2회)","dur":"","href":"https://www.youtube.com/watch?v=BQRSCS5NO0o"},{"n":27,"id":"fye8dsM51Pw","title":"회선이란?(2015년 1회)","dur":"","href":"https://www.youtube.com/watch?v=fye8dsM51Pw"},{"n":28,"id":"02RWf7HWyKI","title":"균등부하 집중부하 문제(2015년 3회)","dur":"","href":"https://www.youtube.com/watch?v=02RWf7HWyKI"}]},{"key":"y2010","name":"2010~2014 기출","tag":"2010년대","desc":"2010~2014년 기출 24편 — 숫자만 바꿔 다시 나오는 유형","rows":[{"n":1,"id":"fJI9m2HGP9s","title":"수전단 상전압 22000V 3상인데 왜 단상 공식을 쓰지?(2014년 1회)","dur":"","href":"https://www.youtube.com/watch?v=fJI9m2HGP9s"},{"n":2,"id":"fEWqciAYXPk","title":"중성선에는 퓨즈 설치하면 안된다면서(2012년 1회)","dur":"","href":"https://www.youtube.com/watch?v=fEWqciAYXPk"},{"n":3,"id":"aHXh1fWkyq8","title":"2011년 3회 단로기 차단기 문제 왜 등전위해주지?","dur":"","href":"https://www.youtube.com/watch?v=aHXh1fWkyq8"},{"n":4,"id":"FYEOuVP2jcg","title":"누전차단기 표 완성! 한번만 들으면 까먹을 수가 없다(2012년 3회차)","dur":"","href":"https://www.youtube.com/watch?v=FYEOuVP2jcg"},{"n":5,"id":"mmjeNzf39-s","title":"고압 수전 설비(2013년 3회차)","dur":"","href":"https://www.youtube.com/watch?v=mmjeNzf39-s"},{"n":6,"id":"KwG6XOdrGN0","title":"부하분담비 문제 쉽게 풀기(2014년 3회차)","dur":"","href":"https://www.youtube.com/watch?v=KwG6XOdrGN0"},{"n":7,"id":"2e00AjC6KEM","title":"전력손실 어떻게 구해요?(2011년 1회)","dur":"","href":"https://www.youtube.com/watch?v=2e00AjC6KEM"},{"n":8,"id":"IbFyq4lk3F0","title":"논란의 ELB 정격감도전류 문제 정리(2012년 3회)","dur":"","href":"https://www.youtube.com/watch?v=IbFyq4lk3F0"},{"n":9,"id":"puCOxSpwnlU","title":"단상 변압기 2대로 승압기 그리기(단권 변압기) - 전기기사실기 2014년 1회","dur":"","href":"https://www.youtube.com/watch?v=puCOxSpwnlU"},{"n":10,"id":"0NmdkQDVCII","title":"이딴문제 어케 푸냐(2011년 1회)","dur":"","href":"https://www.youtube.com/watch?v=0NmdkQDVCII"},{"n":11,"id":"jwhbLMbCsCg","title":"이런 문제 이해하며 풀기(2010년 2회, 2006년 2회)","dur":"","href":"https://www.youtube.com/watch?v=jwhbLMbCsCg"},{"n":12,"id":"PrTCW1R_MHs","title":"전기기기 유도전동기 비례추이 문제 쉽게 풀기(2014년 2회)","dur":"","href":"https://www.youtube.com/watch?v=PrTCW1R_MHs"},{"n":13,"id":"K2mz61ddcuo","title":"순환 전류 문제 공식없이 풀기(2014년 2회)","dur":"","href":"https://www.youtube.com/watch?v=K2mz61ddcuo"},{"n":14,"id":"wqCvKqYaIdQ","title":"전압강하 문제 마스터 3강(2011년 1회)","dur":"","href":"https://www.youtube.com/watch?v=wqCvKqYaIdQ"},{"n":15,"id":"0nXWeHVYjzU","title":"전압강하 문제 마스터 2강(2014년 1회)","dur":"","href":"https://www.youtube.com/watch?v=0nXWeHVYjzU"},{"n":16,"id":"Diek6jeE37I","title":"전선굵기 구하기(2011년 1회)","dur":"","href":"https://www.youtube.com/watch?v=Diek6jeE37I"},{"n":17,"id":"8nGq7UowTig","title":"감극성 가극성 문제(2010년 3회)","dur":"","href":"https://www.youtube.com/watch?v=8nGq7UowTig"},{"n":18,"id":"-WhS6Di_Bik","title":"정류기 달린 문제(2010년 2회)","dur":"","href":"https://www.youtube.com/watch?v=-WhS6Di_Bik"},{"n":19,"id":"Jv7Hk8MOeSw","title":"순시 최대 부하에 의한 용량 쉽게 이해하기(2014년 3회)","dur":"","href":"https://www.youtube.com/watch?v=Jv7Hk8MOeSw"},{"n":20,"id":"VOkrdiGGlXs","title":"부하분담 문제 쉽게 풀기!(2014년 3회)","dur":"","href":"https://www.youtube.com/watch?v=VOkrdiGGlXs"},{"n":21,"id":"pCwFPd9jg4I","title":"전동기 문제 4.31분? 어떻게 구하는 거냐(2010년 2회)","dur":"","href":"https://www.youtube.com/watch?v=pCwFPd9jg4I"},{"n":22,"id":"Cui60nmQHlg","title":"PT 오결선(2010년 2회)","dur":"","href":"https://www.youtube.com/watch?v=Cui60nmQHlg"},{"n":23,"id":"E4VNEh4e1f4","title":"풍력 에너지 쉽게 구하기(2012년 2회)","dur":"","href":"https://www.youtube.com/watch?v=E4VNEh4e1f4"},{"n":24,"id":"rWf6GVmlRlE","title":"시간 당 연료 소비량(2010년 2회)","dur":"","href":"https://www.youtube.com/watch?v=rWf6GVmlRlE"}]},{"key":"yold","name":"2009년 이전 기출","tag":"옛 기출","desc":"2000년대와 1990년대 헬난이도 17편 — 반복 출제 위주로 골라 봐도 좋다","rows":[{"n":1,"id":"lxIr47EgJ7Q","title":"수중 펌프용 전동기 MCC 미완성 회로 완성하기(2005년도 3회, 2003년도 3회)","dur":"","href":"https://www.youtube.com/watch?v=lxIr47EgJ7Q"},{"n":2,"id":"_Rk48BoYdHU","title":"역률 개선 문제, 선로전류 일정 수전단 전압 일정(2001년 1회)","dur":"","href":"https://www.youtube.com/watch?v=_Rk48BoYdHU"},{"n":3,"id":"e-yUr9jcr1E","title":"헷갈리는 논리회로(2005년 2회)(feat. 무야호)","dur":"","href":"https://www.youtube.com/watch?v=e-yUr9jcr1E"},{"n":4,"id":"i8iMygrFNCg","title":"변압기 효율 문제(2008년 1회)","dur":"","href":"https://www.youtube.com/watch?v=i8iMygrFNCg"},{"n":5,"id":"zMjdhk0ImeU","title":"1992년 헬난이도 역률개선 문제(1992년 6회)","dur":"","href":"https://www.youtube.com/watch?v=zMjdhk0ImeU"},{"n":6,"id":"dDkhUCEUBZw","title":"오전8시~오후5시 전동기 운전 문제(1998년 4회)","dur":"","href":"https://www.youtube.com/watch?v=dDkhUCEUBZw"},{"n":7,"id":"rnQVOpdkLxI","title":"역률개선 증설부하 전력손실!? 논란의 문제(2007년 2회)","dur":"","href":"https://www.youtube.com/watch?v=rnQVOpdkLxI"},{"n":8,"id":"VxYo-AwUf8w","title":"단상 3선식인데 35.6?(1995년 6회)","dur":"","href":"https://www.youtube.com/watch?v=VxYo-AwUf8w"},{"n":9,"id":"DVZt2KwrZeQ","title":"주파수 바뀔때 소비전력 구하기(2008년 2회)","dur":"","href":"https://www.youtube.com/watch?v=DVZt2KwrZeQ"},{"n":10,"id":"TMSfiAfnhV4","title":"환상 직류 배전 선로(2009년 1회)","dur":"","href":"https://www.youtube.com/watch?v=TMSfiAfnhV4"},{"n":11,"id":"5H0BjyYz0sI","title":"2001년 PU법 해설(2001년 3회)","dur":"","href":"https://www.youtube.com/watch?v=5H0BjyYz0sI"},{"n":12,"id":"aGQeCThR8l0","title":"변압기 1대 고장 V결선 동손은???(2006년 1회)","dur":"","href":"https://www.youtube.com/watch?v=aGQeCThR8l0"},{"n":13,"id":"fYw7Wf0yUno","title":"투입코일 트립코일 전자 블로우 문제(2006년 2회)","dur":"","href":"https://www.youtube.com/watch?v=fYw7Wf0yUno"},{"n":14,"id":"M5Akcf_WJZM","title":"997.5m 머레이루프법(2000년 4회)","dur":"","href":"https://www.youtube.com/watch?v=M5Akcf_WJZM"},{"n":15,"id":"KcDfrnfTo4s","title":"22.9kV 피뢰기 정격은!?(공사기사 2004년 2회)","dur":"","href":"https://www.youtube.com/watch?v=KcDfrnfTo4s"},{"n":16,"id":"VbElVYiSkNI","title":"지락전류 구하기(2009년 3회)","dur":"","href":"https://www.youtube.com/watch?v=VbElVYiSkNI"},{"n":17,"id":"agcLC3ueE_I","title":"델타인데 왜 루트삼을 나누냐?(2009년 3회)","dur":"","href":"https://www.youtube.com/watch?v=agcLC3ueE_I"}]}]};
+  var CK = D.ck.data, DAYS = D.ck.days, F = D.F, SH = D.short, QZ = D.quiz,
+      CATS = D.CATS, LEC = D.lec, VG = D.vg;
+
+  var P = 'elec.study.v1.';
+  var QBY = {};
+  QZ.forEach(function (q) { QBY[q.id] = q; });
+
+  var ICO = {
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.6 2.6 5-5.2"/></svg>',
+    no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4 10-11"/></svg>'
+  };
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function get(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
+  function put(k, v) {
+    try { if (v === null || v === undefined) localStorage.removeItem(P + k); else localStorage.setItem(P + k, v); }
+    catch (e) {}
+  }
+  function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+
+  var toastT;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('on'); }, 1800);
+  }
+
+  /* ---------------- state ---------------- */
+  var S = {
+    tab: 'ck',
+    ck: { day: 0, q: '', hide: true, unmem: false, open: {} },
+    note: { sub: 'formula', shortCat: '전체', shortQ: '', shortHide: true, shortUnmem: false, shortOpen: {} },
+    quiz: { cat: '전체', ids: [], pos: 0 },
+    lec: { cat: '전체', q: '', unseen: false },
+    vid: { cat: 'all', q: '', unseen: false }
+  };
+  var retryPicks = {};
+
+  /* 검색용 평문 캐시 */
+  var tmpEl = document.createElement('div');
+  CK.forEach(function (it) {
+    tmpEl.innerHTML = it.a || '';
+    it.plain = (it.q + ' ' + tmpEl.textContent + ' ' + (it.note || '')).toLowerCase();
+  });
+  SH.forEach(function (it) {
+    tmpEl.innerHTML = it.a || '';
+    it.plain = (it.q + ' ' + tmpEl.textContent + ' ' + it.cat).toLowerCase();
+  });
+
+  function chipScroll(wrap) { return wrap ? wrap.scrollLeft : 0; }
+  function restoreScroll(wrap, x) { if (wrap) wrap.scrollLeft = x; }
+
+  /* ---------------- 단답 98 ---------------- */
+  function ckDone(n) { return get('ck.' + n) === '1'; }
+  function ckCard(it) {
+    var done = ckDone(it.n);
+    var open = S.ck.hide ? !!S.ck.open[it.n] : true;
+    return '<article class="qcard' + (open ? '' : ' closed') + (done ? ' mem-on' : '') + '" data-cks="' + it.n + '">' +
+      '<div class="qhead"><span class="qn">' + pad(it.n) + '</span><span class="qday">DAY ' + it.d + '</span>' +
+      '<button class="mem" type="button" data-mem="' + it.n + '" aria-pressed="' + done + '">' + (done ? '외웠음 ✓' : '외웠음') + '</button></div>' +
+      '<p class="qq">' + esc(it.q) + '</p>' +
+      '<div class="qa">' + (it.a || '') +
+      (it.note ? '<p class="qnote"><b>POINT</b>' + esc(it.note) + '</p>' : '') + '</div>' +
+      '<p class="hint">답 보기<span>⌄</span></p>' +
+      '</article>';
+  }
+  function renderCk() {
+    var doneTotal = CK.filter(function (it) { return ckDone(it.n); }).length;
+    $('#ckAll').textContent = doneTotal + '/' + CK.length;
+    $('#ckBar').style.width = pct(doneTotal, CK.length) + '%';
+    var dayObj = null;
+    DAYS.forEach(function (d) { if (d.d === S.ck.day) dayObj = d; });
+    if (dayObj) {
+      var dd = CK.filter(function (it) { return it.d === dayObj.d && ckDone(it.n); }).length;
+      $('#ckLeft').textContent = 'DAY ' + dayObj.d + ' · ' + dd + '/' + dayObj.n + ' 외웠음';
+    } else {
+      $('#ckLeft').textContent = (CK.length - doneTotal) + '문항 남음';
+    }
+
+    var wrap = $('#ckChips').parentElement;
+    var sx = chipScroll(wrap);
+    var chips = '<button class="chip" type="button" data-day="0" aria-pressed="' + (S.ck.day === 0) + '">전체 <b>' + CK.length + '</b></button>';
+    DAYS.forEach(function (d) {
+      var n = CK.filter(function (it) { return it.d === d.d && ckDone(it.n); }).length;
+      chips += '<button class="chip" type="button" data-day="' + d.d + '" aria-pressed="' + (S.ck.day === d.d) + '">DAY ' + d.d + ' <b>' + n + '/' + d.n + '</b></button>';
+    });
+    $('#ckChips').innerHTML = chips;
+    restoreScroll(wrap, sx);
+
+    var term = S.ck.q.trim().toLowerCase();
+    var list = CK.filter(function (it) {
+      if (S.ck.day && it.d !== S.ck.day) return false;
+      if (S.ck.unmem && ckDone(it.n)) return false;
+      if (term && it.plain.indexOf(term) < 0) return false;
+      return true;
+    });
+    $('#ckList').innerHTML = list.map(ckCard).join('');
+    $('#ckCount').textContent = list.length + '문항' + (list.length === CK.length ? '' : ' · 전체 ' + CK.length);
+    $('#ckEmpty').classList.toggle('on', !list.length);
+    paintNav();
+  }
+
+  /* ---------------- 공식 6 ---------------- */
+  function renderFormula() {
+    var done = F.filter(function (f) { return get('f.' + f.id) === '1'; }).length;
+    $('#fAll').textContent = done + '/' + F.length;
+    $('#fBar').style.width = pct(done, F.length) + '%';
+    $('#fList').innerHTML = F.map(function (f) {
+      var on = get('f.' + f.id) === '1';
+      return '<article class="qcard fcard' + (on ? ' mem-on' : '') + '">' +
+        '<div class="qhead"><span class="qn">F' + f.id + '</span><span class="qday">' + esc(f.cat) + '</span>' +
+        '<button class="mem" type="button" data-fmem="' + f.id + '" aria-pressed="' + on + '">' + (on ? '외웠음 ✓' : '외웠음') + '</button></div>' +
+        '<h3 class="fttl">' + esc(f.title) + '</h3>' +
+        '<pre class="flines">' + esc(f.lines.join('\n')) + '</pre>' +
+        '<ul class="funits">' + f.units.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' +
+        '<div class="feg"><b>적용 예</b>' + (f.eg || []).map(function (e) { return '<p>' + esc(e) + '</p>'; }).join('') + '</div>' +
+        (f.note ? '<p class="qnote"><b>NOTE</b>' + esc(f.note) + '</p>' : '') +
+        '</article>';
+    }).join('');
+    paintNav();
+  }
+
+  /* ---------------- 단답 50 ---------------- */
+  function shCard(it) {
+    var done = get('short.' + it.id) === '1';
+    var open = S.note.shortHide ? !!S.note.shortOpen[it.id] : true;
+    return '<article class="qcard' + (open ? '' : ' closed') + (done ? ' mem-on' : '') + '" data-shs="' + it.id + '">' +
+      '<div class="qhead"><span class="qn">S' + pad(it.id) + '</span><span class="qday">' + esc(it.cat) + '</span>' +
+      '<button class="mem" type="button" data-shmem="' + it.id + '" aria-pressed="' + done + '">' + (done ? '외웠음 ✓' : '외웠음') + '</button></div>' +
+      '<p class="qq">' + esc(it.q) + '</p>' +
+      '<div class="qa">' + (it.a || '') + '</div>' +
+      '<p class="hint">답 보기<span>⌄</span></p>' +
+      '</article>';
+  }
+  function renderShort() {
+    var done = SH.filter(function (it) { return get('short.' + it.id) === '1'; }).length;
+    $('#shAll').textContent = done + '/' + SH.length;
+    $('#shBar').style.width = pct(done, SH.length) + '%';
+    $('#shLeft').textContent = (SH.length - done) + '문항 남음';
+
+    var wrap = $('#shChips').parentElement;
+    var sx = chipScroll(wrap);
+    var chips = '<button class="chip" type="button" data-shcat="전체" aria-pressed="' + (S.note.shortCat === '전체') + '">전체 <b>' + SH.length + '</b></button>';
+    CATS.forEach(function (c) {
+      var n = SH.filter(function (it) { return it.cat === c && get('short.' + it.id) === '1'; }).length;
+      var t = SH.filter(function (it) { return it.cat === c; }).length;
+      chips += '<button class="chip" type="button" data-shcat="' + esc(c) + '" aria-pressed="' + (S.note.shortCat === c) + '">' + esc(c) + ' <b>' + n + '/' + t + '</b></button>';
+    });
+    $('#shChips').innerHTML = chips;
+    restoreScroll(wrap, sx);
+
+    var term = S.note.shortQ.trim().toLowerCase();
+    var list = SH.filter(function (it) {
+      if (S.note.shortCat !== '전체' && it.cat !== S.note.shortCat) return false;
+      if (S.note.shortUnmem && get('short.' + it.id) === '1') return false;
+      if (term && it.plain.indexOf(term) < 0) return false;
+      return true;
+    });
+    $('#shList').innerHTML = list.map(shCard).join('');
+    $('#shEmpty').classList.toggle('on', !list.length);
+    paintNav();
+  }
+
+  /* ---------------- 퀴즈 30 ---------------- */
+  function buildQuiz(cat) {
+    S.quiz.cat = cat;
+    S.quiz.ids = QZ.filter(function (q) { return cat === '전체' || q.cat === cat; }).map(function (q) { return q.id; });
+    S.quiz.pos = 0;
+    paintQuizChips();
+    renderQuiz();
+  }
+  function paintQuizChips() {
+    var chips = '<button class="chip" type="button" data-qcat="전체" aria-pressed="' + (S.quiz.cat === '전체') + '">전체 <b>' + QZ.length + '</b></button>';
+    CATS.forEach(function (c) {
+      var n = QZ.filter(function (q) { return q.cat === c; }).length;
+      chips += '<button class="chip" type="button" data-qcat="' + esc(c) + '" aria-pressed="' + (S.quiz.cat === c) + '">' + esc(c) + ' <b>' + n + '</b></button>';
+    });
+    $('#quizChips').innerHTML = chips;
+  }
+  function renderQuiz() {
+    var ids = S.quiz.ids;
+    var note = $('#quizNote');
+    if (S.quiz.cat === '오답') {
+      note.hidden = false;
+      note.innerHTML = '오답만 이어 푸는 중 · ' + ids.length + '문항<button type="button" data-qcat="전체">전체 문제로</button>';
+    } else {
+      note.hidden = true;
+      note.innerHTML = '';
+    }
+    if (!ids.length) {
+      $('#quizCard').innerHTML = '<div class="empty on"><b>이 분야 문제가 없어요</b>다른 분야를 골라 주세요.</div>';
+      paintQuizStats();
+      return;
+    }
+    if (S.quiz.pos < 0) S.quiz.pos = 0;
+    if (S.quiz.pos > ids.length - 1) S.quiz.pos = ids.length - 1;
+    var q = QBY[ids[S.quiz.pos]];
+    var ans = get('q.' + q.id);
+    var answered = ans === '1' || ans === '0';
+    var pick = get('qpick.' + q.id);
+    var opts = q.opts.map(function (o, i) {
+      var cls = 'opt';
+      if (answered) {
+        if (i === q.a) cls += ' ok';
+        else if (String(pick) === String(i)) cls += ' ng';
+      }
+      return '<button class="' + cls + '" type="button" data-opt="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="k">' + 'ABCD'.charAt(i) + '</span><span class="ot">' + esc(o) + '</span></button>';
+    }).join('');
+    var fb = '';
+    if (answered) {
+      fb = ans === '1'
+        ? '<div class="verdict ok">' + ICO.ok + '정답</div>'
+        : '<div class="verdict ng">' + ICO.no + '오답 — 정답은 ' + 'ABCD'.charAt(q.a) + '</div>';
+      fb += '<div class="exp"><b>해설</b>' + esc(q.exp) + '</div>';
+      fb += '<div class="qfoot"><button class="mini" type="button" data-qretry="' + q.id + '">이 문제 다시 풀기</button>' +
+        (ans === '0' ? '<span class="wtag">오답노트에 담김</span>' : '') + '</div>';
+    }
+    var pos = S.quiz.pos, last = ids.length - 1;
+    $('#quizCard').innerHTML =
+      '<article class="qcard quiz">' +
+        '<div class="qhead"><span class="qn">Q' + pad(q.id) + '</span><span class="qday">' + esc(q.cat) + '</span></div>' +
+        '<p class="qq">' + esc(q.q) + '</p>' +
+        '<div class="opts">' + opts + '</div>' + fb +
+      '</article>' +
+      '<div class="qnav">' +
+        '<button type="button" data-qnav="prev"' + (pos === 0 ? ' disabled' : '') + '>← 이전</button>' +
+        '<span class="pos">' + (pos + 1) + ' / ' + ids.length + '</span>' +
+        '<button type="button" data-qnav="next"' + (pos === last ? ' disabled' : '') + '>다음 →</button>' +
+      '</div>';
+    paintQuizStats();
+  }
+  function paintQuizStats() {
+    var answered = 0, ok = 0;
+    QZ.forEach(function (q) {
+      var v = get('q.' + q.id);
+      if (v === '1' || v === '0') answered++;
+      if (v === '1') ok++;
+    });
+    $('#quizOk').textContent = ok;
+    $('#quizRate').textContent = answered + ' 푼 · ' + pct(ok, answered) + '%';
+    paintNav();
+  }
+  function answerQuiz(id, idx) {
+    var q = QBY[id];
+    var ok = idx === q.a;
+    put('q.' + id, ok ? '1' : '0');
+    put('qpick.' + id, String(idx));
+    renderQuiz();
+    paintWrong();
+    toast(ok ? '정답이에요' : '오답 — 해설을 확인하세요');
+  }
+
+  /* ---------------- 오답노트 ---------------- */
+  function wrongIds() { return QZ.filter(function (q) { return get('q.' + q.id) === '0'; }).map(function (q) { return q.id; }); }
+  function wrongCard(q) {
+    var rp = retryPicks[q.id];
+    var opts = q.opts.map(function (o, i) {
+      var cls = 'opt';
+      if (rp !== undefined) {
+        if (i === q.a) cls += ' ok';
+        else if (i === rp) cls += ' ng';
+      }
+      return '<button class="' + cls + '" type="button" data-wopt="' + i + '" data-wid="' + q.id + '">' +
+        '<span class="k">' + 'ABCD'.charAt(i) + '</span><span class="ot">' + esc(o) + '</span></button>';
+    }).join('');
+    var fb = '';
+    if (rp !== undefined) {
+      fb = '<div class="verdict ' + (rp === q.a ? 'ok' : 'ng') + '">' + (rp === q.a ? ICO.ok + '정답' : ICO.no + '아직 아니에요 — 정답은 ' + 'ABCD'.charAt(q.a)) + '</div>' +
+        '<div class="exp"><b>해설</b>' + esc(q.exp) + '</div>';
+    }
+    return '<article class="qcard quiz">' +
+      '<div class="qhead"><span class="qn">Q' + pad(q.id) + '</span><span class="qday">' + esc(q.cat) + '</span></div>' +
+      '<p class="qq">' + esc(q.q) + '</p><div class="opts">' + opts + '</div>' + fb + '</article>';
+  }
+  function paintWrong() {
+    var ids = wrongIds();
+    $('#wrongBadge').textContent = ids.length;
+    $('#wrongCount').textContent = ids.length + '문항';
+    $('#wrongBar').style.width = pct(QZ.length - ids.length, QZ.length) + '%';
+    $('#btnWrongSession').disabled = !ids.length;
+    $('#wrongEmpty').classList.toggle('on', !ids.length);
+    $('#wrongList').innerHTML = ids.map(function (id) { return wrongCard(QBY[id]); }).join('');
+    paintNav();
+  }
+  function renderWrong() { paintWrong(); }
+
+  function answerWrong(id, idx) {
+    var q = QBY[id];
+    if (idx === q.a) {
+      put('q.' + id, '1');
+      put('qpick.' + id, null);
+      delete retryPicks[id];
+      paintWrong();
+      toast('정답! 오답노트에서 지웠어요');
+    } else {
+      retryPicks[id] = idx;
+      paintWrong();
+    }
+  }
+
+  /* ---------------- 강의·영상 공통 행 ---------------- */
+  function vrow(v, key) {
+    var vid = v[key];
+    var on = get('v.' + vid) === '1';
+    return '<li class="vrow' + (on ? ' seen' : '') + '">' +
+      '<span class="vnum">' + pad(v.n) + '</span>' +
+      '<a class="vt" href="' + esc(v.href) + '" target="_blank" rel="noopener noreferrer">' + esc(v.title) + '</a>' +
+      (v.dur ? '<span class="vdur">' + esc(v.dur) + '</span>' : '') +
+      '<button class="vchk" type="button" data-vchk="' + esc(vid) + '" aria-pressed="' + on + '" aria-label="시청 체크">' + ICO.check + '</button>' +
+      '</li>';
+  }
+
+  /* ---------------- 핵심강의 ---------------- */
+  function renderLec() {
+    var total = 0, seen = 0;
+    LEC.forEach(function (g) {
+      g.rows.forEach(function (r) { total++; if (get('v.' + r.vid) === '1') seen++; });
+    });
+    $('#lecAll').textContent = seen + '/' + total;
+    $('#lecBar').style.width = pct(seen, total) + '%';
+    $('#lecLeft').textContent = (total - seen) + '편 남음';
+
+    var wrap = $('#lecChips').parentElement;
+    var sx = chipScroll(wrap);
+    var chips = '<button class="chip" type="button" data-leccat="전체" aria-pressed="' + (S.lec.cat === '전체') + '">전체 <b>' + total + '</b></button>';
+    LEC.forEach(function (g) {
+      var s = g.rows.filter(function (r) { return get('v.' + r.vid) === '1'; }).length;
+      chips += '<button class="chip" type="button" data-leccat="' + esc(g.name) + '" aria-pressed="' + (S.lec.cat === g.name) + '">' + esc(g.name) + ' <b>' + s + '/' + g.rows.length + '</b></button>';
+    });
+    $('#lecChips').innerHTML = chips;
+    restoreScroll(wrap, sx);
+
+    var term = S.lec.q.trim().toLowerCase();
+    var html = '', shown = 0;
+    LEC.forEach(function (g) {
+      if (S.lec.cat !== '전체' && g.name !== S.lec.cat) return;
+      var rows = g.rows.filter(function (r) {
+        if (S.lec.unseen && get('v.' + r.vid) === '1') return false;
+        if (term && r.title.toLowerCase().indexOf(term) < 0) return false;
+        return true;
+      });
+      if (!rows.length) return;
+      shown += rows.length;
+      var sCount = g.rows.filter(function (r) { return get('v.' + r.vid) === '1'; }).length;
+      html += '<article class="vgroup">' +
+        '<div class="vghead"><span class="vgname">' + esc(g.name) + '</span>' +
+        (g.tag ? '<span class="vgtag">' + esc(g.tag) + '</span>' : '') +
+        '<span class="vgprog' + (sCount === g.rows.length ? ' done' : '') + '">' + sCount + '/' + g.rows.length + '</span></div>' +
+        '<p class="vgdesc">' + esc(g.desc) + '</p>' +
+        (g.pl ? '<a class="plink" href="' + esc(g.pl) + '" target="_blank" rel="noopener noreferrer">▶ ' + esc(g.plText) + '</a>' : '') +
+        '<ol class="vlist">' + rows.map(function (r) { return vrow(r, 'vid'); }).join('') + '</ol>' +
+      '</article>';
+    });
+    $('#lecList').innerHTML = html;
+    $('#lecCount').textContent = shown + '편' + (shown === total ? '' : ' · 전체 ' + total);
+    $('#lecEmpty').classList.toggle('on', !shown);
+    paintNav();
+  }
+
+  /* ---------------- 쇼츠·기출 ---------------- */
+  function renderVid() {
+    var total = 0, seen = 0;
+    VG.forEach(function (g) {
+      g.rows.forEach(function (r) { total++; if (get('v.' + r.id) === '1') seen++; });
+    });
+    $('#vidAll').textContent = seen + '/' + total;
+    $('#vidBar').style.width = pct(seen, total) + '%';
+    $('#vidLeft').textContent = (total - seen) + '편 남음';
+
+    var wrap = $('#vidChips').parentElement;
+    var sx = chipScroll(wrap);
+    var chips = '<button class="chip" type="button" data-vidcat="all" aria-pressed="' + (S.vid.cat === 'all') + '">전체 <b>' + total + '</b></button>';
+    VG.forEach(function (g) {
+      var s = g.rows.filter(function (r) { return get('v.' + r.id) === '1'; }).length;
+      chips += '<button class="chip" type="button" data-vidcat="' + esc(g.key) + '" aria-pressed="' + (S.vid.cat === g.key) + '">' + esc(g.name) + ' <b>' + s + '/' + g.rows.length + '</b></button>';
+    });
+    $('#vidChips').innerHTML = chips;
+    restoreScroll(wrap, sx);
+
+    var term = S.vid.q.trim().toLowerCase();
+    var html = '', shown = 0;
+    VG.forEach(function (g) {
+      if (S.vid.cat !== 'all' && g.key !== S.vid.cat) return;
+      var rows = g.rows.filter(function (r) {
+        if (S.vid.unseen && get('v.' + r.id) === '1') return false;
+        if (term && r.title.toLowerCase().indexOf(term) < 0) return false;
+        return true;
+      });
+      if (!rows.length) return;
+      shown += rows.length;
+      var sCount = g.rows.filter(function (r) { return get('v.' + r.id) === '1'; }).length;
+      html += '<article class="vgroup">' +
+        '<div class="vghead"><span class="vgname">' + esc(g.name) + '</span>' +
+        (g.tag ? '<span class="vgtag">' + esc(g.tag) + '</span>' : '') +
+        '<span class="vgprog' + (sCount === g.rows.length ? ' done' : '') + '">' + sCount + '/' + g.rows.length + '</span></div>' +
+        '<p class="vgdesc">' + esc(g.desc) + '</p>' +
+        '<ol class="vlist">' + rows.map(function (r) { return vrow(r, 'id'); }).join('') + '</ol>' +
+      '</article>';
+    });
+    $('#vidList').innerHTML = html;
+    $('#vidCount').textContent = shown + '편' + (shown === total ? '' : ' · 전체 ' + total);
+    $('#vidEmpty').classList.toggle('on', !shown);
+    paintNav();
+  }
+
+  /* ---------------- 탭 / 진행률 ---------------- */
+  function setTab(t) {
+    if (['ck', 'note', 'lec', 'vid'].indexOf(t) < 0) t = 'ck';
+    S.tab = t;
+    $$('.pane').forEach(function (p) { p.hidden = p.id !== 'pane-' + t; });
+    $$('.tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === t)); });
+    put('tab', t);
+    window.scrollTo(0, 0);
+    if (t === 'ck') renderCk();
+    else if (t === 'note') renderNote();
+    else if (t === 'lec') renderLec();
+    else renderVid();
+    paintNav();
+  }
+  function setSub(s) {
+    S.note.sub = s;
+    $$('#noteSub button').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-sub') === s)); });
+    $$('.subpane').forEach(function (p) { p.hidden = p.getAttribute('data-sub') !== s; });
+    if (s === 'formula') renderFormula();
+    else if (s === 'short') renderShort();
+    else if (s === 'quiz') renderQuiz();
+    else renderWrong();
+  }
+  function renderNote() {
+    renderFormula();
+    renderShort();
+    renderQuiz();
+    paintWrong();
+    setSub(S.note.sub);
+  }
+  function paintNav() {
+    var ckDone = CK.filter(function (it) { return get('ck.' + it.n) === '1'; }).length;
+    var fDone = F.filter(function (f) { return get('f.' + f.id) === '1'; }).length;
+    var shDone = SH.filter(function (it) { return get('short.' + it.id) === '1'; }).length;
+    var qDone = QZ.filter(function (q) { return get('q.' + q.id) === '1'; }).length;
+    var lecT = 0, lecS = 0;
+    LEC.forEach(function (g) { g.rows.forEach(function (r) { lecT++; if (get('v.' + r.vid) === '1') lecS++; }); });
+    var vidT = 0, vidS = 0;
+    VG.forEach(function (g) { g.rows.forEach(function (r) { vidT++; if (get('v.' + r.id) === '1') vidS++; }); });
+    var noteDone = fDone + shDone + qDone, noteTotal = F.length + SH.length + QZ.length;
+    var bars = {
+      ck: ckDone / CK.length,
+      note: noteDone / noteTotal,
+      lec: lecT ? lecS / lecT : 0,
+      vid: vidT ? vidS / vidT : 0
+    };
+    Object.keys(bars).forEach(function (k) {
+      var b = $('[data-navbar="' + k + '"]');
+      if (b) b.style.width = (bars[k] * 100).toFixed(1) + '%';
+    });
+  }
+
+  /* ---------------- 진행 시트 ---------------- */
+  function sheetRow(label, done, total) {
+    return '<div class="srow"><span>' + label + '</span><b>' + done + '/' + total + '</b>' +
+      '<div class="strack"><i style="width:' + pct(done, total) + '%"></i></div></div>';
+  }
+  function paintSheet() {
+    var ckDone = CK.filter(function (it) { return get('ck.' + it.n) === '1'; }).length;
+    var fDone = F.filter(function (f) { return get('f.' + f.id) === '1'; }).length;
+    var shDone = SH.filter(function (it) { return get('short.' + it.id) === '1'; }).length;
+    var qOk = QZ.filter(function (q) { return get('q.' + q.id) === '1'; }).length;
+    var wrong = wrongIds().length;
+    var lecT = 0, lecS = 0;
+    LEC.forEach(function (g) { g.rows.forEach(function (r) { lecT++; if (get('v.' + r.vid) === '1') lecS++; }); });
+    var vidT = 0, vidS = 0;
+    VG.forEach(function (g) { g.rows.forEach(function (r) { vidT++; if (get('v.' + r.id) === '1') vidS++; }); });
+    $('#sheetRows').innerHTML =
+      sheetRow('단답 98', ckDone, CK.length) +
+      sheetRow('핵심 공식', fDone, F.length) +
+      sheetRow('단답 50', shDone, SH.length) +
+      sheetRow('퀴즈 30 · 정답', qOk, QZ.length) +
+      sheetRow('핵심강의 시청', lecS, lecT) +
+      sheetRow('쇼츠·기출 시청', vidS, vidT) +
+      '<div class="srow"><span>오답노트</span><b>' + wrong + '문항</b></div>';
+  }
+  function openSheet() { paintSheet(); $('#sheetWrap').hidden = false; }
+  function closeSheet() { $('#sheetWrap').hidden = true; }
+
+  function clearPrefixes(list) {
+    var kill = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(P) === 0 && list.some(function (p) { return k.indexOf(P + p) === 0; })) kill.push(k);
+      }
+    } catch (e) {}
+    kill.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+  }
+  function reset(which) {
+    var msg = {
+      ck: '단답 98의 외웠음 체크를 모두 지울까요?',
+      note: '공식·단답 50·퀴즈·오답노트 기록을 모두 지울까요?',
+      video: '강의와 쇼츠·기출의 시청 체크를 모두 지울까요?'
+    }[which];
+    if (!msg || !window.confirm(msg)) return;
+    if (which === 'ck') clearPrefixes(['ck.']);
+    else if (which === 'note') clearPrefixes(['short.', 'f.', 'q.', 'qpick.']);
+    else clearPrefixes(['v.']);
+    S.ck.open = {}; S.note.shortOpen = {}; retryPicks = {};
+    renderCk(); renderNote(); renderLec(); renderVid(); paintSheet();
+    toast('기록을 지웠어요');
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var tab = t.closest('.tab');
+    if (tab) { setTab(tab.getAttribute('data-tab')); return; }
+
+    var sub = t.closest('#noteSub button');
+    if (sub) { setSub(sub.getAttribute('data-sub')); return; }
+
+    var close = t.closest('[data-close]');
+    if (close) { closeSheet(); return; }
+    if (t.closest('#btnSheet')) { openSheet(); return; }
+
+    var rst = t.closest('[data-reset]');
+    if (rst) { reset(rst.getAttribute('data-reset')); return; }
+
+    var act = t.closest('[data-act]');
+    if (act) {
+      var k = act.getAttribute('data-act');
+      var on = act.getAttribute('aria-pressed') === 'true';
+      act.setAttribute('aria-pressed', String(!on));
+      if (k === 'ckHide') { S.ck.hide = !on; renderCk(); }
+      else if (k === 'ckUnmem') { S.ck.unmem = !on; renderCk(); }
+      else if (k === 'shHide') { S.note.shortHide = !on; renderShort(); }
+      else if (k === 'shUnmem') { S.note.shortUnmem = !on; renderShort(); }
+      else if (k === 'lecUnseen') { S.lec.unseen = !on; renderLec(); }
+      else if (k === 'vidUnseen') { S.vid.unseen = !on; renderVid(); }
+      return;
+    }
+
+    /* --- 단답 98 --- */
+    var day = t.closest('[data-day]');
+    if (day) { S.ck.day = parseInt(day.getAttribute('data-day'), 10) || 0; renderCk(); return; }
+
+    var mem = t.closest('[data-mem]');
+    if (mem) {
+      var n = mem.getAttribute('data-mem');
+      var wasDone = ckDone(n);
+      put('ck.' + n, wasDone ? null : '1');
+      if (!wasDone) S.ck.open[n] = true;
+      renderCk();
+      toast(wasDone ? '외웠음 해제' : '외웠음으로 표시했어요');
+      return;
+    }
+    var ckCardEl = t.closest('[data-cks]');
+    if (ckCardEl) {
+      var num = ckCardEl.getAttribute('data-cks');
+      if (!S.ck.hide) return;
+      S.ck.open[num] = !S.ck.open[num];
+      ckCardEl.classList.toggle('closed', !S.ck.open[num]);
+      return;
+    }
+
+    /* --- 공식 --- */
+    var fmem = t.closest('[data-fmem]');
+    if (fmem) {
+      var fid = fmem.getAttribute('data-fmem');
+      var fOn = get('f.' + fid) === '1';
+      put('f.' + fid, fOn ? null : '1');
+      renderFormula();
+      toast(fOn ? '외웠음 해제' : '공식 외웠음으로 표시');
+      return;
+    }
+
+    /* --- 단답 50 --- */
+    var shcat = t.closest('[data-shcat]');
+    if (shcat) { S.note.shortCat = shcat.getAttribute('data-shcat'); renderShort(); return; }
+    var shmem = t.closest('[data-shmem]');
+    if (shmem) {
+      var sid = shmem.getAttribute('data-shmem');
+      var sOn = get('short.' + sid) === '1';
+      put('short.' + sid, sOn ? null : '1');
+      if (!sOn) S.note.shortOpen[sid] = true;
+      renderShort();
+      toast(sOn ? '외웠음 해제' : '외웠음으로 표시했어요');
+      return;
+    }
+    var shCardEl = t.closest('[data-shs]');
+    if (shCardEl) {
+      var sId = shCardEl.getAttribute('data-shs');
+      if (!S.note.shortHide) return;
+      S.note.shortOpen[sId] = !S.note.shortOpen[sId];
+      shCardEl.classList.toggle('closed', !S.note.shortOpen[sId]);
+      return;
+    }
+
+    /* --- 퀴즈 --- */
+    var qcat = t.closest('[data-qcat]');
+    if (qcat) { buildQuiz(qcat.getAttribute('data-qcat')); return; }
+    var opt = t.closest('[data-opt]');
+    if (opt) {
+      var qid = S.quiz.ids[S.quiz.pos];
+      if (qid) answerQuiz(qid, parseInt(opt.getAttribute('data-opt'), 10));
+      return;
+    }
+    var qnav = t.closest('[data-qnav]');
+    if (qnav) {
+      S.quiz.pos += qnav.getAttribute('data-qnav') === 'next' ? 1 : -1;
+      renderQuiz();
+      return;
+    }
+    var qretry = t.closest('[data-qretry]');
+    if (qretry) {
+      var rid = qretry.getAttribute('data-qretry');
+      put('q.' + rid, null); put('qpick.' + rid, null);
+      renderQuiz(); paintWrong();
+      return;
+    }
+
+    /* --- 오답노트 --- */
+    var wopt = t.closest('[data-wopt]');
+    if (wopt) {
+      answerWrong(wopt.getAttribute('data-wid'), parseInt(wopt.getAttribute('data-wopt'), 10));
+      return;
+    }
+    if (t.closest('#btnWrongSession')) {
+      var ids = wrongIds();
+      if (!ids.length) return;
+      S.quiz.cat = '오답';
+      S.quiz.ids = ids;
+      S.quiz.pos = 0;
+      setSub('quiz');
+      renderQuiz();
+      return;
+    }
+
+    /* --- 강의·영상 --- */
+    var lcat = t.closest('[data-leccat]');
+    if (lcat) { S.lec.cat = lcat.getAttribute('data-leccat'); renderLec(); return; }
+    var vcat = t.closest('[data-vidcat]');
+    if (vcat) { S.vid.cat = vcat.getAttribute('data-vidcat'); renderVid(); return; }
+    var vchk = t.closest('[data-vchk]');
+    if (vchk) {
+      var vid = vchk.getAttribute('data-vchk');
+      var vOn = get('v.' + vid) === '1';
+      put('v.' + vid, vOn ? null : '1');
+      if (S.tab === 'lec') renderLec(); else renderVid();
+      toast(vOn ? '시청 체크 해제' : '시청 완료로 표시');
+      return;
+    }
+  });
+
+  /* 검색 */
+  function bindSearch(id, key, render) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      if (key.indexOf('ck.') === 0) S.ck.q = this.value;
+      else if (key === 'sh') S.note.shortQ = this.value;
+      else if (key === 'lec') S.lec.q = this.value;
+      else if (key === 'vid') S.vid.q = this.value;
+      render();
+    });
+  }
+  bindSearch('#ckQ', 'ck.q', renderCk);
+  bindSearch('#shQ', 'sh', renderShort);
+  bindSearch('#lecQ', 'lec', renderLec);
+  bindSearch('#vidQ', 'vid', renderVid);
+
+  /* ESC 닫기 */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSheet();
+  });
+
+  /* D-day */
+  function paintDday() {
+    var exam = new Date(2027, 3, 18);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = Math.round((exam - today) / 86400000);
+    var b = $('#dday b');
+    b.textContent = d > 0 ? 'D-' + d : (d === 0 ? 'D-DAY' : 'D+' + (-d));
+  }
+
+  /* ---------------- 시작 ---------------- */
+  paintDday();
+  paintQuizChips();
+  S.quiz.ids = QZ.map(function (q) { return q.id; });
+  var saved = get('tab');
+  setTab(saved || 'ck');
+  renderFormula(); renderShort(); renderWrong(); renderLec(); renderVid();
+  paintSheet();
+
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+
+</script>
+</body>
+</html>

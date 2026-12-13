@@ -1,0 +1,374 @@
+{
+ "subtitle": "연도별 기출 69편 · 2015~2019부터 2009년 이전까지 — 총 69편",
+ "groups": [
+  {
+   "cat": "y2015",
+   "name": "2015~2019 기출",
+   "tag": "최근 5개년",
+   "desc": "2015~2019년 실기·산업기사 기출 해설 28편 — 지금 출제와 가장 가까운 구간",
+   "rows": [
+    {
+     "id": "mtNeRhpLb2E",
+     "title": "출력 구할 때 부하율은 왜 안곱하나요? (2017년 3회)",
+     "href": "https://www.youtube.com/watch?v=mtNeRhpLb2E"
+    },
+    {
+     "id": "wRBUHe4SkWM",
+     "title": "오차율 vs 보정율(2009년 3회, 2019년 3회)",
+     "href": "https://www.youtube.com/watch?v=wRBUHe4SkWM"
+    },
+    {
+     "id": "8NQLrp71fBw",
+     "title": "변압기 용량 구할 때 부등률을 도대체 언제 나누냐?(2017년 3회, 2018년 3회)",
+     "href": "https://www.youtube.com/watch?v=8NQLrp71fBw"
+    },
+    {
+     "id": "W5lbSypUN6g",
+     "title": "전동기 총화? 전류 총화? 뭐로 구해야 하지?(2016년 3회, 2017년 3회)",
+     "href": "https://www.youtube.com/watch?v=W5lbSypUN6g"
+    },
+    {
+     "id": "2we7Plg68kM",
+     "title": "A B C의 \"평균\"수요전력이라면서 왜 3을 안나누죠???(2016년 1회)",
+     "href": "https://www.youtube.com/watch?v=2we7Plg68kM"
+    },
+    {
+     "id": "USQ1nr4Ot5w",
+     "title": "무접점 시퀀스 회로??? 이런 혼종이 다 있나(2018년 1회차)",
+     "href": "https://www.youtube.com/watch?v=USQ1nr4Ot5w"
+    },
+    {
+     "id": "U0WSgypdiWQ",
+     "title": "균등부하 문제 수학문제처럼 풀기!(2015년 3회)",
+     "href": "https://www.youtube.com/watch?v=U0WSgypdiWQ"
+    },
+    {
+     "id": "JS8SOVT4i1w",
+     "title": "균등부하에서는 왜 1/2를 곱해줄까?(2015년 3회차)",
+     "href": "https://www.youtube.com/watch?v=JS8SOVT4i1w"
+    },
+    {
+     "id": "M_FPTUVCRRk",
+     "title": "CT 정격 산정할때 변압기 표준용량을 대입할까? 변압기 계산값을 대입할까?(2018년도3회차)",
+     "href": "https://www.youtube.com/watch?v=M_FPTUVCRRk"
+    },
+    {
+     "id": "3lmgn-IaviU",
+     "title": "2전력계법 오결선(2019년 2회, 2009년 2회)",
+     "href": "https://www.youtube.com/watch?v=3lmgn-IaviU"
+    },
+    {
+     "id": "rgaEpBvXqUM",
+     "title": "주보호 무엇이 답인가요?(2019년 1회)",
+     "href": "https://www.youtube.com/watch?v=rgaEpBvXqUM"
+    },
+    {
+     "id": "wI-lsNSBKqM",
+     "title": "입체각 논란 구 vs 원뿔(2019년 1회)",
+     "href": "https://www.youtube.com/watch?v=wI-lsNSBKqM"
+    },
+    {
+     "id": "1A90PYdcnHA",
+     "title": "변압기 기자재 문제(2019년 3회, 2001년 3회, 2003년 2회)",
+     "href": "https://www.youtube.com/watch?v=1A90PYdcnHA"
+    },
+    {
+     "id": "oad9HuFqHH0",
+     "title": "2018년 1회 델타결선 시 동손 브이결선시 동손",
+     "href": "https://www.youtube.com/watch?v=oad9HuFqHH0"
+    },
+    {
+     "id": "ZT4VQxOpmRU",
+     "title": "헷갈리는 타임차트, 논리회로 문제(2017년 3회)",
+     "href": "https://www.youtube.com/watch?v=ZT4VQxOpmRU"
+    },
+    {
+     "id": "6x9c8DxvTI0",
+     "title": "단락비가 크다면?(2015년 2회)",
+     "href": "https://www.youtube.com/watch?v=6x9c8DxvTI0"
+    },
+    {
+     "id": "dJwFC904v3Y",
+     "title": "1/58 * 100/97의 뜻(2016년 2회)",
+     "href": "https://www.youtube.com/watch?v=dJwFC904v3Y"
+    },
+    {
+     "id": "R27Mf6bEgQ8",
+     "title": "3상3선식 2회선문제 (2019년 3회)",
+     "href": "https://www.youtube.com/watch?v=R27Mf6bEgQ8"
+    },
+    {
+     "id": "vlRKAfkegcc",
+     "title": "전압강하계수 어디다 곱해야 할까?(2015년 3회)",
+     "href": "https://www.youtube.com/watch?v=vlRKAfkegcc"
+    },
+    {
+     "id": "oZLRBlav-kU",
+     "title": "4단자정수문제 상전압이냐? 선간전압이냐?(2018년 3회)",
+     "href": "https://www.youtube.com/watch?v=oZLRBlav-kU"
+    },
+    {
+     "id": "n9UJWkAGG_8",
+     "title": "옴법으로 단락전류 구하기(2015년 2회)",
+     "href": "https://www.youtube.com/watch?v=n9UJWkAGG_8"
+    },
+    {
+     "id": "uDZlhqYTDYg",
+     "title": "단락전류 루트삼 나누는 이유(2015년 1회)",
+     "href": "https://www.youtube.com/watch?v=uDZlhqYTDYg"
+    },
+    {
+     "id": "RdcATKpsb8E",
+     "title": "배율기 분류기 문제 1분컷(2015년 1회)",
+     "href": "https://www.youtube.com/watch?v=RdcATKpsb8E"
+    },
+    {
+     "id": "3-13O8dOLpU",
+     "title": "전압강하 문제 마스터 1강(2017년 1회)",
+     "href": "https://www.youtube.com/watch?v=3-13O8dOLpU"
+    },
+    {
+     "id": "RV2dNFF_GIg",
+     "title": "kVA구하라면서 kVA가 나와있네?(2018년 3회)",
+     "href": "https://www.youtube.com/watch?v=RV2dNFF_GIg"
+    },
+    {
+     "id": "BQRSCS5NO0o",
+     "title": "2분만에 어려운 결선도 쉽게 암기하기(2016년 2회)",
+     "href": "https://www.youtube.com/watch?v=BQRSCS5NO0o"
+    },
+    {
+     "id": "fye8dsM51Pw",
+     "title": "회선이란?(2015년 1회)",
+     "href": "https://www.youtube.com/watch?v=fye8dsM51Pw"
+    },
+    {
+     "id": "02RWf7HWyKI",
+     "title": "균등부하 집중부하 문제(2015년 3회)",
+     "href": "https://www.youtube.com/watch?v=02RWf7HWyKI"
+    }
+   ]
+  },
+  {
+   "cat": "y2010",
+   "name": "2010~2014 기출",
+   "tag": "2010년대",
+   "desc": "2010~2014년 기출 24편 — 숫자만 바꿔 다시 나오는 유형",
+   "rows": [
+    {
+     "id": "fJI9m2HGP9s",
+     "title": "수전단 상전압 22000V 3상인데 왜 단상 공식을 쓰지?(2014년 1회)",
+     "href": "https://www.youtube.com/watch?v=fJI9m2HGP9s"
+    },
+    {
+     "id": "fEWqciAYXPk",
+     "title": "중성선에는 퓨즈 설치하면 안된다면서(2012년 1회)",
+     "href": "https://www.youtube.com/watch?v=fEWqciAYXPk"
+    },
+    {
+     "id": "aHXh1fWkyq8",
+     "title": "2011년 3회 단로기 차단기 문제 왜 등전위해주지?",
+     "href": "https://www.youtube.com/watch?v=aHXh1fWkyq8"
+    },
+    {
+     "id": "FYEOuVP2jcg",
+     "title": "누전차단기 표 완성! 한번만 들으면 까먹을 수가 없다(2012년 3회차)",
+     "href": "https://www.youtube.com/watch?v=FYEOuVP2jcg"
+    },
+    {
+     "id": "mmjeNzf39-s",
+     "title": "고압 수전 설비(2013년 3회차)",
+     "href": "https://www.youtube.com/watch?v=mmjeNzf39-s"
+    },
+    {
+     "id": "KwG6XOdrGN0",
+     "title": "부하분담비 문제 쉽게 풀기(2014년 3회차)",
+     "href": "https://www.youtube.com/watch?v=KwG6XOdrGN0"
+    },
+    {
+     "id": "2e00AjC6KEM",
+     "title": "전력손실 어떻게 구해요?(2011년 1회)",
+     "href": "https://www.youtube.com/watch?v=2e00AjC6KEM"
+    },
+    {
+     "id": "IbFyq4lk3F0",
+     "title": "논란의 ELB 정격감도전류 문제 정리(2012년 3회)",
+     "href": "https://www.youtube.com/watch?v=IbFyq4lk3F0"
+    },
+    {
+     "id": "puCOxSpwnlU",
+     "title": "단상 변압기 2대로 승압기 그리기(단권 변압기) - 전기기사실기 2014년 1회",
+     "href": "https://www.youtube.com/watch?v=puCOxSpwnlU"
+    },
+    {
+     "id": "0NmdkQDVCII",
+     "title": "이딴문제 어케 푸냐(2011년 1회)",
+     "href": "https://www.youtube.com/watch?v=0NmdkQDVCII"
+    },
+    {
+     "id": "jwhbLMbCsCg",
+     "title": "이런 문제 이해하며 풀기(2010년 2회, 2006년 2회)",
+     "href": "https://www.youtube.com/watch?v=jwhbLMbCsCg"
+    },
+    {
+     "id": "PrTCW1R_MHs",
+     "title": "전기기기 유도전동기 비례추이 문제 쉽게 풀기(2014년 2회)",
+     "href": "https://www.youtube.com/watch?v=PrTCW1R_MHs"
+    },
+    {
+     "id": "K2mz61ddcuo",
+     "title": "순환 전류 문제 공식없이 풀기(2014년 2회)",
+     "href": "https://www.youtube.com/watch?v=K2mz61ddcuo"
+    },
+    {
+     "id": "wqCvKqYaIdQ",
+     "title": "전압강하 문제 마스터 3강(2011년 1회)",
+     "href": "https://www.youtube.com/watch?v=wqCvKqYaIdQ"
+    },
+    {
+     "id": "0nXWeHVYjzU",
+     "title": "전압강하 문제 마스터 2강(2014년 1회)",
+     "href": "https://www.youtube.com/watch?v=0nXWeHVYjzU"
+    },
+    {
+     "id": "Diek6jeE37I",
+     "title": "전선굵기 구하기(2011년 1회)",
+     "href": "https://www.youtube.com/watch?v=Diek6jeE37I"
+    },
+    {
+     "id": "8nGq7UowTig",
+     "title": "감극성 가극성 문제(2010년 3회)",
+     "href": "https://www.youtube.com/watch?v=8nGq7UowTig"
+    },
+    {
+     "id": "-WhS6Di_Bik",
+     "title": "정류기 달린 문제(2010년 2회)",
+     "href": "https://www.youtube.com/watch?v=-WhS6Di_Bik"
+    },
+    {
+     "id": "Jv7Hk8MOeSw",
+     "title": "순시 최대 부하에 의한 용량 쉽게 이해하기(2014년 3회)",
+     "href": "https://www.youtube.com/watch?v=Jv7Hk8MOeSw"
+    },
+    {
+     "id": "VOkrdiGGlXs",
+     "title": "부하분담 문제 쉽게 풀기!(2014년 3회)",
+     "href": "https://www.youtube.com/watch?v=VOkrdiGGlXs"
+    },
+    {
+     "id": "pCwFPd9jg4I",
+     "title": "전동기 문제 4.31분? 어떻게 구하는 거냐(2010년 2회)",
+     "href": "https://www.youtube.com/watch?v=pCwFPd9jg4I"
+    },
+    {
+     "id": "Cui60nmQHlg",
+     "title": "PT 오결선(2010년 2회)",
+     "href": "https://www.youtube.com/watch?v=Cui60nmQHlg"
+    },
+    {
+     "id": "E4VNEh4e1f4",
+     "title": "풍력 에너지 쉽게 구하기(2012년 2회)",
+     "href": "https://www.youtube.com/watch?v=E4VNEh4e1f4"
+    },
+    {
+     "id": "rWf6GVmlRlE",
+     "title": "시간 당 연료 소비량(2010년 2회)",
+     "href": "https://www.youtube.com/watch?v=rWf6GVmlRlE"
+    }
+   ]
+  },
+  {
+   "cat": "yold",
+   "name": "2009년 이전 기출",
+   "tag": "옛 기출",
+   "desc": "2000년대와 1990년대 헬난이도 17편 — 반복 출제 위주로 골라 봐도 좋다",
+   "rows": [
+    {
+     "id": "lxIr47EgJ7Q",
+     "title": "수중 펌프용 전동기 MCC 미완성 회로 완성하기(2005년도 3회, 2003년도 3회)",
+     "href": "https://www.youtube.com/watch?v=lxIr47EgJ7Q"
+    },
+    {
+     "id": "_Rk48BoYdHU",
+     "title": "역률 개선 문제, 선로전류 일정 수전단 전압 일정(2001년 1회)",
+     "href": "https://www.youtube.com/watch?v=_Rk48BoYdHU"
+    },
+    {
+     "id": "e-yUr9jcr1E",
+     "title": "헷갈리는 논리회로(2005년 2회)(feat. 무야호)",
+     "href": "https://www.youtube.com/watch?v=e-yUr9jcr1E"
+    },
+    {
+     "id": "i8iMygrFNCg",
+     "title": "변압기 효율 문제(2008년 1회)",
+     "href": "https://www.youtube.com/watch?v=i8iMygrFNCg"
+    },
+    {
+     "id": "zMjdhk0ImeU",
+     "title": "1992년 헬난이도 역률개선 문제(1992년 6회)",
+     "href": "https://www.youtube.com/watch?v=zMjdhk0ImeU"
+    },
+    {
+     "id": "dDkhUCEUBZw",
+     "title": "오전8시~오후5시 전동기 운전 문제(1998년 4회)",
+     "href": "https://www.youtube.com/watch?v=dDkhUCEUBZw"
+    },
+    {
+     "id": "rnQVOpdkLxI",
+     "title": "역률개선 증설부하 전력손실!? 논란의 문제(2007년 2회)",
+     "href": "https://www.youtube.com/watch?v=rnQVOpdkLxI"
+    },
+    {
+     "id": "VxYo-AwUf8w",
+     "title": "단상 3선식인데 35.6?(1995년 6회)",
+     "href": "https://www.youtube.com/watch?v=VxYo-AwUf8w"
+    },
+    {
+     "id": "DVZt2KwrZeQ",
+     "title": "주파수 바뀔때 소비전력 구하기(2008년 2회)",
+     "href": "https://www.youtube.com/watch?v=DVZt2KwrZeQ"
+    },
+    {
+     "id": "TMSfiAfnhV4",
+     "title": "환상 직류 배전 선로(2009년 1회)",
+     "href": "https://www.youtube.com/watch?v=TMSfiAfnhV4"
+    },
+    {
+     "id": "5H0BjyYz0sI",
+     "title": "2001년 PU법 해설(2001년 3회)",
+     "href": "https://www.youtube.com/watch?v=5H0BjyYz0sI"
+    },
+    {
+     "id": "aGQeCThR8l0",
+     "title": "변압기 1대 고장 V결선 동손은???(2006년 1회)",
+     "href": "https://www.youtube.com/watch?v=aGQeCThR8l0"
+    },
+    {
+     "id": "fYw7Wf0yUno",
+     "title": "투입코일 트립코일 전자 블로우 문제(2006년 2회)",
+     "href": "https://www.youtube.com/watch?v=fYw7Wf0yUno"
+    },
+    {
+     "id": "M5Akcf_WJZM",
+     "title": "997.5m 머레이루프법(2000년 4회)",
+     "href": "https://www.youtube.com/watch?v=M5Akcf_WJZM"
+    },
+    {
+     "id": "KcDfrnfTo4s",
+     "title": "22.9kV 피뢰기 정격은!?(공사기사 2004년 2회)",
+     "href": "https://www.youtube.com/watch?v=KcDfrnfTo4s"
+    },
+    {
+     "id": "VbElVYiSkNI",
+     "title": "지락전류 구하기(2009년 3회)",
+     "href": "https://www.youtube.com/watch?v=VbElVYiSkNI"
+    },
+    {
+     "id": "agcLC3ueE_I",
+     "title": "델타인데 왜 루트삼을 나누냐?(2009년 3회)",
+     "href": "https://www.youtube.com/watch?v=agcLC3ueE_I"
+    }
+   ]
+  }
+ ]
+}
