@@ -232,7 +232,7 @@
     }
     var pos = S.quiz.pos, last = ids.length - 1;
     $('#quizCard').innerHTML =
-      '<article class="qcard quiz">' +
+      '<article class="qcard quiz" data-qid="' + q.id + '">' +
         '<div class="qhead"><span class="qn">Q' + pad(q.id) + '</span><span class="qday">' + esc(q.cat) + '</span></div>' +
         '<p class="qq">' + esc(q.q) + '</p>' +
         '<div class="opts">' + opts + '</div>' + fb +
